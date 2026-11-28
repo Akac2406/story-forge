@@ -1,5 +1,6 @@
 """Prompt-only creation opens a normal playthrough after a single successful request."""
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -42,7 +43,7 @@ server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bi
 try:
     time.sleep(.5)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get("STORY_FORGE_CHROMIUM") or None)
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,
                                 has_touch=True, service_workers="block")
         page.set_default_timeout(12000)
@@ -72,8 +73,10 @@ try:
         page.get_by_role("button", name="Start story", exact=True).click()
         page.get_by_text(opening, exact=True).wait_for()
         assert len(calls) == 2
-        assert json.loads(calls[-1]["messages"][-1]["content"]) == {
+        research = json.loads(calls[-1]["messages"][-1]["content"])
+        assert {k: research[k] for k in ("premise", "sourceTitle", "overview")} == {
             "premise": idea, "sourceTitle": source_title, "overview": overview}
+        assert research["sources"][0]["provider"] == "Wikipedia"
         assert lookups == [source_title]
         assert page.evaluate("simpleSourceTitle('Based on: Example Film (2010 film)\\nOpen at dawn')") == source_title
         page.get_by_role("button", name="Sources", exact=True).click()

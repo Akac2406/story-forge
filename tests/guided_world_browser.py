@@ -1,5 +1,6 @@
 """Title-first setup keeps research, role, timeline, and opening in one flow."""
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -31,6 +32,19 @@ def mock(route):
         lookups.append(title)
         route.fulfill(json={"query": {"pages": [{"title": title, "extract": OVERVIEW}]}})
         return
+    if url == "https://graphql.anilist.co/":
+        route.fulfill(json={"data": {"Page": {"media": [
+            {"title": {"english": TITLE}, "siteUrl": "https://anilist.co/anime/123",
+             "description": "The keeper catalogs maps before the annual voyage."},
+            {"title": {"english": "Unrelated"}, "siteUrl": "https://anilist.co/anime/456",
+             "description": "A different world."}]}}})
+        return
+    if url.startswith("https://openlibrary.org/search.json?"):
+        route.fulfill(json={"docs": [{"title": TITLE, "key": "/works/OL123W"}]})
+        return
+    if url == "https://openlibrary.org/works/OL123W.json":
+        route.fulfill(json={"description": "The archive contains charts of the surrounding sea."})
+        return
     if not url.startswith("https://openrouter.ai/"):
         route.abort()
         return
@@ -52,7 +66,7 @@ server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bi
 try:
     time.sleep(.5)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.environ.get("STORY_FORGE_CHROMIUM") or None)
         page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         page.set_default_timeout(12000)
         page.route("**/*", mock)
@@ -69,7 +83,11 @@ try:
         page.get_by_role("button", name="Explore world", exact=True).click()
         page.get_by_text(QUESTION, exact=True).wait_for()
         page.get_by_role("link", name=TITLE + " · Wikipedia").wait_for()
+        page.get_by_role("link", name=TITLE + " · AniList").wait_for()
+        page.get_by_role("link", name=TITLE + " · Open Library").wait_for()
         assert calls[0]["source"]["text"] == OVERVIEW
+        assert [s["provider"] for s in calls[0]["source"]["sources"]] == ["Wikipedia", "AniList", "Open Library"]
+        assert "Unrelated" not in str(calls[0]["source"])
         assert page.get_by_role("button", name="Play story").count() == 0
         page.get_by_label("Your reply").fill("A visitor. Start before the keeper leaves.")
         page.get_by_role("button", name="Continue setup").click()
@@ -88,6 +106,7 @@ try:
             const se=DB.sessions[0];
             return buildMsgs(se,getStory(se.storyId),se.turns,'Examine the map')[0].content.includes('Source overview for The Lantern Archive');
         }""")
+        assert page.evaluate("""()=>buildMsgs(DB.sessions[0],getStory(DB.sessions[0].storyId),DB.sessions[0].turns,'Examine the map')[0].content.includes('[Open Library]')""")
         assert not errors, errors
         browser.close()
 finally:
