@@ -175,6 +175,12 @@ Fixed and covered by tests (`presend_watchdog_browser.py`, `reliability_102_brow
 - ChatGPT's list: (1) switching universes cancels an in-flight import (`epoch`/abort in the wizard); (2) typewriter + Stop keeps and shows the whole reply; (3) studio panels honour transparency; (4) lighting and fog/vignette stack via `--sf-cv-light`/`--sf-cv-veil`, rain layers over scene artwork via `--sf-cv-rain`; (5) menus no longer replay the scene transition (last scene remembered per playthrough, not on `#log`); (6) draft universe switch resets only universe-specific choices (reviewed); (8) `cvArt` resolves `story:<id>`, and background/portrait references that resolve to nothing are refused with a reason. (7) editing-scope previews are covered by ChatGPT's presentation test.
 Full suite pass; upgrade 101 -> 102 check 26/26.
 
+### Release 122 — guided world setup in Simple mode
+
+Simple mode now offers Explore a world. Players can start with a title, see a short briefing and any linked source overview, answer a follow-up, and review the opening before playing. Source lookup uses the same bounded Wikipedia lookup as prompt creation. A model briefing is shown with its recall limitations. The selected source, role, starting point, and opening follow the playthrough, and starting the approved preview uses no extra model request. World Simulator also looks up an overview during setup and defaults tone and reply length unless asked.
+
+Phone-sized browser checks covered the title-only start, linked overview, follow-up, preview approval, and narrator context. The existing Simple prompt, screenshot, World Simulator and offline shell tests passed with mock model replies. No paid model requests.
+
 ### Release 121 — Simple story source lookup
 
 The optional Source title field looks up a Wikipedia introduction before generating an opening. A clear Source: or Based on: line in the prompt also triggers lookup. Research sends the work title, with no extra AI request. Source and setting stay attached to the story for future turns. Existing Simple prompt stories can use the Sources button to find or replace a reference without starting over. A missing or unavailable overview falls back to the selected model’s knowledge.
