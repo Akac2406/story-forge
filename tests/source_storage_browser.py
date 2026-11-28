@@ -136,7 +136,7 @@ try:
             assert page.evaluate("async()=>JSON.stringify(await idbGet(sourceKey))===previous&&await idbGet(KEY)===newerSnapshot")
             page.evaluate("async()=>{await idbSet(KEY,diskBefore);window.SFFanUI.sourceIndex('large-source')}")
             page.get_by_text("Attach or remove local text", exact=True).click()
-            page.locator("input[type=file][accept='.epub,.txt,.md']").set_input_files(
+            page.locator("input[type=file][accept='.epub,.txt,.md,.fountain,.fdx']").set_input_files(
                 {"name":"large.epub", "mimeType":"application/epub+zip","buffer":book})
             page.get_by_role("button", name="Attach matching file", exact=True).click()
             page.get_by_text(f"Stored {CHAPTERS} matching chapters.").wait_for(timeout=30000)

@@ -18,7 +18,7 @@ try:
         page=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,service_workers="block")
         page.goto(f"http://127.0.0.1:{port}/index.html")
         page.wait_for_function("!!idb")
-        page.route("**/.netlify/functions/script-page",lambda route:route.fulfill(status=200,content_type="application/json",body='{"html":"<td class=\\"scrtext\\"><pre>INT. LIGHTHOUSE - NIGHT\\nA map.\\nEXT. HARBOR - DAY\\nA boat.</pre></td>"}'))
+        page.route("**/.netlify/functions/script-page",lambda route:route.fulfill(status=200,content_type="application/json",body='{"html":"<table><tr><td class=\\"scrtext\\"><pre>INT. LIGHTHOUSE - NIGHT\\nA map.\\nEXT. HARBOR - DAY\\nA boat.</pre></td></tr></table>"}'))
         result=page.evaluate("""async()=>{
           DB.migrated=true;DB.stories=[{id:'old',kind:'story',title:'Existing story',cover:'data:image/png;base64,AAAA'}];save();
           const text='FADE IN:\\n\\nINT. LIGHTHOUSE - NIGHT\\nMira finds a map.\\n\\nEXT. HARBOR - DAWN\\nKael boards the boat.';
@@ -27,7 +27,7 @@ try:
           const preview=await ffImportPreview(file,{mode:'smart',kind:'screenplay'});
           const committed=preview.ok?await preview.commit():preview;
           const source=preview.ok?ffUniverse(preview.preview.universe):null;
-          const sequel=new File(['INT. MOUNTAIN - DAY\nA second story begins.\n\nEXT. HARBOR - NIGHT\nThe crew returns.'],'Sequel.fountain',{type:'text/plain'});
+          const sequel=new File(['INT. MOUNTAIN - DAY\\nA second story begins.\\n\\nEXT. HARBOR - NIGHT\\nThe crew returns.'],'Sequel.fountain',{type:'text/plain'});
           const next=await ffImportPreview(sequel,{mode:'smart',kind:'screenplay',universeId:source.id});
           const sequelSaved=next.ok?await next.commit():next;
           const franchise=ffUniverse(source.id);

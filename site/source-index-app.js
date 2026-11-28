@@ -15,7 +15,7 @@ async function ffReadSource(file, options = {}) {
     const result=await response.json();check();
     if (!response.ok) throw Error(result.error||"Could not read this script page. Download the script and import the file instead.");
     const doc=new DOMParser().parseFromString(result.html,"text/html");
-    const pre=doc.querySelector("td.scrtext pre, .scrtext pre, td.scrtext");
+    const pre=doc.querySelector("td.scrtext pre, .scrtext pre, td.scrtext")||[...doc.querySelectorAll("pre")].sort((a,b)=>b.textContent.length-a.textContent.length)[0];
     const input=pre?.textContent?.replace(/\u00a0/g," ")||"";
     if (input.trim().length<40) throw Error("This page did not contain readable script text. Download the script file instead.");
     const scenes=SFSource.screenplay(input,true);

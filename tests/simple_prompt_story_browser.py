@@ -73,7 +73,7 @@ try:
         page.get_by_text(opening, exact=True).wait_for()
         assert len(calls) == 2
         assert json.loads(calls[-1]["messages"][-1]["content"]) == {
-            "premise": idea, "sourceTitle": source_title, "overview": overview}
+            "premise": idea, "sourceTitle": source_title, "overview": overview, "scripts": None}
         assert lookups == [source_title]
         assert page.evaluate("simpleSourceTitle('Based on: Example Film (2010 film)\\nOpen at dawn')") == source_title
         page.get_by_role("button", name="Sources", exact=True).click()
