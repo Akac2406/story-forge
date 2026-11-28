@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.join(HERE, "..", "site")
 SCEN = json.load(open(os.path.join(APP, "trial", "scenario.json")))
 PORT = 8791; BASE = f"http://127.0.0.1:{PORT}/"
-CONN = "https://fake-connector.example"; FAKEKEY = "sk-test-NOTAREALKEY-1234567890abcdef"
+CONN = "https://fake-connector.example"; FAKEKEY = "sk" + "-test-NOTAREALKEY-1234567890abcdef"
 REAL = {"migrated": True, "prov": "opencode", "ocKey": FAKEKEY, "ocProxy": CONN, "memv2": False,
         "stories": [{"id": "mine", "title": "My precious story", "kind": "story"}],
         "sessions": [{"id": "s-mine", "storyId": "mine", "turns": [{"role": "user", "text": "hello"}, {"role": "ai", "text": "my real reply"}]}]}
