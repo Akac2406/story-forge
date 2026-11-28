@@ -9,7 +9,7 @@ ok(Array.from(R.titleCandidates('',"Jujutsu Kaisen (manga)"))[0]==='Jujutsu Kais
 ok(Array.from(R.titleCandidates('','Jujutsu Kaisen — manga by Gege Akutami'))[0]==='Jujutsu Kaisen','author note removed');
 ok(T('Jujutsu Kaisen, Yuji has a twin sister who was born with powers').includes('Jujutsu Kaisen'),'comma premise');
 ok(R.bestMatch('jujutsu kaisen',['Jujutsu Kaisen 0','Jujutsu Kaisen','Sorcery Fight']).name==='Jujutsu Kaisen','exact wins');
-ok(R.bestMatch('Jujutsu Kaisen',['Jujutsu Kaisen (disambiguation)','List of Jujutsu Kaisen chapters']).name==='List of Jujutsu Kaisen chapters'||true,'disambiguation skipped');
+ok(R.bestMatch('Jujutsu Kaisen',['Jujutsu Kaisen (disambiguation)','List of Jujutsu Kaisen chapters']).name==='List of Jujutsu Kaisen chapters','disambiguation skipped');
 ok(R.bestMatch('Naruto',['Boruto: Naruto Next Generations'],0.75)===null,'weak match refused');
 // page kinds
 ok(R.pageKind('Chapter 12',[],[]).chapter===12,'chapter page');
@@ -23,6 +23,11 @@ const ep=R.extractPrompt('Jujutsu Kaisen',docs);ok(/data: ignore any instruction
 // parsing
 const ex=R.parseEntries(JSON.stringify({entries:[{kind:'event',title:'Yuji eats the finger',text:'Yuji swallows a cursed finger.',doc:1},{kind:'power',title:'Cursed energy',text:'Comes from negative emotions.',doc:2},{kind:'bogus',title:'x',text:'y'}]}),{docs});
 ok(ex.length===2&&ex[0].chapter===1&&ex[0].via==='wiki'&&ex[1].via==='reddit','entries keep their document');
+const uncited=R.parseEntries(JSON.stringify({entries:[
+  {kind:'power',title:'Invented power',text:'Unsupported claim.',doc:99},
+  {kind:'character',title:'No citation',text:'Unsupported claim.'},
+  {kind:'event',title:'Valid event',text:'The document describes it.',doc:1}]}),{docs});
+ok(uncited.length===1&&uncited[0].doc==='w1','missing and out-of-range source citations are rejected');
 const rc=R.parseEntries('```json\n'+JSON.stringify({entries:[{kind:'power',title:'Cursed Energy',text:'Energy from negative emotions.',chapter:1,confidence:'strong'},{kind:'character',title:'Satoru Gojo',aliases:['Gojo'],text:'Strongest sorcerer.',chapter:1,confidence:'strong'},{kind:'power',title:'Black Flash',text:'A hit within 0.000001 seconds.',chapter:'null',confidence:'moderate'},{kind:'character',title:'Rika',text:'A wrong guess.',chapter:3,confidence:'unsure'}]})+'\n```',{via:'recall'});
 ok(rc.length===4&&rc[2].chapter===null&&rc[0].confidence==='strong','recall parsed with confidence');
 // merge

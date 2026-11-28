@@ -27,4 +27,4 @@ Same shape as Deep Indexing: `deep.entries`, `events`, `records` with `src:"deep
 - "Deep research this world" opens `drSheet({canon, onDone})`. If a research universe exists when Play is pressed, the story gets `fanfic = {universe, canon, readTo}` (99999 = whole source); a starting point naming "Chapter N" sets the position.
 
 ## Safety
-Gathered text is data: only inside numbered DOCUMENTS / EXCERPTS in user messages; system prompts say to ignore instructions in them. Facts are written in the model's own words; no passages are copied into entries. Nothing is uploaded; only public pages are read.
+Gathered text is data: only inside numbered DOCUMENTS / EXCERPTS in user messages; system prompts say to ignore instructions in them. Facts are written in the model's own words; no passages are copied into entries. Gathering reads public pages without a model call. Once the player confirms the estimate, excerpts are sent to the configured model provider for extraction and cross-checking. An unreadable stage stays pending for a later retry, and extracted facts without a valid document citation are discarded.

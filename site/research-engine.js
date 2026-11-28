@@ -80,7 +80,9 @@ function json(t){const s=String(t||'');const a=s.indexOf('{'),b=s.lastIndexOf('}
 function parseEntries(text,o){o=o||{};const j=json(text);if(!j)return null;const docs=arr(o.docs);
   return arr(j.entries).map(e=>{if(!e||typeof e!=='object')return null;const kind=KINDS.includes(e.kind)?e.kind:null,title=str(e.title,80),t=str(e.text,500);if(!kind||!title||!t)return null;
     const ch=Number.isFinite(+e.chapter)&&+e.chapter>=0&&e.chapter!==null&&e.chapter!==''?Math.floor(+e.chapter):null,end=Number.isFinite(+e.endChapter)&&e.endChapter!==null&&e.endChapter!==''?Math.floor(+e.endChapter):null;
-    const d=o.via==='recall'?null:docs[Math.floor(+e.doc)-1]||null;
+    const d=o.via==='recall'?null:Number.isInteger(+e.doc)&&+e.doc>=1?docs[+e.doc-1]||null:null;
+    // A source extraction without a valid citation cannot be promoted to a sourced fact.
+    if(o.via!=='recall'&&!d)return null;
     return{kind,title,aliases:arr(e.aliases).map(a=>str(a,60)).filter(Boolean).slice(0,6),text:t,chapter:ch!=null?ch:d&&d.chapter!=null?d.chapter:null,endChapter:end,
       confidence:o.via==='recall'?(CONF.includes(e.confidence)?e.confidence:'unsure'):null,via:d?d.via:(o.via||'recall'),url:d?d.url||null:null,doc:d?d.id:null}}).filter(Boolean)}
 function parseChecks(text){const j=json(text);if(!j)return null;return arr(j.checks).map(c=>({n:Math.floor(+c.n),verdict:['supported','contradicted','unknown'].includes(c.verdict)?c.verdict:'unknown',correction:str(c.correction,400)})).filter(c=>c.n>0)}

@@ -157,7 +157,7 @@ try:
     c = u["research"]["counts"]
     ok(c["confirmed"] >= 3 and c["recall"] >= 1 and c.get("community", 0) >= 1, "facts carry provenance: " + json.dumps(c))
     ok(len(u["research"]["conflicts"]) == 1 and u["research"]["conflicts"][0]["title"] == "Kael Ashveil", "the disagreement about Kael is flagged for the player")
-    ok(any(r["canon"] == "community" for r in u["records"]) and any(r["canon"] == "recall" for r in u["records"] if not r.get("untilRev")) or True, "records are labelled")
+    ok(any(r["canon"] == "community" for r in u["records"] if not r.get("untilRev")) and any(r["canon"] == "recall" for r in u["records"] if not r.get("untilRev")), "records are labelled")
     ok(J("(await ffSourceChapters(ffUniverse('rs-ember-gate'))).length".join(["(async()=>", ")()"])) == 3, "chapter summaries are stored for book passages")
     # player settles the conflict
     rr = J("async()=>await drResolve('rs-ember-gate','character:kael ashveil','source')")

@@ -129,20 +129,26 @@ async function drRun(id,o){o=o||{};if(!o.confirmed)return{ok:false,reason:"Revie
     for(const p of SFResearch.recallPrompts(s.work,{version:s.version})){if(s.recall[p.section])continue;if(o.signal&&o.signal.aborted)return{ok:false,stage:"recall",reason:"Paused."};
       say("Recalling "+p.section+"…");const r=await drAsk(p.messages,o,6000);const L=SFResearch.parseEntries(r.text,{via:"recall"});if(!L){say("The "+p.section+" recall came back unreadable; it will be retried.");continue}
       s.recall[p.section]=Array.from(L);s.stage="recall";await drSave(s)}
+    if(SFResearch.recallPrompts(s.work,{version:s.version}).some(p=>!s.recall[p.section]))
+      return{ok:false,stage:"recall",reason:"One recall section was unreadable. Resume to retry it; saved sections are kept."};
     // 2. extraction from the gathered documents
     const B=SFResearch.batches(s.docs);
     for(let i=0;i<B.length;i++){if(s.extracted[i])continue;if(o.signal&&o.signal.aborted)return{ok:false,stage:"extract",reason:"Paused."};
       say("Reading sources: batch "+(i+1)+" of "+B.length+"…");const r=await drAsk(SFResearch.extractPrompt(s.work,B[i]),o,5000);const L=SFResearch.parseEntries(r.text,{docs:B[i]});
       if(!L){say("Batch "+(i+1)+" came back unreadable; it will be retried.");continue}s.extracted[i]=Array.from(L);s.stage="extract";await drSave(s)}
+    if(B.some((_,i)=>!s.extracted[i]))
+      return{ok:false,stage:"extract",reason:"One source batch was unreadable. Resume to retry it; saved batches are kept."};
     // 3. cross-check recall against the documents
     const recall=Object.values(s.recall).flat(),todo=recall.filter(x=>!s.checks[x.kind+":"+SFResearch.norm(x.title)+(x.kind==="event"?":"+(x.chapter??""):"")]);
     for(let i=0;i<todo.length;i+=30){if(o.signal&&o.signal.aborted)return{ok:false,stage:"verify",reason:"Paused."};const items=todo.slice(i,i+30);
       const snips=[];items.forEach(it=>SFResearch.snippetsFor(it,s.docs,2).forEach(d=>{if(!snips.includes(d))snips.push(d)}));
       const keys=items.map(x=>x.kind+":"+SFResearch.norm(x.title)+(x.kind==="event"?":"+(x.chapter??""):""));
-      if(!snips.length){keys.forEach(k=>{s.checks[k]={verdict:"unknown"}});continue}
+      if(!snips.length){keys.forEach(k=>{s.checks[k]={verdict:"unknown"}});s.stage="verify";await drSave(s);continue}
       say("Cross-checking memory against sources ("+Math.min(i+30,todo.length)+" of "+todo.length+")…");
       const r=await drAsk(SFResearch.verifyPrompt(s.work,items,snips.slice(0,14)),o,2500);const C=SFResearch.parseChecks(r.text);if(!C)continue;
       keys.forEach((k,j)=>{const c=C.find(x=>x.n===j+1);s.checks[k]=c?{verdict:c.verdict,correction:c.correction}:{verdict:"unknown"}});s.stage="verify";await drSave(s)}
+    if(todo.some(x=>!s.checks[x.kind+":"+SFResearch.norm(x.title)+(x.kind==="event"?":"+(x.chapter??""):"")]))
+      return{ok:false,stage:"verify",reason:"One cross-check was unreadable. Resume to retry it; saved checks are kept."};
     // 4. build and save the universe
     say("Saving the canon reference…");const res=await drCommit(s);if(!res.ok)return{ok:false,stage:"save",reason:res.reason};
     s.stage="done";await drSave(s);return{ok:true,stage:"done",done:true,counts:ffUniverse(id).research.counts,conflicts:ffUniverse(id).research.conflicts.length}}
