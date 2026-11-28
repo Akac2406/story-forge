@@ -8,6 +8,20 @@ const ffSourceWrites = new Set();
 async function ffReadSource(file, options = {}) {
   const check = () => {if (options.signal?.aborted) throw Error("cancelled")};
   check();
+  if (file?.url) {
+    const url=new URL(file.url);
+    if (url.protocol!=="https:" || !/^(?:www\.)?imsdb\.com$/i.test(url.hostname) || !/^\/scripts\/[^/]+\.html$/i.test(url.pathname)) throw Error("This link is not a supported script page. Use an IMSDb script link or download the script file.");
+    const response=await fetch("/.netlify/functions/script-page",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:url.href}),signal:options.signal});
+    const result=await response.json();check();
+    if (!response.ok) throw Error(result.error||"Could not read this script page. Download the script and import the file instead.");
+    const doc=new DOMParser().parseFromString(result.html,"text/html");
+    const pre=doc.querySelector("td.scrtext pre, .scrtext pre, td.scrtext");
+    const input=pre?.textContent?.replace(/\u00a0/g," ")||"";
+    if (input.trim().length<40) throw Error("This page did not contain readable script text. Download the script file instead.");
+    const scenes=SFSource.screenplay(input,true);
+    if (!scenes) throw Error("No scene headings were found on this page. Download the script file instead.");
+    return {title:decodeURIComponent(url.pathname.split("/").pop().replace(/\.html$/i,"")).replace(/-/g," "),input:scenes,kind:"screenplay"};
+  }
   if (file?.bookId) {
     const book = (DB.books||[]).find(item=>item.id===file.bookId);
     if (!book) throw Error("Choose a book on this device.");
@@ -21,10 +35,17 @@ async function ffReadSource(file, options = {}) {
     check();
     return {title:parsed.title,input:parsed.parts.map((text,i)=>({n:i+1,title:parsed.heads[i]||"Part "+(i+1),text}))};
   }
-  if (!/\.(txt|md)$/i.test(file.name)) throw Error("Use an EPUB or a text file.");
-  const input = await file.text();
+  if (!/\.(txt|md|fountain|fdx)$/i.test(file.name)) throw Error("Use an EPUB, text file, Fountain script or Final Draft FDX file.");
+  let input = await file.text();
   check();
-  return {title:file.name.replace(/\.[^.]+$/,""),input};
+  const script=/\.(fountain|fdx)$/i.test(file.name)||options.format==="screenplay"||options.kind==="screenplay";
+  if (/\.fdx$/i.test(file.name)) {
+    const xml=new DOMParser().parseFromString(input,"application/xml");
+    if (xml.querySelector("parsererror")||xml.documentElement.nodeName!=="FinalDraft") throw Error("This Final Draft file could not be read.");
+    input=[...xml.querySelectorAll("Paragraph")].map(p=>[...p.querySelectorAll("Text")].map(t=>t.textContent).join("")).filter(Boolean).join("\n\n");
+  }
+  const scenes=script?SFSource.screenplay(input,true):null;
+  return {title:file.name.replace(/\.[^.]+$/,""),input:scenes||input,kind:scenes?"screenplay":undefined};
 }
 
 async function ffStoredSource(id,source) {
@@ -90,7 +111,7 @@ async function ffAttachSourceText(id,file,options={}) {
   try {
     const u = ffUniverse(id);
     if (!u) throw Error("Universe missing.");
-    const parsed = await ffReadSource(file,options);
+    const parsed = await ffReadSource(file,{...options,format:options.format||((u.sources||[]).some(s=>s.kind==="screenplay")?"screenplay":undefined)});
     const ix = SFFan.indexSource(parsed.input,{title:parsed.title});
     const chapters = ffIndexedChapters(ix);
     const match = (u.sources||[]).map(source=>{
