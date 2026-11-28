@@ -154,7 +154,7 @@ function canonFor(u,canon,ctx){ctx=ctx||{};if(!u||!canon)return'';const max=ctx.
   L.push('FANFICTION CANON ('+u.name+')');
   realWorldLines(u,canon,ctx.present).forEach(x=>L.push(x));romanceLines(u,canon,ctx.present).forEach(x=>L.push(x));
   L.push('Story position: source chapter '+(P.ch??'?')+(P.date?', '+P.date:'')+(P.ages?', ages: '+Object.entries(P.ages).map(([k,v])=>nameOf(u,k)+' '+v).join(', '):'')+'.');
-  if(ctx.refCh!=null&&ctx.refCh>(P.ch||0))L.push('The player has read the source up to chapter '+ctx.refCh+'. Use how characters, powers, rules, places and groups work up to there. Events after the story position have not happened yet in this story.');
+  if(ctx.refCh!=null&&ctx.refCh>(P.ch||0))L.push((ctx.refCh>=99999?'The player knows the whole source.':'The player has read the source up to chapter '+ctx.refCh+'.')+' Use how characters, powers, rules, places and groups work up to there. Events after the story position have not happened yet in this story.');
   const tk=canon.identity&&canon.identity.canon;if(tk)L.push('The player controls '+nameOf(u,tk)+'. Never decide their actions, words or feelings. Their canon personality is a starting point; the player\'s choices take precedence.'+(arr(canon.identity.foreknowledge).length?' They know some future events (foreknowledge); other characters do not.':''));
   const R=canon.rules||{},lk=RULE_KEYS.filter(k=>R[k]==='locked'),fr=RULE_KEYS.filter(k=>R[k]==='free');
   if(lk.length)L.push('Keep exactly as in canon: '+lk.join(', ')+'.');if(fr.length)L.push('Free to change through the story: '+fr.join(', ')+'.');
@@ -164,7 +164,9 @@ function canonFor(u,canon,ctx){ctx=ctx||{};if(!u||!canon)return'';const max=ctx.
   arr(ctx.present).forEach(cid=>{const c=(u.chars||{})[cid];if(!c||cid===tk)return;const k=knows(u,canon,cid,ctx.refCh).map(r=>r.text),rel=relationships(canon,{from:cid}).filter(r=>arr(ctx.present).includes(r.b));
     const who=[c.core&&c.core.personality,c.speech&&c.speech.tone&&('speaks '+c.speech.tone),c.speech&&c.speech.mannerisms].filter(Boolean);if(!who.length){const d=String(c.sourceProfile&&c.sourceProfile.text||c.desc||'').trim();if(d)who.push(d.length>260?d.slice(0,259)+'…':d)}
     L.push(c.name+': '+who.join('; ').replace(/[.\s]+$/,'')+'.'+(k.length?' Knows: '+k.join('; ')+'.':'')+(rel.length?' Feels toward '+rel.map(r=>nameOf(u,r.b)+': '+arr(r.kinds).join('/')+(r.trust!=null?' (trust '+r.trust+')':'')).join(', ')+'.':'')+' Does not know anything not listed here.')});
-  const hits=rankFacts(search(u,canon,ctx.text||'',{refCh:ctx.refCh}),ctx.text||'',ctx.facts||8);if(hits.length)L.push('Relevant canon facts (revealed so far):\n'+hits.map(r=>'- '+(r.title&&!low(r.text).includes(low(r.title))?r.title+': ':'')+(r.text.length>240?r.text.slice(0,239)+'…':r.text)+(r.label?' ['+r.label+']':'')).join('\n'));
+  const vis=search(u,canon,'',{refCh:ctx.refCh}),hits=rankFacts(vis,ctx.text||'',ctx.facts||8);
+  /* v118: when little matches the current scene (a new story), fill up with the core rules: confirmed powers, terms and groups, earliest first. */
+  if(hits.length<(ctx.facts||8)/2){const core=vis.filter(r=>!hits.includes(r)&&['power','term','faction','rule'].includes(r.kind)).sort((a,b)=>(a.confidence==='confirmed'?0:1)-(b.confidence==='confirmed'?0:1)||(a.ch||0)-(b.ch||0));hits.push(...core.slice(0,Math.ceil((ctx.facts||8)/2)-hits.length+1))}if(hits.length)L.push('Relevant canon facts (revealed so far):\n'+hits.map(r=>'- '+(r.title&&!low(r.text).includes(low(r.title))?r.title+': ':'')+(r.text.length>240?r.text.slice(0,239)+'…':r.text)+(r.label?' ['+r.label+']':'')).join('\n'));
   L.push('Write original scenes. Never copy passages from the source.');
   let out=L.join('\n');if(out.length>max)out=out.slice(0,max-1)+'…';return out}
 /* check(u, canon, reply, ctx) -> [{kind, text}] rule and continuity issues. No AI request. */
