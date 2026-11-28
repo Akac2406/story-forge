@@ -1,0 +1,29 @@
+name: Research regression
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'tests/**'
+      - 'docs/RESEARCH-API.md'
+      - '.github/workflows/research-regression.yml'
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test browsers
+        run: |
+          python -m pip install playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Run regressions with mocked providers
+        run: python tests/run_all.py
