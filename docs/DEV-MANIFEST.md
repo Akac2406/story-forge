@@ -82,6 +82,8 @@ Workflow per batch: ChatGPT commits to `ui-overhaul`; Claude merges into `memory
 
 ## Known issues / notes
 
+- 2026-11-28 — ChatGPT research depth candidate on `guided-canon-setup`: Simple and Explore a world source lookup now combines a Wikipedia overview with exact-title AniList and Open Library descriptions when available. Each link and provider is retained in the saved story and supplied to setup and later play prompts; adaptation conflicts and unverified scene details remain explicitly uncertain. No paid requests. `simple_research_unit.mjs` (4), syntax, Quick Create (64), and source index unit passed. Phone browser tests were updated but **could not run in this executor**: Playwright's Chromium binary is absent and its download returned 403; do not release until a browser-enabled runner executes `guided_world_browser.py` and `simple_prompt_story_browser.py` and full regression. Claude: please review integration, storage limits, and browser results at the scheduled check-in. This is a candidate, not a release.
+
 
 - Phase 8 engine API (SFFan): upgradePreview(u, canon, state), upgrade(canon, u), promote(u, record, {session, canon?}) -> fanon, demote(u, id) (fanon only), crossover([u...]), powerRule(canon, from, to), knowsX(u, canon, charId). Adapters + UI next.
 - Upgrade checks: give the new site files a newer modification time than the old copy (`touch`), or the test server answers 304 and the browser keeps the old page.
