@@ -179,6 +179,13 @@ try:
     cb = J("ffCanonFor(DB.sessions[0])")
     ok("Ember Step" in cb and "warmth" in cb, "canon facts reach the narrator: " + cb[:200].replace("\n", " | "))
     ok("[community]" in cb and "[recall]" in cb and "Story position: source chapter 1." in cb and "knows the whole source" in cb, "provenance labels are shown to the narrator where facts are not confirmed")
+    # v126: a series with sequel numbers still finds its fan wiki; a typed wiki address is used directly
+    g3 = J("async()=>await drGather('Ember Gate 1-3',{sources:{wikipedia:false,wiki:true,anilist:false,reddit:false},id:'rs-test-3'})")
+    ok(g3["ok"] and any(p["via"] == "wiki" for p in g3["providers"]), "\"Ember Gate 1-3\" finds the Ember Gate fan wiki: " + json.dumps(g3["missing"]))
+    g4 = J("async()=>await drGather('Totally Different Name',{wikiBase:'ember-gate.fandom.com',sources:{wikipedia:false,wiki:true,anilist:false,reddit:false},id:'rs-test-4'})")
+    ok(g4["ok"] and any(p["via"] == "wiki" for p in g4["providers"]), "a typed fan wiki address is used: " + json.dumps(g4["missing"]))
+    g5 = J("async()=>await drGather('Nothing Here',{sources:{wikipedia:false,wiki:true,anilist:false,reddit:false},id:'rs-test-5'})")
+    ok(any(m["via"] == "wiki" and "Paste the wiki" in m["reason"] for m in g5["missing"]), "when no wiki is found, the player is told to paste its address")
     # Reddit refusing does not stop research
     FLAGS["reddit"] = False
     g2 = J("async()=>await drGather('Ember Gate',{sources:{wikipedia:false,wiki:false,anilist:false,reddit:true},id:'rs-test-2'})")

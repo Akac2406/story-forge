@@ -8,6 +8,7 @@ ok(T("I want to be Yuji Itadori's twin sister in Jujutsu Kaisen").includes('Juju
 ok(Array.from(R.titleCandidates('',"Jujutsu Kaisen (manga)"))[0]==='Jujutsu Kaisen','version note removed');
 ok(Array.from(R.titleCandidates('','Jujutsu Kaisen — manga by Gege Akutami'))[0]==='Jujutsu Kaisen','author note removed');
 ok(T('Jujutsu Kaisen, Yuji has a twin sister who was born with powers').includes('Jujutsu Kaisen'),'comma premise');
+ok(T('How to Train Your Dragon 1-3').includes('How to Train Your Dragon')&&T('How to Train Your Dragon 2').includes('How to Train Your Dragon')&&T('Toy Story trilogy').includes('Toy Story'),'sequel numbers, ranges and trilogy removed');
 ok(R.bestMatch('jujutsu kaisen',['Jujutsu Kaisen 0','Jujutsu Kaisen','Sorcery Fight']).name==='Jujutsu Kaisen','exact wins');
 ok(R.bestMatch('Jujutsu Kaisen',['Jujutsu Kaisen (disambiguation)','List of Jujutsu Kaisen chapters']).name==='List of Jujutsu Kaisen chapters','disambiguation skipped');
 ok(R.bestMatch('Naruto',['Boruto: Naruto Next Generations'],0.75)===null,'weak match refused');

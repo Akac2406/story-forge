@@ -31,7 +31,11 @@ function titleCandidates(text,canonName){const out=[];const add=x=>{x=String(x||
   const explicit=t.match(/^\s*(?:world|source|based on|set in)\s*[:\-]\s*(.+)$/i);if(explicit)add(clean(explicit[1]));
   const inWork=t.match(/\b(?:in|from|of|into|inside)\s+(?:the\s+(?:world|universe|story)\s+of\s+)?["“]?((?:[A-Z0-9][\w’'!:\-]*\s*){1,8})["”]?/);if(inWork)add(clean(inWork[1]));
   const head=t.split(/\s+(?:where|but|with|except|if|when|in which|and\s+(?:i|my|the)|who|that)\b|[,;:!?(—–]|\s-\s/i)[0];add(clean(head));
-  add(clean(t));return out}
+  add(clean(t));
+  /* v126: series names without sequel numbers, ranges or "trilogy" ("How to Train Your Dragon 1-3" -> "How to Train Your Dragon"), so the
+     fan wiki and Wikipedia are found for the whole franchise (Anna: the How to Train Your Dragon wiki was not detected). */
+  const series=x=>String(x).replace(/\s*[:\-–—]\s*[^:]*$/,m=>/\d/.test(m)&&!/[a-z]{3,}/i.test(m)?'':m).replace(/\s+(?:\(?(?:\d+\s*(?:[-–&,]|and|to)\s*)*\d+\)?|[IVX]{1,4}|part\s+\w+|trilogy|series|franchise|films?|movies?|saga|collection|duology)\s*$/i,'').trim();
+  out.slice().forEach(x=>{let y=series(x);for(let i=0;i<2;i++)y=series(y);if(y&&y.length>=3)add(y)});return out}
 /* similarity(a, b) -> 0..1 word overlap (Dice), used to accept search results that are not exact titles. */
 function similarity(a,b){const A=new Set(words(a)),B=new Set(words(b));if(!A.size||!B.size)return 0;let n=0;A.forEach(w=>{if(B.has(w))n++});return 2*n/(A.size+B.size)}
 /* bestMatch(title, names, min) -> {name, score} | null. Prefers exact, then highest overlap; ignores disambiguation-like names. */

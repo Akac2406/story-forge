@@ -41,8 +41,11 @@ const DR_CATS={chapter:["Chapters","Manga Chapters","Manga chapters","Chapter","
   power:["Cursed Techniques","Techniques","Abilities","Powers","Magic","Jutsu","Quirks","Skills","Spells","Devil Fruits"],faction:["Organizations","Factions","Groups","Clans","Families"],
   location:["Locations","Places"],arc:["Arcs","Story Arcs","Story arcs","Sagas"]};
 async function drFandom(cands,o,say){let base=null,info=null;
-  for(const c of cands){const f=await wikiFind(c,o.model).catch(()=>null);if(f){base=f.base;info=f;break}}
-  if(!base)return{docs:[],miss:"no fan wiki found"};say&&say("Fan wiki: "+(info.name||base)+" ("+(info.pages||0).toLocaleString()+" pages)…");
+  /* v126: a fan wiki address the player typed wins; otherwise guess from each likely title (sequel numbers removed). */
+  if(o.wikiBase){const b=wikiBase(o.wikiBase);if(b){const i=await wikiInfo(b).catch(()=>null);if(i){base=b;info=Object.assign({base:b},i)}else return{docs:[],miss:"couldn’t read the wiki at "+b}}}
+  // a guessed wiki must be about this work: its name has to resemble one of the titles (stops "how-to" style partial guesses)
+  for(const c of base?[]:cands){const f=await wikiFind(c,o.model).catch(()=>null);if(f&&cands.some(t=>SFResearch.similarity(t,String(f.name||"").replace(/\bwiki\b/ig,""))>=0.5)){base=f.base;info=f;break}}
+  if(!base)return{docs:[],miss:"no fan wiki found from the title. Paste the wiki’s address (e.g. https://name.fandom.com) and gather again."};say&&say("Fan wiki: "+(info.name||base)+" ("+(info.pages||0).toLocaleString()+" pages)…");
   const lim={chapter:o.maxChapters||400,character:o.characters||60,power:o.powers||50,faction:25,location:20,arc:20},picked=new Map();
   for(const [kind,cats] of Object.entries(DR_CATS)){if(o.signal&&o.signal.aborted)break;
     for(const cat of cats){let titles=[],cont=null,guard=0;
@@ -168,15 +171,16 @@ function drItems(id,filter){const u=ffUniverse(id);if(!u||!u.deep)return[];const
 /* ---------- screen ---------- */
 /* drSheet({text, canon, readTo, onDone}) — Deep Research screen: gather (free) → estimate → confirm → run (pausable, resumable) → review. */
 function drSheet(o){o=o||{};const box=h("div",{class:"rs-sheet"}),log=h("p",{class:"sub",role:"status"}),st={id:o.id||null,ctrl:null};
-  let title=o.canon||o.text||"",version="",readTo=o.readTo!=null?String(o.readTo):"",use={wikipedia:true,wiki:true,anilist:true,reddit:true};
+  let title=o.canon||o.text||"",version="",wikiAddr="",readTo=o.readTo!=null?String(o.readTo):"",use={wikipedia:true,wiki:true,anilist:true,reddit:true};
   const say=t=>{log.textContent=t};
   const draw=async()=>{box.textContent="";const S=st.id?await drState(st.id):null,U=st.id?ffUniverse(st.id):null,running=st.id&&drJobs.has(st.id);
     ap(box,h("p",{class:"sub",text:"Deep Research builds a canon reference for a work when you don’t have the source file: Wikipedia, the fan wiki, AniList and the series’ Reddit community, plus your model’s own memory, cross-checked. Gathering is free; the model steps show an estimate first. Everything stays on this device."}),
       fld("Work",inp(title,v=>{title=v},"e.g. Jujutsu Kaisen")),fld("Version (optional)",inp(version,v=>{version=v},"e.g. manga")),
       fld("Read or watched up to chapter (blank = all)",inp(readTo,v=>{readTo=v.replace(/[^\d]/g,"")},"e.g. 150","number")),
+      fld("Fan wiki address (optional)",inp(wikiAddr,v=>{wikiAddr=v.trim()},"e.g. https://howtotrainyourdragon.fandom.com")),
       h("div",{class:"row tight"},chk("Wikipedia",use.wikipedia,v=>{use.wikipedia=v}),chk("Fan wiki",use.wiki,v=>{use.wiki=v}),chk("AniList",use.anilist,v=>{use.anilist=v}),chk("Reddit",use.reddit,v=>{use.reddit=v})),
       h("div",{class:"row"},h("button",{class:S?"":"primary",text:S?"Gather again":"1 · Gather sources (free)",disabled:running||null,onclick:async e=>{if(!String(title).trim())return;e.target.disabled=true;st.ctrl=new AbortController();
-        try{const r=await drGather(title,{canon:o.canon&&title===o.canon?o.canon:null,version,sources:use,maxChapter:+readTo||null,signal:st.ctrl.signal,say});if(!r.ok){say(r.reason);return}st.id=r.id;say("Gathered "+r.docs+" documents.")}catch(err){say(st.ctrl.signal.aborted?"Stopped.":String(err.message||err))}finally{st.ctrl=null;draw()}}}),
+        try{const r=await drGather(title,{canon:o.canon&&title===o.canon?o.canon:null,version,wikiBase:wikiAddr||null,sources:use,maxChapter:+readTo||null,signal:st.ctrl.signal,say});if(!r.ok){say(r.reason);return}st.id=r.id;say("Gathered "+r.docs+" documents.")}catch(err){say(st.ctrl.signal.aborted?"Stopped.":String(err.message||err))}finally{st.ctrl=null;draw()}}}),
         running||st.ctrl?h("button",{text:"Pause",onclick:()=>{(drJobs.get(st.id)||{}).ctrl?.abort();st.ctrl&&st.ctrl.abort()}}):null),log);
     if(!S)return;
     ap(box,h("h3",{text:S.work}),h("div",null,S.providers.map(p=>h("p",{class:"sub"},p.url?h("a",{href:p.url,target:"_blank",rel:"noopener noreferrer",text:p.title}):p.title,document.createTextNode(" · "+p.count+" documents"))),
