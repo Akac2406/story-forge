@@ -162,7 +162,7 @@ function screenplay(text, force=false){
   const heading=/^\s*(?:\d+[A-Z]?\s+)?(?:INT\.?\/EXT\.?|EXT\.?\/INT\.?|INT(?:ERIOR)?\.?|EXT(?:ERIOR)?\.?|I\/E\.?)\s*[.\-/ ]+\S.+/i;
   const starts=[];lines.forEach((line,i)=>{if(heading.test(line))starts.push(i)});
   if(starts.length<(force?1:2))return null;
-  return starts.map((start,i)=>({n:i+1,title:lines[start].trim().replace(/^\d+[A-Z]?\s+/,'' ).slice(0,120),
+  return starts.map((start,i)=>({n:i+1,title:lines[start].trim().replace(/^\d+[A-Z]?\s+/,'' ).replace(/\s+\d+[A-Z]?\.?$/,'').slice(0,120),
     text:lines.slice(i?start:0,starts[i+1]??lines.length).join('\n').trim()})).filter(scene=>scene.text);
 }
 root.SFSource = Object.freeze({candidates,search,batches,reviewExtraction,terms,normalize,chapterNumber,segmentRef,screenplay});

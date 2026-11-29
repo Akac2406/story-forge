@@ -1,8 +1,8 @@
 // Offline shell only. Never persist arbitrary story, API, or user-data responses.
-const CACHE = "sf-v124";
+const CACHE = "sf-v125";
 const APP_FILES = [
   "./", "index.html", "listen.html", "manifest.webmanifest",
-  "illustrated-reader.css", "memory-engine.js", "canon-engine.js", "memory-v2.js", "fanfic-engine.js", "source-index.js", "source-index-app.js", "research-engine.js", "research-app.js", "character-engine.js", "director-engine.js", "gameplay-engine.js", "creator-engine.js", "presentation-engine.js", "quick-create-engine.js", "fanfic-ui.js", "fanfic-ui.css", "icon-192.png", "icon-512.png",
+  "illustrated-reader.css", "memory-engine.js", "canon-engine.js", "memory-v2.js", "fanfic-engine.js", "source-index.js", "pdf-text.js", "source-index-app.js", "research-engine.js", "research-app.js", "character-engine.js", "director-engine.js", "gameplay-engine.js", "creator-engine.js", "presentation-engine.js", "quick-create-engine.js", "fanfic-ui.js", "fanfic-ui.css", "icon-192.png", "icon-512.png",
   "visual-customization-v48.js", "visual-customization-v48.css",
   "cinematic-ui-v49.js", "cinematic-ui-v49.css",
   "character-ui-v50.js", "character-ui-v50.css",

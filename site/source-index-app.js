@@ -35,7 +35,16 @@ async function ffReadSource(file, options = {}) {
     check();
     return {title:parsed.title,input:parsed.parts.map((text,i)=>({n:i+1,title:parsed.heads[i]||"Part "+(i+1),text}))};
   }
-  if (!/\.(txt|md|fountain|fdx)$/i.test(file.name)) throw Error("Use an EPUB, text file, Fountain script or Final Draft FDX file.");
+  if (/\.pdf$/i.test(file.name)||file.type==="application/pdf") {
+    /* v125: text-based PDFs, read on the device (pdf-text.js). Screenplays become scenes; other PDFs become page sections. */
+    if (!window.SFPdf) throw Error("PDF reading is unavailable. Reload Story Forge and try again.");
+    const pdf=await SFPdf.extract(await file.arrayBuffer(),{signal:options.signal,onProgress:(i,n)=>{check();options.onProgress?.(i,n)}});
+    check();
+    const scenes=SFSource.screenplay(pdf.text,options.format==="screenplay"||options.kind==="screenplay");
+    if (scenes) return {title:file.name.replace(/\.[^.]+$/,""),input:scenes,kind:"screenplay"};
+    return {title:file.name.replace(/\.[^.]+$/,""),input:pdf.pages.map((text,i)=>({n:i+1,title:"Page "+(i+1),text})).filter(p=>p.text.trim())};
+  }
+  if (!/\.(txt|md|fountain|fdx)$/i.test(file.name)) throw Error("Use an EPUB, PDF, text file, Fountain script or Final Draft FDX file.");
   let input = await file.text();
   check();
   const script=/\.(fountain|fdx)$/i.test(file.name)||options.format==="screenplay"||options.kind==="screenplay";
