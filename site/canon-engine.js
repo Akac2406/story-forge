@@ -150,6 +150,7 @@ function notes(DB,se,st,hist,action,ctx){
   for(const n of allNotes(DB,se)){
     const id=String(n.id||"note"),pri=["must","should","style"].includes(n.pri)?n.pri:"must";
     if(n.on===false){inactive.push({id,reason:"turned off"});continue}
+    if(n.gate&&ctx.locked&&ctx.locked.has&&ctx.locked.has(n.gate)){inactive.push({id,reason:"locked until a story milestone"});continue}
     const sc=n.scope||{type:"always"},type=sc.type||"always",val=String(sc.value==null?"":sc.value).trim();
     let ok=true,reason="";
     if(type==="keyword"){const ks=val.split(",").map(x=>x.trim()).filter(Boolean);ok=ks.some(k=>hasKey(hay,k));reason="keyword not in this scene"}

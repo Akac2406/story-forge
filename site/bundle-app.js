@@ -24,17 +24,10 @@ async function bdInstall(id,o){o=o||{};const say=o.say||(()=>{});if(bdBusy.has(i
     const buf=await res.arrayBuffer();if(cat.sha256){const h=await bdSha(buf);if(h!==cat.sha256)throw Error("The story file didn’t download completely. Try again.")}
     let b;try{b=JSON.parse(new TextDecoder().decode(buf))}catch(e){throw Error("The story file is damaged.")}
     if(b.id!==id)throw Error("The story file doesn’t match the catalog.");
-    say("Preparing canon, characters and lore…");const uid="bundle-"+id,prevU=ffUniverse(uid);
-    const r=SFBundle.build(b,{previous:prevU,newCanon:SFFan.newCanon});if(!r.ok)throw Error("The story file has a problem: "+r.reason);
-    if(r.story.blueprint&&r.story.blueprint.director&&window.SFDirector){const d=SFDirector.set(SFDirector.defaults(),r.story.blueprint.director.settings||{});r.story.blueprint.director.settings=d.settings||SFDirector.defaults()}
-    // Story Bible text first (its own key; harmless if an install stops later), then everything else in one transaction.
-    await idbSet(ffSourceKey(uid,"src:bible"),r.sources.bible);
-    const before={stories:DB.stories,bundles:DB.bundles},old=cur&&getStory(cur.storyId),oldSnap=old?JSON.stringify(old):null;let st;
-    if(old){st=Object.assign({},old,r.story,{id:old.id,updated:Date.now()});DB.stories=DB.stories.map(x=>x===old?st:x)}else{st=Object.assign({id:uid+"-"+Date.now().toString(36),created:Date.now()},r.story);DB.stories=DB.stories.concat([st])}
-    DB.bundles=Object.assign({},DB.bundles,{[id]:{revision:b.revision,storyId:st.id,universeId:uid,at:Date.now(),sha:cat.sha256||null,title:cat.title}});
-    say("Saving on this device…");const c=await commitSourceIndex(r.universe,{key:ffSourceKey(uid,"src:timeline"),chapters:r.sources.timeline,signal:o.signal});
-    if(!c.ok){DB.stories=before.stories;DB.bundles=before.bundles;throw Error(c.reason||"Saving failed. Try again.")}
-    return{ok:true,applied:true,storyId:st.id,upgraded:!!old,warnings:r.warnings}}
+    /* v128: one installer for catalog stories and package files (package-app.js): atomic, duplicate-safe, keeps playthroughs. */
+    const r=await pkInstall({pkg:b,files:new Map(),sha:cat.sha256||null},{source:"catalog",say,signal:o.signal,reinstall:true});
+    if(!r.ok)throw Error(/problem/.test(r.reason||"")?r.reason.replace("The package has a problem","The story file has a problem"):r.reason);
+    return r}
   catch(e){return{ok:false,applied:false,reason:String(e&&e.message||e)}}
   finally{bdBusy.delete(id)}}
 /* bdPlay(id) — one tap: install if needed, then start a playthrough with the bundle's player character, start point and length. */

@@ -1,4 +1,7 @@
-# Story bundles: ready-to-play fanfictions (v127, branch `bundle-install`)
+# Story bundles: ready-to-play fanfictions (v127)
+
+> v128: bundles are one form of **story package**. For packages imported from a file (`.sfstory`), embedded sources, artwork,
+> progression stages, prerequisite gates and export, see `docs/STORY-PACKAGE.md`. Every bundle field below still applies.
 
 Goal (Anna, 2026-11-30): **Equestrian Adventures** (MLP G4) installs on her iPhone and plays with one tap: no source import, no paid
 indexing, no data or API key moved from another device. ChatGPT writes the content; Claude owns the installer.

@@ -187,7 +187,9 @@ async function ffSourcePrompt(se,st,hist,action) {
   if (st.kind==="character" || st.sourcePassages===false || !chapter || !ffU(se)) return "";
   const scene=se.mem?.scene||{};
   const query=[scene.where,...(scene.who||[]),action,...hist.slice(-2).map(turn=>String(turn.text||"").slice(0,400))].filter(Boolean).join(" ");
-  const hits=await ffSearchSource(se.canon.universe, query,{maxChapter:chapter,limit:6,perChapter:1});
+  /* v128: Story Bible sections and package sources behind a locked milestone are never quoted. */
+  const okHit=window.pkSourceOk?pkSourceOk(se):()=>true;
+  const hits=(await ffSearchSource(se.canon.universe, query,{maxChapter:chapter,limit:12,perChapter:1})).filter(okHit).slice(0,6);
   const cap=[2500,1600,1000][DB.saver||0]||1000;
   let out="";
   for (const hit of hits) {
