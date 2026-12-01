@@ -1,0 +1,43 @@
+{
+ "format": "story-forge-bundle", "version": 1, "id": "lantern-vale", "revision": 1,
+ "title": "Lantern Vale", "summary": "A test fanfiction bundle: a valley of lantern-keepers where light is magic.",
+ "tags": ["Fantasy", "Test"], "creator": {"name": "Story Forge tests"},
+ "timeline": [
+  {"n": 1, "label": "The First Dusk", "summary": "The keepers light the valley lanterns; young Mira is chosen as an apprentice."},
+  {"n": 2, "label": "The Broken Wick", "summary": "A lantern fails and the shadow-fog creeps in; Mira and Bram relight it together."},
+  {"n": 3, "label": "The Long Night", "summary": "The fog rises for a whole night; the keepers learn the old binding."}
+ ],
+ "bible": [
+  {"volume": 1, "title": "Volume 1: Light", "sections": [{"title": "How light works", "text": "Lantern light is bound to a keeper's promise. A broken promise dims every lantern the keeper ever lit."}]},
+  {"volume": 2, "title": "Volume 2: Fog", "sections": [{"title": "The fog", "text": "Shadow-fog cannot cross a lit threshold. It remembers names spoken inside it."}]}
+ ],
+ "characters": [
+  {"id": "mira", "name": "Mira Vale", "kind": "canon", "species": "human", "role": "apprentice keeper", "appearance": "short, ink-stained fingers", "personality": "curious, stubborn, kind", "speech": "quick, asks questions", "abilities": "can see which promises a lantern holds", "firstAppears": 1, "relationships": [{"with": "bram", "kind": "mentor", "trust": 70, "note": "he taught her the wick-knot"}]},
+  {"id": "bram", "name": "Bram Ashwick", "kind": "canon", "species": "human", "role": "master keeper", "personality": "gruff, patient", "speech": "short sentences", "firstAppears": 1},
+  {"id": "sola", "name": "Sola", "kind": "original", "species": "fog-spirit", "role": "the player's companion", "personality": "shy, literal", "firstAppears": 2}
+ ],
+ "facts": [
+  {"id": "law-promise", "kind": "law", "title": "The Promise Law", "text": "A lantern only burns while its keeper's promise holds.", "firstAppears": 1},
+  {"id": "law-threshold", "kind": "law", "title": "The Threshold Law", "text": "Shadow-fog cannot cross a lit threshold.", "firstAppears": 2},
+  {"id": "stage-1", "kind": "stage", "title": "Stage 1: Wick-tender", "text": "The player can tend but not light lanterns.", "firstAppears": 1},
+  {"id": "place-hollow", "kind": "location", "title": "Keeper's Hollow", "text": "The round hall where all lanterns are first lit.", "firstAppears": 1}
+ ],
+ "events": [
+  {"id": "first-dusk", "title": "Mira becomes an apprentice", "summary": "Bram chooses Mira at the First Dusk.", "at": 1, "who": ["mira", "bram"], "importance": "major"},
+  {"id": "broken-wick", "title": "The broken wick", "summary": "A lantern fails and Mira relights it with Bram.", "at": 2, "who": ["mira", "bram"], "requires": ["first-dusk"]},
+  {"id": "long-night", "title": "The Long Night", "summary": "The fog rises for a whole night.", "at": 3, "importance": "major", "requires": ["broken-wick"]}
+ ],
+ "story": {
+  "setting": "Lantern Vale, a valley where every light is a kept promise.",
+  "opening": "Dusk settles over Lantern Vale. In Keeper's Hollow, a hundred unlit lanterns wait in their rings. Bram Ashwick looks up as you step through the door.",
+  "start": {"at": 1, "label": "Keeper's Hollow at the First Dusk"},
+  "player": {"name": "Wren", "desc": "a new arrival in the valley, sixteen, quiet, carries a cracked lantern"},
+  "modes": ["oc"], "pov": "second", "romance": {"pref": "none"},
+  "rules": {"powers": "locked", "majorEvents": "adaptive"},
+  "length": "500",
+  "stats": [{"n": "Light", "min": 0, "max": 100, "v": 10, "rule": "grows when promises are kept"}],
+  "narratorRules": ["Never decide what Wren says, thinks or does.", "Follow the Promise Law and the Threshold Law exactly."],
+  "director": {"pacing": "slow", "humor": "low", "timeSkips": "ask"}
+ },
+ "memory": {"recall": true, "notes": [{"text": "Sola only appears after the broken wick.", "pri": "should", "scope": {"type": "keyword", "value": "Sola"}}]}
+}

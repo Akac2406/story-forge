@@ -327,7 +327,7 @@ const KEY="story-forge-v2",app=document.getElementById("app"),$=s=>document.quer
 function ap(p,...k){for(const c of k.flat(4)){if(c==null||c===false)continue;p.appendChild(c.nodeType?c:document.createTextNode(String(c)))}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d};
-const VER=126,words=t=>{const m=String(t||"").trim().match(/\S+/g);return m?m.length:0},chName=(c,k)=>"Chapter "+(k+1)+(c.t?" · "+c.t:"");
+const VER=127,words=t=>{const m=String(t||"").trim().match(/\S+/g);return m?m.length:0},chName=(c,k)=>"Chapter "+(k+1)+(c.t?" · "+c.t:"");
 function fixCh(se){const c=(se.chaps||[]).filter(x=>x&&x.i>=0&&x.i<Math.max(1,se.turns.length)).sort((a,b)=>a.i-b.i),out=[];c.forEach(x=>{if(!out.length||x.i>out[out.length-1].i)out.push(x)});if(!out.length||out[0].i!==0)out.unshift({i:0,t:""});se.chaps=out;return out}
 function autoCh(se){const N=se.chapN==null?1500:se.chapN,out=[{i:0,t:""}];if(N>0){let acc=0;se.turns.forEach((t,i)=>{if(t.role==="user"&&i>0&&(N===1?acc>0:acc>=N)){out.push({i,t:""});acc=0}if(t.role==="ai")acc+=words(t.text)})}return out}
 function chapsOf(se){if(!se.chaps)se.chaps=autoCh(se);return fixCh(se)}
@@ -778,11 +778,13 @@ function vHome(){const tab=view.tab||"discover";
   if(!hasKey())ap(m,h("div",{class:"notice"},"Add your OpenRouter key before you play. ",h("div",{class:"row"},h("button",{class:"primary",text:"Open Settings",onclick:()=>go({n:"settings"})}))));
   if(tab==="studio"){vVisualStudio(m);
   }else if(tab==="discover"&&illustratedReader()){
+    if(window.bdSection)bdSection(m);
     readerDiscovery(m,Object.keys(LIB).filter(k=>!LIB[k].sim).map(libStory));
   }else if(tab==="discover"){const ks=Object.keys(LIB);
     const ls=DB.sessions.slice().sort((a,b)=>(b.updated||0)-(a.updated||0))[0],lst=ls&&getStory(ls.storyId);
     if(lst&&ls.turns.length){let sub2=ls.char.name||"",fr=1;if(lst.kind!=="character"){const C=chapsOf(ls);let k=C.length-1;if(ls.pos)C.forEach((c,j)=>{if(c.i<=ls.pos.i)k=j});sub2=chName(C[k],k)+(ls.life?" · Age "+ls.life.age:"");fr=(k+1)/C.length}
       ap(m,h("button",{class:"contc",onclick:()=>go({n:"chat",id:ls.id})},h("small",{text:"CONTINUE READING"}),h("b",{text:lst.title||lst.charName||"Story"}),h("span",{text:sub2}),h("i",null,h("u",{style:"width:"+Math.round(fr*100)+"%"}))))}
+    if(window.bdSection)bdSection(m);
     ap(m,h("button",{class:"simcta",onclick:()=>go({n:"story",id:"lib:sim"})},h("b",{text:"World Simulator"}),h("small",{text:"Enter any story and rewrite it. Tell the guide your world and role, check the preview, then play."})));
     ap(m,h("button",{class:"cta",onclick:()=>go({n:"build"})},h("b",{text:"Build any world"}),h("small",{text:"Name any anime, novel, webnovel, game or show, or describe your own. Play it as a story or live a whole life in it."})));
     if(DB.stories.length)ap(m,h("h2",{text:"My creations"}),h("div",{class:"grid"},DB.stories.map(card)));
@@ -1049,6 +1051,8 @@ function play(st,d){if(!hasKey()&&!(d.simple&&st.prologue)){toast("Add a model p
   if(st.fanfic&&st.fanfic.setup)try{const x=st.fanfic.setup;if(x.memoryMode==="on"||x.memoryRecall)se.memv2=true;if(x.memoryRecall)se.memRecall=true;else if(x.memoryRecall===false&&x.memoryRecallSet)delete se.memRecall;
     if(x.cv)se.cv=JSON.parse(JSON.stringify(x.cv));else if(x.layout)se.cv={settings:{layout:x.layout},scene:{},cast:{},preset:null};
     if(window.SFMem2&&Array.isArray(x.memoryNotes)&&x.memoryNotes.length){let E=se.memEdits||SFMem2.emptyEdits();x.memoryNotes.slice(0,10).forEach((n,i)=>{E=SFMem2.add(E,{id:"qcnote"+i,layer:"permanent",kind:"fact",text:String(n.text||"").slice(0,300),who:(n.who||[]).slice(0,6),pin:true,lock:true,src:"player",t:0})});se.memEdits=E}}catch(e){console.warn("quick create setup failed",e)}
+  /* v127: a bundled story starts each playthrough with its narrator rules and memory notes (copies; the player can edit them). */
+  if(Array.isArray(st.bundleNotes)&&st.bundleNotes.length&&!(se.notes||[]).length)se.notes=JSON.parse(JSON.stringify(st.bundleNotes));
   if(st.fanfic&&st.fanfic.canon&&window.SFFan)try{se.canon=JSON.parse(JSON.stringify(st.fanfic.canon));if(se.canon.mode&&se.canon.mode.player&&se.canon.mode.player.name&&!(d.name||"").trim())se.char.name=se.canon.mode.player.name}catch(e){}
   if(st.blueprint&&window.SFCreator)try{if(st.blueprint.game)se.game=SFCreator.gameSetup(st.blueprint.game);if(st.blueprint.director)se.director=JSON.parse(JSON.stringify(st.blueprint.director))}catch(e){}
   DB.sessions.push(se);save();view={n:"chat",id:se.id};begin(se,st)}
@@ -5165,5 +5169,5 @@ addEventListener("pagehide",()=>{if(idb&&!dbCommit&&!sourceStoreReadOnly)flushDB
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!sourceStoreReadOnly&&DB.syncAuto&&DB.syncPass&&!busy)syncNow(false)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script><script src="visual-customization-v48.js"></script><script src="cinematic-ui-v49.js"></script><script src="character-ui-v50.js"></script><script src="character-studio-v51.js"></script><script src="relationship-map-v52.js"></script><script src="cinematic-profiles-v53.js"></script><script src="cinematic-scenes-v54.js"></script><link rel="stylesheet" href="fanfic-ui.css">
-<script src="source-index.js"></script><script src="pdf-text.js"></script><script src="source-index-app.js"></script><script src="research-engine.js"></script><script src="research-app.js"></script><script src="fanfic-ui.js"></script>
+<script src="source-index.js"></script><script src="pdf-text.js"></script><script src="source-index-app.js"></script><script src="bundle-engine.js"></script><script src="bundle-app.js"></script><script src="research-engine.js"></script><script src="research-app.js"></script><script src="fanfic-ui.js"></script>
 </body></html>
