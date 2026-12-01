@@ -2159,7 +2159,7 @@
       "speech": "Regal",
       "abilities": "Transformation through magic pearl",
       "background": "Rules Seaquestria during the 2017 film.",
-      "firstAppears": 1,
+      "firstAppears": 171,
       "relationships": []
     },
     {
@@ -2175,7 +2175,7 @@
       "speech": "Enthusiastic",
       "abilities": "Swimming and flying according to form",
       "background": "Supports the Mane Six during the film.",
-      "firstAppears": 1,
+      "firstAppears": 171,
       "relationships": []
     },
     {
@@ -2193,7 +2193,7 @@
       "speech": "Clipped, serious",
       "abilities": "Combat experience and volatile horn magic",
       "background": "Antagonist who changes allegiance during the 2017 film.",
-      "firstAppears": 1,
+      "firstAppears": 171,
       "relationships": []
     },
     {
@@ -2209,7 +2209,7 @@
       "speech": "Boisterous",
       "abilities": "Uses acquired magical implements",
       "background": "Invades Equestria during the feature film.",
-      "firstAppears": 1,
+      "firstAppears": 171,
       "relationships": []
     },
     {
@@ -2225,7 +2225,7 @@
       "speech": "Suave",
       "abilities": "Street knowledge",
       "background": "Helps the friends navigate Klugetown.",
-      "firstAppears": 1,
+      "firstAppears": 171,
       "relationships": []
     },
     {
@@ -2241,7 +2241,7 @@
       "speech": "Confident",
       "abilities": "Aerial navigation and ship command",
       "background": "Befriends the Mane Six during their journey.",
-      "firstAppears": 1,
+      "firstAppears": 171,
       "relationships": []
     },
     {
@@ -3409,7 +3409,1169 @@
       "aliases": []
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "nightmare-return",
+      "title": "Nightmare Moon escapes",
+      "summary": "Nightmare Moon returns and threatens to bring eternal night; Twilight's concerns are vindicated.",
+      "at": 2,
+      "order": 1,
+      "who": [
+        "nightmare-moon",
+        "twilight-sparkle",
+        "princess-celestia"
+      ],
+      "where": "",
+      "when": "S1E01",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "luna-restored",
+      "title": "Luna restored through friendship",
+      "summary": "Twilight, Applejack, Rainbow Dash, Pinkie Pie, Fluttershy and Rarity recover the Elements and release Luna from Nightmare Moon.",
+      "at": 3,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "princess-luna",
+        "princess-celestia",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "Everfree Forest",
+      "when": "S1E02",
+      "importance": "major",
+      "requires": [
+        "nightmare-return"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "crusaders-form",
+      "title": "Formation of the Cutie Mark Crusaders",
+      "summary": "Apple Bloom, Sweetie Belle and Scootaloo become friends and decide to pursue their talents together.",
+      "at": 13,
+      "order": 1,
+      "who": [
+        "apple-bloom",
+        "sweetie-belle",
+        "scootaloo"
+      ],
+      "where": "Ponyville",
+      "when": "S1E12",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "first-sonic-rainboom",
+      "title": "Rainbow's Cloudsdale Sonic Rainboom",
+      "summary": "Rainbow Dash performs a spectacular Sonic Rainboom while friends attend a flight competition.",
+      "at": 17,
+      "order": 1,
+      "who": [
+        "rainbow-dash",
+        "fluttershy",
+        "rarity",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S1E16",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "rainboom-childhood-links",
+      "title": "Friends' cutie-mark histories connect",
+      "summary": "The friends learn how Rainbow's earlier Sonic Rainboom shaped each of their childhood paths.",
+      "at": 24,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "rainbow-dash",
+        "rarity",
+        "applejack",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S1E23",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "discord-freed",
+      "title": "Discord returns",
+      "summary": "Discord escapes magical imprisonment and spreads chaos, disrupting the Elements' bond.",
+      "at": 28,
+      "order": 1,
+      "who": [
+        "discord",
+        "twilight-sparkle",
+        "princess-celestia"
+      ],
+      "where": "",
+      "when": "S2E01",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "discord-resealed",
+      "title": "Discord imprisoned again",
+      "summary": "The Mane Six reaffirm their friendships and use the Elements of Harmony to stop Discord.",
+      "at": 29,
+      "order": 1,
+      "who": [
+        "discord",
+        "twilight-sparkle",
+        "rainbow-dash",
+        "applejack",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S2E02",
+      "importance": "major",
+      "requires": [
+        "discord-freed"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "luna-nightmare-night",
+      "title": "Luna reconnects with Ponyville",
+      "summary": "Luna learns how modern ponies perceive her and experiments with meeting them as herself.",
+      "at": 31,
+      "order": 1,
+      "who": [
+        "princess-luna",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S2E04",
+      "importance": "minor",
+      "requires": [
+        "luna-restored"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "hearths-warming-pageant",
+      "title": "Founding tribes' history dramatized",
+      "summary": "A Canterlot pageant recounts how ancient pony tribes overcame division to found Equestria.",
+      "at": 38,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "applejack",
+        "rarity",
+        "rainbow-dash",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S2E11",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "canterlot-wedding-threat",
+      "title": "Royal wedding threatened",
+      "summary": "Chrysalis infiltrates Canterlot by impersonating Cadance as a wedding approaches.",
+      "at": 52,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "princess-cadance",
+        "shining-armor",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S2E25",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "canterlot-wedding-resolved",
+      "title": "Chrysalis defeated at Canterlot",
+      "summary": "Cadance and Shining Armor reunite and repel the changeling invasion.",
+      "at": 53,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "princess-cadance",
+        "shining-armor",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S2E26",
+      "importance": "major",
+      "requires": [
+        "canterlot-wedding-threat"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "crystal-empire-return",
+      "title": "The Crystal Empire reappears",
+      "summary": "The ancient Crystal Empire returns; Sombra threatens it after a long disappearance.",
+      "at": 54,
+      "order": 1,
+      "who": [
+        "king-sombra",
+        "twilight-sparkle",
+        "princess-celestia"
+      ],
+      "where": "",
+      "when": "S3E01",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "crystal-heart-restored",
+      "title": "The Crystal Heart is restored",
+      "summary": "Spike and allies recover the Crystal Heart and end Sombra's hold on the Crystal Empire.",
+      "at": 55,
+      "order": 1,
+      "who": [
+        "spike",
+        "king-sombra",
+        "twilight-sparkle",
+        "princess-cadance",
+        "shining-armor"
+      ],
+      "where": "Crystal Empire",
+      "when": "S3E02",
+      "importance": "major",
+      "requires": [
+        "crystal-empire-return"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "discord-reformation-begins",
+      "title": "Fluttershy offers Discord friendship",
+      "summary": "Fluttershy begins helping Discord reform, giving him a reason to value another being.",
+      "at": 63,
+      "order": 1,
+      "who": [
+        "fluttershy",
+        "discord"
+      ],
+      "where": "",
+      "when": "S3E10",
+      "importance": "major",
+      "requires": [
+        "discord-resealed"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "twilight-ascends",
+      "title": "Twilight becomes an alicorn",
+      "summary": "Twilight resolves the altered destinies of her friends and earns her independent ascension.",
+      "at": 66,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "princess-celestia",
+        "princess-luna",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S3E13",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "princesses-disappear",
+      "title": "Royal sisters vanish",
+      "summary": "Celestia and Luna disappear as dangerous magical growth spreads and Twilight confronts a new crisis.",
+      "at": 67,
+      "order": 1,
+      "who": [
+        "princess-celestia",
+        "princess-luna",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S4E01",
+      "importance": "major",
+      "requires": [
+        "twilight-ascends"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "elements-returned-to-tree",
+      "title": "Elements returned to Harmony's Tree",
+      "summary": "The Mane Six return their Elements to the Tree of Harmony and discover a locked chest.",
+      "at": 68,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "Everfree Forest",
+      "when": "S4E02",
+      "importance": "major",
+      "requires": [
+        "princesses-disappear"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "maud-meets-friends",
+      "title": "Maud enters the wider group",
+      "summary": "Pinkie's sister Maud meets her friends and begins forming distinct connections.",
+      "at": 84,
+      "order": 1,
+      "who": [
+        "maud-pie",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S4E18",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "equestria-games",
+      "title": "Games hosted in Crystal Empire",
+      "summary": "The Crystal Empire holds the Equestria Games; Spike wrestles with public expectations.",
+      "at": 90,
+      "order": 1,
+      "who": [
+        "spike",
+        "princess-cadance"
+      ],
+      "where": "",
+      "when": "S4E24",
+      "importance": "minor",
+      "requires": [
+        "crystal-heart-restored"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "tirek-drains-magic",
+      "title": "Tirek attacks Equestrian magic",
+      "summary": "Tirek steals ordinary magical reserves and threatens the princesses and their subjects.",
+      "at": 91,
+      "order": 1,
+      "who": [
+        "lord-tirek",
+        "twilight-sparkle",
+        "princess-celestia",
+        "princess-luna",
+        "princess-cadance"
+      ],
+      "where": "",
+      "when": "S4E25",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "tirek-defeated",
+      "title": "Tirek defeated and new castle found",
+      "summary": "The Mane Six recover friendship's power, defeat Tirek, and Twilight receives the Castle of Friendship.",
+      "at": 92,
+      "order": 1,
+      "who": [
+        "lord-tirek",
+        "twilight-sparkle",
+        "discord",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S4E26",
+      "importance": "major",
+      "requires": [
+        "tirek-drains-magic",
+        "elements-returned-to-tree"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "equal-village-discovered",
+      "title": "Starlight's village revealed",
+      "summary": "The Cutie Map sends the friends to a community where Starlight enforces equalized cutie marks.",
+      "at": 93,
+      "order": 1,
+      "who": [
+        "starlight-glimmer",
+        "twilight-sparkle",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S5E01",
+      "importance": "major",
+      "requires": [
+        "tirek-defeated"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "equal-village-freed",
+      "title": "Villagers reclaim their talent",
+      "summary": "Starlight's deception is exposed and villagers recover their individual marks.",
+      "at": 94,
+      "order": 1,
+      "who": [
+        "starlight-glimmer",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S5E02",
+      "importance": "major",
+      "requires": [
+        "equal-village-discovered"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "griffonstone-visit",
+      "title": "Return of hope to Griffonstone",
+      "summary": "Rainbow and Pinkie travel to Griffonstone, where Gilda and the local community face historic grievances.",
+      "at": 100,
+      "order": 1,
+      "who": [
+        "rainbow-dash",
+        "pinkie-pie",
+        "gilda"
+      ],
+      "where": "",
+      "when": "S5E08",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "tantabus-confronted",
+      "title": "Luna faces the Tantabus",
+      "summary": "Luna confronts a threat connected to her own guilt in the dream realm.",
+      "at": 105,
+      "order": 1,
+      "who": [
+        "princess-luna",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S5E13",
+      "importance": "minor",
+      "requires": [
+        "luna-restored"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "crusaders-marks",
+      "title": "Crusaders earn their cutie marks",
+      "summary": "Apple Bloom, Sweetie Belle and Scootaloo help Diamond Tiara and discover their shared vocation.",
+      "at": 110,
+      "order": 1,
+      "who": [
+        "apple-bloom",
+        "sweetie-belle",
+        "scootaloo",
+        "diamond-tiara"
+      ],
+      "where": "",
+      "when": "S5E18",
+      "importance": "major",
+      "requires": [
+        "crusaders-form"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "starlight-alters-history",
+      "title": "Starlight changes a crucial childhood event",
+      "summary": "Starlight uses a time spell to prevent Rainbow's childhood Sonic Rainboom, producing altered futures.",
+      "at": 117,
+      "order": 1,
+      "who": [
+        "starlight-glimmer",
+        "twilight-sparkle",
+        "rainbow-dash"
+      ],
+      "where": "",
+      "when": "S5E25",
+      "importance": "major",
+      "requires": [
+        "equal-village-freed"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "starlight-reforms",
+      "title": "Starlight accepts Twilight's friendship",
+      "summary": "Twilight restores the timeline and Starlight agrees to seek a new path.",
+      "at": 118,
+      "order": 1,
+      "who": [
+        "starlight-glimmer",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S5E26",
+      "importance": "major",
+      "requires": [
+        "starlight-alters-history"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "flurry-born",
+      "title": "Flurry Heart's power disrupts Crystal Heart",
+      "summary": "The birth of Flurry Heart creates an unexpected magical crisis in the Crystal Empire.",
+      "at": 119,
+      "order": 1,
+      "who": [
+        "princess-flurry-heart",
+        "princess-cadance",
+        "shining-armor",
+        "twilight-sparkle",
+        "sunburst"
+      ],
+      "where": "",
+      "when": "S6E01",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "flurry-crystal-heart",
+      "title": "Crystal Heart repaired after Flurry's birth",
+      "summary": "Sunburst and Twilight help restore magical stability in the Empire.",
+      "at": 120,
+      "order": 1,
+      "who": [
+        "sunburst",
+        "twilight-sparkle",
+        "princess-cadance",
+        "princess-flurry-heart"
+      ],
+      "where": "",
+      "when": "S6E02",
+      "importance": "major",
+      "requires": [
+        "flurry-born"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "ember-dragon-lord",
+      "title": "Ember becomes Dragon Lord",
+      "summary": "Spike participates in a leadership contest and helps Ember claim the role.",
+      "at": 123,
+      "order": 1,
+      "who": [
+        "spike",
+        "dragon-lord-ember"
+      ],
+      "where": "",
+      "when": "S6E05",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "starlight-trixie",
+      "title": "Starlight and Trixie become friends",
+      "summary": "Starlight finds common ground with Trixie, testing Twilight's trust.",
+      "at": 124,
+      "order": 1,
+      "who": [
+        "starlight-glimmer",
+        "trixie-lulamoon",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S6E06",
+      "importance": "minor",
+      "requires": [
+        "starlight-reforms"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "dash-wonderbolt",
+      "title": "Rainbow joins the Wonderbolts",
+      "summary": "Rainbow Dash achieves a major personal flying ambition and learns about team culture.",
+      "at": 125,
+      "order": 1,
+      "who": [
+        "rainbow-dash"
+      ],
+      "where": "",
+      "when": "S6E07",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "thorax-spike",
+      "title": "Spike befriends Thorax",
+      "summary": "Spike helps a peaceful changeling gain acceptance despite suspicion.",
+      "at": 134,
+      "order": 1,
+      "who": [
+        "spike",
+        "thorax"
+      ],
+      "where": "",
+      "when": "S6E16",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "changelings-capture-leaders",
+      "title": "Chrysalis kidnaps rulers",
+      "summary": "Chrysalis takes key figures captive and Starlight leads an unusual rescue party.",
+      "at": 143,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "starlight-glimmer",
+        "discord",
+        "trixie-lulamoon",
+        "thorax"
+      ],
+      "where": "",
+      "when": "S6E25",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "thorax-changelings-transform",
+      "title": "Changelings change under Thorax",
+      "summary": "Chrysalis's regime falls and a newly transformed changeling community follows Thorax.",
+      "at": 144,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "thorax",
+        "starlight-glimmer",
+        "trixie-lulamoon",
+        "discord"
+      ],
+      "where": "",
+      "when": "S6E26",
+      "importance": "major",
+      "requires": [
+        "changelings-capture-leaders",
+        "thorax-spike"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "royal-sisters-reconcile",
+      "title": "Celestia and Luna share each other's burdens",
+      "summary": "Starlight intervenes in a quarrel between the royal sisters, offering both a new perspective.",
+      "at": 154,
+      "order": 1,
+      "who": [
+        "princess-celestia",
+        "princess-luna",
+        "starlight-glimmer"
+      ],
+      "where": "",
+      "when": "S7E10",
+      "importance": "minor",
+      "requires": [
+        "luna-restored"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "apple-family-history",
+      "title": "Apple family learns about its parents",
+      "summary": "The Apple siblings hear the story of their parents and old Pear-family conflict.",
+      "at": 157,
+      "order": 1,
+      "who": [
+        "applejack",
+        "big-macintosh",
+        "apple-bloom",
+        "grand-pear"
+      ],
+      "where": "",
+      "when": "S7E13",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "pillars-discovered",
+      "title": "Lost Pillars and old spell investigated",
+      "summary": "Twilight and her allies learn the history of Starswirl and the ancient Pillars.",
+      "at": 169,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "starswirl-the-bearded",
+        "stygian"
+      ],
+      "where": "",
+      "when": "S7E25",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "pillars-return",
+      "title": "Pillars restored and Stygian freed",
+      "summary": "The Pillars return to modern Equestria and the Pony of Shadows crisis ends with Stygian's rescue.",
+      "at": 170,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "starswirl-the-bearded",
+        "stygian",
+        "rockhoof",
+        "mage-meadowbrook",
+        "mistmane",
+        "flash-magnus",
+        "somnambula"
+      ],
+      "where": "",
+      "when": "S7E26",
+      "importance": "major",
+      "requires": [
+        "pillars-discovered"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "storm-king-invasion",
+      "title": "Storm King attacks Canterlot",
+      "summary": "Storm King's forces invade a friendship celebration, forcing Twilight's group beyond Equestria.",
+      "at": 171,
+      "order": 1,
+      "who": [
+        "storm-king",
+        "tempest-shadow",
+        "twilight-sparkle",
+        "princess-celestia",
+        "princess-luna",
+        "princess-cadance"
+      ],
+      "where": "",
+      "when": "movie",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "storm-king-defeat",
+      "title": "Equestria saved from Storm King",
+      "summary": "Twilight's friends and newfound allies oppose the invaders and Tempest changes allegiance.",
+      "at": 171,
+      "order": 1,
+      "who": [
+        "storm-king",
+        "tempest-shadow",
+        "twilight-sparkle",
+        "princess-skystar",
+        "queen-novo",
+        "capper",
+        "captain-celaeno"
+      ],
+      "where": "",
+      "when": "movie",
+      "importance": "major",
+      "requires": [
+        "storm-king-invasion"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "school-opens",
+      "title": "Twilight opens School of Friendship",
+      "summary": "Twilight and her friends found a school for different species to learn friendship.",
+      "at": 172,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "sandbar",
+        "ocellus",
+        "smolder",
+        "gallus",
+        "silverstream",
+        "yona",
+        "chancellor-neighsay"
+      ],
+      "where": "",
+      "when": "S8E01",
+      "importance": "major",
+      "requires": [
+        "tirek-defeated"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "school-stays-open",
+      "title": "School of Friendship defended",
+      "summary": "Twilight resists a narrow institutional view of friendship education and keeps the school open.",
+      "at": 173,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "chancellor-neighsay",
+        "sandbar",
+        "ocellus",
+        "smolder",
+        "gallus",
+        "silverstream",
+        "yona"
+      ],
+      "where": "",
+      "when": "S8E02",
+      "importance": "major",
+      "requires": [
+        "school-opens"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "spike-wings",
+      "title": "Spike gains wings",
+      "summary": "Spike's dragon molt changes his body and abilities.",
+      "at": 182,
+      "order": 1,
+      "who": [
+        "spike"
+      ],
+      "where": "",
+      "when": "S8E11",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "mean-six-created",
+      "title": "Chrysalis creates hostile doubles",
+      "summary": "Chrysalis makes magical imitations of the Mane Six in pursuit of their power.",
+      "at": 184,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "twilight-sparkle",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S8E13",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "student-six-test",
+      "title": "Students face hidden trial",
+      "summary": "The Student Six explore beneath the School and confront a magical test of friendship.",
+      "at": 193,
+      "order": 1,
+      "who": [
+        "sandbar",
+        "ocellus",
+        "smolder",
+        "gallus",
+        "silverstream",
+        "yona"
+      ],
+      "where": "",
+      "when": "S8E22",
+      "importance": "minor",
+      "requires": [
+        "school-opens"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "cozy-threat",
+      "title": "Cozy Glow endangers Equestrian magic",
+      "summary": "Cozy Glow's plot disrupts magic and threatens the School of Friendship.",
+      "at": 196,
+      "order": 1,
+      "who": [
+        "cozy-glow",
+        "twilight-sparkle",
+        "starlight-glimmer"
+      ],
+      "where": "",
+      "when": "S8E25",
+      "importance": "major",
+      "requires": [
+        "school-opens"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "cozy-defeated",
+      "title": "School rescued from Cozy Glow",
+      "summary": "The Student Six uncover Cozy Glow's scheme and help restore magic.",
+      "at": 197,
+      "order": 1,
+      "who": [
+        "cozy-glow",
+        "sandbar",
+        "ocellus",
+        "smolder",
+        "gallus",
+        "silverstream",
+        "yona"
+      ],
+      "where": "",
+      "when": "S8E26",
+      "importance": "major",
+      "requires": [
+        "cozy-threat",
+        "student-six-test"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "hearths-warming-gifts",
+      "title": "Best Gift Ever holiday events",
+      "summary": "Friends try to exchange gifts thoughtfully during Hearth's Warming.",
+      "at": 198,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "spike",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "gift",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "royal-retirement-announced",
+      "title": "Celestia and Luna plan to retire",
+      "summary": "The royal sisters ask Twilight to prepare for leadership while old enemies begin moving again.",
+      "at": 199,
+      "order": 1,
+      "who": [
+        "princess-celestia",
+        "princess-luna",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S9E01",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "sombra-falls-again",
+      "title": "Sombra defeated after renewed attack",
+      "summary": "Twilight and her friends rally to face a new invasion from King Sombra.",
+      "at": 200,
+      "order": 1,
+      "who": [
+        "king-sombra",
+        "twilight-sparkle",
+        "princess-celestia",
+        "princess-luna"
+      ],
+      "where": "",
+      "when": "S9E02",
+      "importance": "major",
+      "requires": [
+        "royal-retirement-announced"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "villains-cooperate",
+      "title": "The antagonist trio forms uneasy alliance",
+      "summary": "Chrysalis, Tirek and Cozy Glow cooperate in pursuit of a magical advantage.",
+      "at": 206,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "lord-tirek",
+        "cozy-glow"
+      ],
+      "where": "",
+      "when": "S9E08",
+      "importance": "major",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "sisters-take-holiday",
+      "title": "Celestia and Luna enjoy time away",
+      "summary": "The princesses leave Twilight to practice royal duties while they take a holiday.",
+      "at": 211,
+      "order": 1,
+      "who": [
+        "princess-celestia",
+        "princess-luna",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S9E13",
+      "importance": "minor",
+      "requires": [
+        "royal-retirement-announced"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "hope-hollow",
+      "title": "Rainbow Roadtrip to Hope Hollow",
+      "summary": "The friends visit Hope Hollow and help a struggling community reconnect.",
+      "at": 212,
+      "order": 1,
+      "who": [
+        "rainbow-dash",
+        "twilight-sparkle",
+        "applejack",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "roadtrip",
+      "importance": "minor",
+      "requires": [],
+      "origin": "canon"
+    },
+    {
+      "id": "summer-sun-setback",
+      "title": "Festival preparations targeted",
+      "summary": "Twilight prepares the Summer Sun Celebration while hidden enemies disrupt the plan.",
+      "at": 216,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "queen-chrysalis",
+        "lord-tirek",
+        "cozy-glow"
+      ],
+      "where": "",
+      "when": "S9E17",
+      "importance": "minor",
+      "requires": [
+        "royal-retirement-announced"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "final-villain-attack",
+      "title": "Three villains mount a final attack",
+      "summary": "Chrysalis, Tirek and Cozy Glow challenge Equestria's unity and threaten its leaders.",
+      "at": 223,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "lord-tirek",
+        "cozy-glow",
+        "twilight-sparkle"
+      ],
+      "where": "",
+      "when": "S9E24",
+      "importance": "major",
+      "requires": [
+        "villains-cooperate"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "final-villain-defeat",
+      "title": "Equestria unites against the villains",
+      "summary": "Friendship alliances across peoples and kingdoms defeat the invading trio.",
+      "at": 224,
+      "order": 1,
+      "who": [
+        "queen-chrysalis",
+        "lord-tirek",
+        "cozy-glow",
+        "twilight-sparkle",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S9E25",
+      "importance": "major",
+      "requires": [
+        "final-villain-attack"
+      ],
+      "origin": "canon"
+    },
+    {
+      "id": "twilight-reign",
+      "title": "Twilight's later reign",
+      "summary": "A future Twilight demonstrates how friendship continues through major life changes.",
+      "at": 225,
+      "order": 1,
+      "who": [
+        "twilight-sparkle",
+        "spike",
+        "applejack",
+        "rainbow-dash",
+        "rarity",
+        "fluttershy",
+        "pinkie-pie"
+      ],
+      "where": "",
+      "when": "S9E26",
+      "importance": "major",
+      "requires": [
+        "final-villain-defeat",
+        "royal-retirement-announced"
+      ],
+      "origin": "canon"
+    }
+  ],
   "story": {
     "title": "Equestrian Adventures",
     "setting": "Equestria, several years before the series begins. Vitaelia awakens in the Everfree Forest; Celestia still rules, Luna remains on the moon, and Twilight has not yet moved to Ponyville.",
@@ -3520,6 +4682,87 @@
   },
   "memory": {
     "recall": true,
-    "notes": []
+    "notes": [
+      {
+        "text": "Opening continuity: Vitaelia is an ivory-white unicorn with long pure silver-white mane and tail, gold eyes, spiral horn, Tree of Life cutie mark; NO wings or crown, no black highlights; weak life magic.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Vitaelia is the lost biological youngest sister of Celestia and Luna. The sisters searched long ago and believe her lost; NO one knows she has awakened. Reunion requires gradual evidence and both recognize her while she is still a unicorn.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "The Tree of Life is original lore, ancient and distinct from canon Tree of Harmony. It deteriorated before any guardian. Vitaelia earns restoration and independent ascension; no other character can permanently replace her.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Primordial Life and Death authorities are exclusive categorical jurisdictions. Twilight's canon alicorn story is independent; Tirek cannot steal primordial jurisdiction through normal magic absorption.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Nine earned stages from instinctive unicorn to primordial mastery; no instant ascension. Current stage starts I; track actual capabilities and fatigue.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Thanatos, a possible adult-only future partner and Primordial Death sovereign, must not appear before Vitaelia is adult AND ascended. Aetherbloom and possible children are unchosen future arcs, not current reality.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Preserve Twilight and Mane Six achievements unless changed prerequisites make them impossible. NPCs never know narrator-only future canon or private conversations.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Only the player determines Vitaelia's dialogue, thoughts, emotions and choices. Third-person limited, slow-paced original prose; ask before large time skips and continue chapter across responses.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "At start it is years before Season 1: Celestia reigns; Luna remains imprisoned; Twilight has not yet moved to Ponyville; Vitaelia wakes under Everfree roots.",
+        "pri": "must",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      },
+      {
+        "text": "Original lore and G4 animated canon must be separated. Secondary sources including Journal of the Two Sisters and IDW comics must be marked secondary and never override animation without review.",
+        "pri": "should",
+        "scope": {
+          "type": "always",
+          "value": ""
+        }
+      }
+    ]
   }
 }
