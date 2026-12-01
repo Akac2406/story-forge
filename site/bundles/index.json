@@ -1,5 +1,15 @@
 {
- "format": "story-forge-bundle-catalog",
- "version": 1,
- "bundles": []
+  "format": "story-forge-bundle-catalog",
+  "version": 1,
+  "bundles": [
+    {
+      "id": "equestrian-adventures",
+      "title": "Equestrian Adventures",
+      "summary": "A complete Vitaelia prequel with nine seasons of G4 episode context, the 2017 film, specials, and a structured eight-volume Story Bible.",
+      "revision": 1,
+      "file": "bundles/equestrian-adventures.json",
+      "sha256": "aeaf27db2aea3a40c04d700323b9da4732cbd0c4e1ac349daf774ee6b6e2375e",
+      "size": 187188
+    }
+  ]
 }
