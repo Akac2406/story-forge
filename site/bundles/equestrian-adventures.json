@@ -1,0 +1,1263 @@
+{
+  "format": "story-forge-bundle",
+  "version": 1,
+  "id": "equestrian-adventures",
+  "revision": 1,
+  "title": "Equestrian Adventures",
+  "summary": "A canon-aware, character-led Friendship Is Magic adventure following Vitaelia, the long-lost unicorn sister of Celestia and Luna, on a gradual path toward her own identity and primordial life magic.",
+  "tags": [
+    "My Little Pony",
+    "G4",
+    "Fanfiction",
+    "Fantasy",
+    "Original Character",
+    "Canon Aware"
+  ],
+  "creator": {
+    "name": "Equestrian Adventures Story Bible"
+  },
+  "contentNotes": "Original fanfiction setting and summaries. All show-specific summaries are newly written and no episode dialogue or transcripts are included. Extra references (books and comics) are marked secondary, not automatically blended with the television continuity.",
+  "timeline": [
+    {
+      "n": 1,
+      "label": "Pre-series: The Forgotten Bloom",
+      "summary": "Original-story starting period, several years before Nightmare Moon's return. Vitaelia awakens beneath ancient roots in the Everfree Forest; Celestia rules, Luna remains imprisoned, Twilight has not yet moved to Ponyville. This is fanfiction material, not an MLP episode."
+    },
+    {
+      "n": 2,
+      "label": "S1E01 · Friendship Is Magic, Part 1",
+      "summary": "Twilight investigates Nightmare Moon's prophecy and travels to Ponyville before the Summer Sun Celebration."
+    },
+    {
+      "n": 3,
+      "label": "S1E02 · Friendship Is Magic, Part 2",
+      "summary": "Twilight and five new friends enter the Everfree Forest, awaken the Elements of Harmony, defeat Nightmare Moon and restore Luna."
+    },
+    {
+      "n": 4,
+      "label": "S1E03 · The Ticket Master",
+      "summary": "Episode 3 of season 1: The Ticket Master. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 5,
+      "label": "S1E04 · Applebuck Season",
+      "summary": "Episode 4 of season 1: Applebuck Season. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 6,
+      "label": "S1E05 · Griffon the Brush Off",
+      "summary": "Episode 5 of season 1: Griffon the Brush Off. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 7,
+      "label": "S1E06 · Boast Busters",
+      "summary": "Episode 6 of season 1: Boast Busters. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 8,
+      "label": "S1E07 · Dragonshy",
+      "summary": "Episode 7 of season 1: Dragonshy. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 9,
+      "label": "S1E08 · Look Before You Sleep",
+      "summary": "Episode 8 of season 1: Look Before You Sleep. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 10,
+      "label": "S1E09 · Bridle Gossip",
+      "summary": "Ponies wrongly fear Zecora, a zebra living in the Everfree, until their assumptions are challenged."
+    },
+    {
+      "n": 11,
+      "label": "S1E10 · Swarm of the Century",
+      "summary": "Episode 10 of season 1: Swarm of the Century. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 12,
+      "label": "S1E11 · Winter Wrap Up",
+      "summary": "Episode 11 of season 1: Winter Wrap Up. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 13,
+      "label": "S1E12 · Call of the Cutie",
+      "summary": "Apple Bloom, Scootaloo and Sweetie Belle begin the Cutie Mark Crusaders."
+    },
+    {
+      "n": 14,
+      "label": "S1E13 · Fall Weather Friends",
+      "summary": "Episode 13 of season 1: Fall Weather Friends. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 15,
+      "label": "S1E14 · Suited for Success",
+      "summary": "Episode 14 of season 1: Suited for Success. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 16,
+      "label": "S1E15 · Feeling Pinkie Keen",
+      "summary": "Episode 15 of season 1: Feeling Pinkie Keen. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 17,
+      "label": "S1E16 · Sonic Rainboom",
+      "summary": "Rainbow Dash performs a Sonic Rainboom at a Cloudsdale competition; her friends support her."
+    },
+    {
+      "n": 18,
+      "label": "S1E17 · Stare Master",
+      "summary": "Episode 17 of season 1: Stare Master. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 19,
+      "label": "S1E18 · The Show Stoppers",
+      "summary": "Episode 18 of season 1: The Show Stoppers. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 20,
+      "label": "S1E19 · A Dog and Pony Show",
+      "summary": "Episode 19 of season 1: A Dog and Pony Show. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 21,
+      "label": "S1E20 · Green Isn't Your Color",
+      "summary": "Episode 20 of season 1: Green Isn't Your Color. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 22,
+      "label": "S1E21 · Over a Barrel",
+      "summary": "Episode 21 of season 1: Over a Barrel. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 23,
+      "label": "S1E22 · A Bird in the Hoof",
+      "summary": "Episode 22 of season 1: A Bird in the Hoof. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 24,
+      "label": "S1E23 · The Cutie Mark Chronicles",
+      "summary": "The six friends connect their individual childhood cutie-mark stories to Rainbow Dash's Sonic Rainboom."
+    },
+    {
+      "n": 25,
+      "label": "S1E24 · Owl's Well That Ends Well",
+      "summary": "Episode 24 of season 1: Owl's Well That Ends Well. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 26,
+      "label": "S1E25 · Party of One",
+      "summary": "Episode 25 of season 1: Party of One. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 27,
+      "label": "S1E26 · The Best Night Ever",
+      "summary": "Episode 26 of season 1: The Best Night Ever. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight begins her life in Ponyville and the six friends develop loyalty, honesty, generosity, kindness, laughter, and magic as the Elements of Harmony."
+    },
+    {
+      "n": 28,
+      "label": "S2E01 · The Return of Harmony, Part 1",
+      "summary": "Discord breaks free and turns the friendship between the Element bearers against them."
+    },
+    {
+      "n": 29,
+      "label": "S2E02 · The Return of Harmony, Part 2",
+      "summary": "Twilight restores the friendships that Discord distorted, and the six reseal him."
+    },
+    {
+      "n": 30,
+      "label": "S2E03 · Lesson Zero",
+      "summary": "Episode 3 of season 2: Lesson Zero. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 31,
+      "label": "S2E04 · Luna Eclipsed",
+      "summary": "Luna tries to reconnect with Ponyville on Nightmare Night despite fear of her former image."
+    },
+    {
+      "n": 32,
+      "label": "S2E05 · Sisterhooves Social",
+      "summary": "Episode 5 of season 2: Sisterhooves Social. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 33,
+      "label": "S2E06 · The Cutie Pox",
+      "summary": "Episode 6 of season 2: The Cutie Pox. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 34,
+      "label": "S2E07 · May the Best Pet Win!",
+      "summary": "Episode 7 of season 2: May the Best Pet Win!. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 35,
+      "label": "S2E08 · The Mysterious Mare Do Well",
+      "summary": "Episode 8 of season 2: The Mysterious Mare Do Well. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 36,
+      "label": "S2E09 · Sweet and Elite",
+      "summary": "Episode 9 of season 2: Sweet and Elite. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 37,
+      "label": "S2E10 · Secret of My Excess",
+      "summary": "Episode 10 of season 2: Secret of My Excess. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 38,
+      "label": "S2E11 · Hearth's Warming Eve",
+      "summary": "A pageant tells the early story of the three pony tribes setting aside conflict to found Equestria."
+    },
+    {
+      "n": 39,
+      "label": "S2E12 · Family Appreciation Day",
+      "summary": "Episode 12 of season 2: Family Appreciation Day. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 40,
+      "label": "S2E13 · Baby Cakes",
+      "summary": "Episode 13 of season 2: Baby Cakes. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 41,
+      "label": "S2E14 · The Last Roundup",
+      "summary": "Episode 14 of season 2: The Last Roundup. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 42,
+      "label": "S2E15 · The Super Speedy Cider Squeezy 6000",
+      "summary": "Episode 15 of season 2: The Super Speedy Cider Squeezy 6000. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 43,
+      "label": "S2E16 · Read It and Weep",
+      "summary": "Episode 16 of season 2: Read It and Weep. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 44,
+      "label": "S2E17 · Hearts and Hooves Day",
+      "summary": "Episode 17 of season 2: Hearts and Hooves Day. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 45,
+      "label": "S2E18 · A Friend in Deed",
+      "summary": "Episode 18 of season 2: A Friend in Deed. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 46,
+      "label": "S2E19 · Putting Your Hoof Down",
+      "summary": "Episode 19 of season 2: Putting Your Hoof Down. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 47,
+      "label": "S2E20 · It's About Time",
+      "summary": "Episode 20 of season 2: It's About Time. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 48,
+      "label": "S2E21 · Dragon Quest",
+      "summary": "Episode 21 of season 2: Dragon Quest. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 49,
+      "label": "S2E22 · Hurricane Fluttershy",
+      "summary": "Episode 22 of season 2: Hurricane Fluttershy. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 50,
+      "label": "S2E23 · Ponyville Confidential",
+      "summary": "Episode 23 of season 2: Ponyville Confidential. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 51,
+      "label": "S2E24 · MMMystery on the Friendship Express",
+      "summary": "Episode 24 of season 2: MMMystery on the Friendship Express. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Discord's return, Luna's reintegration and a royal wedding broaden the friends' responsibilities while preserving their personal conflicts."
+    },
+    {
+      "n": 52,
+      "label": "S2E25 · A Canterlot Wedding, Part 1",
+      "summary": "Twilight recognizes an impostor bride while Shining Armor and Cadance's wedding approaches."
+    },
+    {
+      "n": 53,
+      "label": "S2E26 · A Canterlot Wedding, Part 2",
+      "summary": "Queen Chrysalis's changeling invasion is stopped by Cadance and Shining Armor's united magic."
+    },
+    {
+      "n": 54,
+      "label": "S3E01 · The Crystal Empire, Part 1",
+      "summary": "The Crystal Empire returns from its disappearance and King Sombra threatens its inhabitants."
+    },
+    {
+      "n": 55,
+      "label": "S3E02 · The Crystal Empire, Part 2",
+      "summary": "The Crystal Heart is restored and Sombra's threat is ended with help from Spike and the Crystal Ponies."
+    },
+    {
+      "n": 56,
+      "label": "S3E03 · Too Many Pinkie Pies",
+      "summary": "Episode 3 of season 3: Too Many Pinkie Pies. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 57,
+      "label": "S3E04 · One Bad Apple",
+      "summary": "Episode 4 of season 3: One Bad Apple. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 58,
+      "label": "S3E05 · Magic Duel",
+      "summary": "Episode 5 of season 3: Magic Duel. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 59,
+      "label": "S3E06 · Sleepless in Ponyville",
+      "summary": "Episode 6 of season 3: Sleepless in Ponyville. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 60,
+      "label": "S3E07 · Wonderbolts Academy",
+      "summary": "Episode 7 of season 3: Wonderbolts Academy. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 61,
+      "label": "S3E08 · Apple Family Reunion",
+      "summary": "Episode 8 of season 3: Apple Family Reunion. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 62,
+      "label": "S3E09 · Spike at Your Service",
+      "summary": "Episode 9 of season 3: Spike at Your Service. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 63,
+      "label": "S3E10 · Keep Calm and Flutter On",
+      "summary": "Fluttershy is asked to reform Discord through friendship rather than confrontation."
+    },
+    {
+      "n": 64,
+      "label": "S3E11 · Just for Sidekicks",
+      "summary": "Episode 11 of season 3: Just for Sidekicks. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 65,
+      "label": "S3E12 · Games Ponies Play",
+      "summary": "Episode 12 of season 3: Games Ponies Play. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Crystal Empire reappears; Twilight's path changes after a destiny-altering spell and her earned ascension."
+    },
+    {
+      "n": 66,
+      "label": "S3E13 · Magical Mystery Cure",
+      "summary": "Twilight reverses a spell that altered her friends' destinies and ascends to become an alicorn."
+    },
+    {
+      "n": 67,
+      "label": "S4E01 · Princess Twilight Sparkle, Part 1",
+      "summary": "Celestia and Luna disappear; Twilight must understand the Tree of Harmony's connection to the Elements."
+    },
+    {
+      "n": 68,
+      "label": "S4E02 · Princess Twilight Sparkle, Part 2",
+      "summary": "The Elements are returned to the Tree of Harmony, revealing a mysterious chest."
+    },
+    {
+      "n": 69,
+      "label": "S4E03 · Castle Mane-ia",
+      "summary": "Episode 3 of season 4: Castle Mane-ia. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 70,
+      "label": "S4E04 · Daring Don't",
+      "summary": "Episode 4 of season 4: Daring Don't. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 71,
+      "label": "S4E05 · Flight to the Finish",
+      "summary": "Episode 5 of season 4: Flight to the Finish. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 72,
+      "label": "S4E06 · Power Ponies",
+      "summary": "Episode 6 of season 4: Power Ponies. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 73,
+      "label": "S4E07 · Bats!",
+      "summary": "Episode 7 of season 4: Bats!. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 74,
+      "label": "S4E08 · Rarity Takes Manehattan",
+      "summary": "Episode 8 of season 4: Rarity Takes Manehattan. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 75,
+      "label": "S4E09 · Pinkie Apple Pie",
+      "summary": "Episode 9 of season 4: Pinkie Apple Pie. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 76,
+      "label": "S4E10 · Rainbow Falls",
+      "summary": "Episode 10 of season 4: Rainbow Falls. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 77,
+      "label": "S4E11 · Three's a Crowd",
+      "summary": "Episode 11 of season 4: Three's a Crowd. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 78,
+      "label": "S4E12 · Pinkie Pride",
+      "summary": "Episode 12 of season 4: Pinkie Pride. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 79,
+      "label": "S4E13 · Simple Ways",
+      "summary": "Episode 13 of season 4: Simple Ways. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 80,
+      "label": "S4E14 · Filli Vanilli",
+      "summary": "Episode 14 of season 4: Filli Vanilli. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 81,
+      "label": "S4E15 · Twilight Time",
+      "summary": "Episode 15 of season 4: Twilight Time. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 82,
+      "label": "S4E16 · It Ain't Easy Being Breezies",
+      "summary": "Episode 16 of season 4: It Ain't Easy Being Breezies. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 83,
+      "label": "S4E17 · Somepony to Watch Over Me",
+      "summary": "Episode 17 of season 4: Somepony to Watch Over Me. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 84,
+      "label": "S4E18 · Maud Pie",
+      "summary": "Episode 18 of season 4: Maud Pie. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 85,
+      "label": "S4E19 · For Whom the Sweetie Belle Toils",
+      "summary": "Episode 19 of season 4: For Whom the Sweetie Belle Toils. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 86,
+      "label": "S4E20 · Leap of Faith",
+      "summary": "Episode 20 of season 4: Leap of Faith. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 87,
+      "label": "S4E21 · Testing Testing 1, 2, 3",
+      "summary": "Episode 21 of season 4: Testing Testing 1, 2, 3. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 88,
+      "label": "S4E22 · Trade Ya!",
+      "summary": "Episode 22 of season 4: Trade Ya!. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 89,
+      "label": "S4E23 · Inspiration Manifestation",
+      "summary": "Episode 23 of season 4: Inspiration Manifestation. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 90,
+      "label": "S4E24 · Equestria Games",
+      "summary": "Episode 24 of season 4: Equestria Games. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. The Tree of Harmony, locked chest, friendship keys and Tirek crisis culminate in Twilight's new castle."
+    },
+    {
+      "n": 91,
+      "label": "S4E25 · Twilight's Kingdom, Part 1",
+      "summary": "Tirek absorbs conventional magic, and the princesses entrust Twilight with a dangerous defense."
+    },
+    {
+      "n": 92,
+      "label": "S4E26 · Twilight's Kingdom, Part 2",
+      "summary": "Twilight and her friends use friendship's power to stop Tirek and open the chest, receiving a castle."
+    },
+    {
+      "n": 93,
+      "label": "S5E01 · The Cutie Map, Part 1",
+      "summary": "Starlight Glimmer rules a village that suppresses cutie marks and individual talents."
+    },
+    {
+      "n": 94,
+      "label": "S5E02 · The Cutie Map, Part 2",
+      "summary": "Starlight's deception is exposed; villagers reclaim their marks and she escapes."
+    },
+    {
+      "n": 95,
+      "label": "S5E03 · Castle Sweet Castle",
+      "summary": "Episode 3 of season 5: Castle Sweet Castle. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 96,
+      "label": "S5E04 · Bloom & Gloom",
+      "summary": "Episode 4 of season 5: Bloom & Gloom. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 97,
+      "label": "S5E05 · Tanks for the Memories",
+      "summary": "Episode 5 of season 5: Tanks for the Memories. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 98,
+      "label": "S5E06 · Appleoosa's Most Wanted",
+      "summary": "Episode 6 of season 5: Appleoosa's Most Wanted. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 99,
+      "label": "S5E07 · Make New Friends but Keep Discord",
+      "summary": "Episode 7 of season 5: Make New Friends but Keep Discord. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 100,
+      "label": "S5E08 · The Lost Treasure of Griffonstone",
+      "summary": "Episode 8 of season 5: The Lost Treasure of Griffonstone. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 101,
+      "label": "S5E09 · Slice of Life",
+      "summary": "Episode 9 of season 5: Slice of Life. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 102,
+      "label": "S5E10 · Princess Spike",
+      "summary": "Episode 10 of season 5: Princess Spike. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 103,
+      "label": "S5E11 · Party Pooped",
+      "summary": "Episode 11 of season 5: Party Pooped. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 104,
+      "label": "S5E12 · Amending Fences",
+      "summary": "Episode 12 of season 5: Amending Fences. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 105,
+      "label": "S5E13 · Do Princesses Dream of Magic Sheep?",
+      "summary": "Episode 13 of season 5: Do Princesses Dream of Magic Sheep?. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 106,
+      "label": "S5E14 · Canterlot Boutique",
+      "summary": "Episode 14 of season 5: Canterlot Boutique. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 107,
+      "label": "S5E15 · Rarity Investigates!",
+      "summary": "Episode 15 of season 5: Rarity Investigates!. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 108,
+      "label": "S5E16 · Made in Manehattan",
+      "summary": "Episode 16 of season 5: Made in Manehattan. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 109,
+      "label": "S5E17 · Brotherhooves Social",
+      "summary": "Episode 17 of season 5: Brotherhooves Social. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 110,
+      "label": "S5E18 · Crusaders of the Lost Mark",
+      "summary": "The Cutie Mark Crusaders help Diamond Tiara and finally receive their matching cutie marks."
+    },
+    {
+      "n": 111,
+      "label": "S5E19 · The One Where Pinkie Pie Knows",
+      "summary": "Episode 19 of season 5: The One Where Pinkie Pie Knows. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 112,
+      "label": "S5E20 · Hearthbreakers",
+      "summary": "Episode 20 of season 5: Hearthbreakers. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 113,
+      "label": "S5E21 · Scare Master",
+      "summary": "Episode 21 of season 5: Scare Master. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 114,
+      "label": "S5E22 · What About Discord?",
+      "summary": "Episode 22 of season 5: What About Discord?. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 115,
+      "label": "S5E23 · The Hooffields and McColts",
+      "summary": "Episode 23 of season 5: The Hooffields and McColts. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 116,
+      "label": "S5E24 · The Mane Attraction",
+      "summary": "Episode 24 of season 5: The Mane Attraction. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Starlight Glimmer challenges individuality, the Cutie Map directs missions, and the Crusaders find their calling."
+    },
+    {
+      "n": 117,
+      "label": "S5E25 · The Cutie Re-Mark, Part 1",
+      "summary": "Starlight alters the past by preventing Rainbow Dash's childhood Sonic Rainboom."
+    },
+    {
+      "n": 118,
+      "label": "S5E26 · The Cutie Re-Mark, Part 2",
+      "summary": "Twilight witnesses disastrous altered futures and persuades Starlight to try a different path."
+    },
+    {
+      "n": 119,
+      "label": "S6E01 · The Crystalling, Part 1",
+      "summary": "Flurry Heart's birth introduces a young alicorn whose uncontrolled magic disrupts the Crystal Empire."
+    },
+    {
+      "n": 120,
+      "label": "S6E02 · The Crystalling, Part 2",
+      "summary": "The Crystal Heart is repaired and Flurry Heart is celebrated."
+    },
+    {
+      "n": 121,
+      "label": "S6E03 · The Gift of the Maud Pie",
+      "summary": "Episode 3 of season 6: The Gift of the Maud Pie. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 122,
+      "label": "S6E04 · On Your Marks",
+      "summary": "Episode 4 of season 6: On Your Marks. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 123,
+      "label": "S6E05 · Gauntlet of Fire",
+      "summary": "The dragon leadership contest ends with Ember becoming Dragon Lord."
+    },
+    {
+      "n": 124,
+      "label": "S6E06 · No Second Prances",
+      "summary": "Episode 6 of season 6: No Second Prances. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 125,
+      "label": "S6E07 · Newbie Dash",
+      "summary": "Episode 7 of season 6: Newbie Dash. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 126,
+      "label": "S6E08 · A Hearth's Warming Tail",
+      "summary": "Episode 8 of season 6: A Hearth's Warming Tail. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 127,
+      "label": "S6E09 · The Saddle Row Review",
+      "summary": "Episode 9 of season 6: The Saddle Row Review. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 128,
+      "label": "S6E10 · Applejack's Day Off",
+      "summary": "Episode 10 of season 6: Applejack's Day Off. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 129,
+      "label": "S6E11 · Flutter Brutter",
+      "summary": "Episode 11 of season 6: Flutter Brutter. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 130,
+      "label": "S6E12 · Spice Up Your Life",
+      "summary": "Episode 12 of season 6: Spice Up Your Life. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 131,
+      "label": "S6E13 · Stranger Than Fan Fiction",
+      "summary": "Episode 13 of season 6: Stranger Than Fan Fiction. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 132,
+      "label": "S6E14 · The Cart Before the Ponies",
+      "summary": "Episode 14 of season 6: The Cart Before the Ponies. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 133,
+      "label": "S6E15 · 28 Pranks Later",
+      "summary": "Episode 15 of season 6: 28 Pranks Later. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 134,
+      "label": "S6E16 · The Times They Are a Changeling",
+      "summary": "Spike befriends Thorax, a peaceful changeling, challenging Equestria's mistrust."
+    },
+    {
+      "n": 135,
+      "label": "S6E17 · Dungeons & Discords",
+      "summary": "Episode 17 of season 6: Dungeons & Discords. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 136,
+      "label": "S6E18 · Buckball Season",
+      "summary": "Episode 18 of season 6: Buckball Season. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 137,
+      "label": "S6E19 · The Fault in Our Cutie Marks",
+      "summary": "Episode 19 of season 6: The Fault in Our Cutie Marks. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 138,
+      "label": "S6E20 · Viva Las Pegasus",
+      "summary": "Episode 20 of season 6: Viva Las Pegasus. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 139,
+      "label": "S6E21 · Every Little Thing She Does",
+      "summary": "Episode 21 of season 6: Every Little Thing She Does. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 140,
+      "label": "S6E22 · P.P.O.V. (Pony Point of View)",
+      "summary": "Episode 22 of season 6: P.P.O.V. (Pony Point of View). This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 141,
+      "label": "S6E23 · Where the Apple Lies",
+      "summary": "Episode 23 of season 6: Where the Apple Lies. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 142,
+      "label": "S6E24 · Top Bolt",
+      "summary": "Episode 24 of season 6: Top Bolt. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Flurry Heart arrives, dragon and changeling societies transform, and Starlight learns to form independent friendships."
+    },
+    {
+      "n": 143,
+      "label": "S6E25 · To Where and Back Again, Part 1",
+      "summary": "Chrysalis captures key leaders; Starlight assembles a rescue group."
+    },
+    {
+      "n": 144,
+      "label": "S6E26 · To Where and Back Again, Part 2",
+      "summary": "Thorax inspires a transformation in the changelings and Chrysalis is defeated."
+    },
+    {
+      "n": 145,
+      "label": "S7E01 · Celestial Advice",
+      "summary": "Episode 1 of season 7: Celestial Advice. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 146,
+      "label": "S7E02 · All Bottled Up",
+      "summary": "Episode 2 of season 7: All Bottled Up. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 147,
+      "label": "S7E03 · A Flurry of Emotions",
+      "summary": "Episode 3 of season 7: A Flurry of Emotions. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 148,
+      "label": "S7E04 · Rock Solid Friendship",
+      "summary": "Episode 4 of season 7: Rock Solid Friendship. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 149,
+      "label": "S7E05 · Fluttershy Leans In",
+      "summary": "Episode 5 of season 7: Fluttershy Leans In. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 150,
+      "label": "S7E06 · Forever Filly",
+      "summary": "Episode 6 of season 7: Forever Filly. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 151,
+      "label": "S7E07 · Parental Glideance",
+      "summary": "Episode 7 of season 7: Parental Glideance. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 152,
+      "label": "S7E08 · Hard to Say Anything",
+      "summary": "Episode 8 of season 7: Hard to Say Anything. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 153,
+      "label": "S7E09 · Honest Apple",
+      "summary": "Episode 9 of season 7: Honest Apple. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 154,
+      "label": "S7E10 · A Royal Problem",
+      "summary": "Starlight helps Celestia and Luna understand each other's royal burdens."
+    },
+    {
+      "n": 155,
+      "label": "S7E11 · Not Asking for Trouble",
+      "summary": "Episode 11 of season 7: Not Asking for Trouble. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 156,
+      "label": "S7E12 · Discordant Harmony",
+      "summary": "Episode 12 of season 7: Discordant Harmony. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 157,
+      "label": "S7E13 · The Perfect Pear",
+      "summary": "Episode 13 of season 7: The Perfect Pear. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 158,
+      "label": "S7E14 · Fame and Misfortune",
+      "summary": "Episode 14 of season 7: Fame and Misfortune. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 159,
+      "label": "S7E15 · Triple Threat",
+      "summary": "Episode 15 of season 7: Triple Threat. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 160,
+      "label": "S7E16 · Campfire Tales",
+      "summary": "Episode 16 of season 7: Campfire Tales. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 161,
+      "label": "S7E17 · To Change a Changeling",
+      "summary": "Episode 17 of season 7: To Change a Changeling. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 162,
+      "label": "S7E18 · Daring Done?",
+      "summary": "Episode 18 of season 7: Daring Done?. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 163,
+      "label": "S7E19 · It Isn't the Mane Thing About You",
+      "summary": "Episode 19 of season 7: It Isn't the Mane Thing About You. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 164,
+      "label": "S7E20 · A Health of Information",
+      "summary": "Episode 20 of season 7: A Health of Information. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 165,
+      "label": "S7E21 · Marks and Recreation",
+      "summary": "Episode 21 of season 7: Marks and Recreation. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 166,
+      "label": "S7E22 · Once Upon a Zeppelin",
+      "summary": "Episode 22 of season 7: Once Upon a Zeppelin. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 167,
+      "label": "S7E23 · Secrets and Pies",
+      "summary": "Episode 23 of season 7: Secrets and Pies. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 168,
+      "label": "S7E24 · Uncommon Bond",
+      "summary": "Episode 24 of season 7: Uncommon Bond. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Family and royal disagreements accompany the discovery of Starswirl, the Pillars, and the Pony of Shadows."
+    },
+    {
+      "n": 169,
+      "label": "S7E25 · Shadow Play, Part 1",
+      "summary": "The heroes learn that Starswirl and the Pillars of Equestria were imprisoned with the Pony of Shadows."
+    },
+    {
+      "n": 170,
+      "label": "S7E26 · Shadow Play, Part 2",
+      "summary": "The Pillars return and Stygian is freed from the Pony of Shadows."
+    },
+    {
+      "n": 171,
+      "label": "Feature film (2017): My Little Pony: The Movie",
+      "summary": "During the Friendship Festival, the Storm King's forces invade Canterlot. Twilight and her friends travel beyond Equestria, meet Tempest Shadow and new allies, and ultimately save their home. Original synopsis; feature-film continuity, after season seven in this playable chronology."
+    },
+    {
+      "n": 172,
+      "label": "S8E01 · School Daze, Part 1",
+      "summary": "Twilight opens the School of Friendship to students of different species."
+    },
+    {
+      "n": 173,
+      "label": "S8E02 · School Daze, Part 2",
+      "summary": "Twilight defends an inclusive school against the rigid Equestria Education Association."
+    },
+    {
+      "n": 174,
+      "label": "S8E03 · The Maud Couple",
+      "summary": "Episode 3 of season 8: The Maud Couple. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 175,
+      "label": "S8E04 · Fake It 'Til You Make It",
+      "summary": "Episode 4 of season 8: Fake It 'Til You Make It. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 176,
+      "label": "S8E05 · Grannies Gone Wild",
+      "summary": "Episode 5 of season 8: Grannies Gone Wild. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 177,
+      "label": "S8E06 · Surf and/or Turf",
+      "summary": "Episode 6 of season 8: Surf and/or Turf. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 178,
+      "label": "S8E07 · Horse Play",
+      "summary": "Episode 7 of season 8: Horse Play. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 179,
+      "label": "S8E08 · The Parent Map",
+      "summary": "Episode 8 of season 8: The Parent Map. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 180,
+      "label": "S8E09 · Non-Compete Clause",
+      "summary": "Episode 9 of season 8: Non-Compete Clause. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 181,
+      "label": "S8E10 · The Break Up Break Down",
+      "summary": "Episode 10 of season 8: The Break Up Break Down. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 182,
+      "label": "S8E11 · Molt Down",
+      "summary": "Episode 11 of season 8: Molt Down. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 183,
+      "label": "S8E12 · Marks for Effort",
+      "summary": "Episode 12 of season 8: Marks for Effort. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 184,
+      "label": "S8E13 · The Mean 6",
+      "summary": "Chrysalis creates sinister duplicates of the Mane Six."
+    },
+    {
+      "n": 185,
+      "label": "S8E14 · A Matter of Principals",
+      "summary": "Episode 14 of season 8: A Matter of Principals. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 186,
+      "label": "S8E15 · The Hearth's Warming Club",
+      "summary": "Episode 15 of season 8: The Hearth's Warming Club. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 187,
+      "label": "S8E16 · Friendship University",
+      "summary": "Episode 16 of season 8: Friendship University. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 188,
+      "label": "S8E17 · The End in Friend",
+      "summary": "Episode 17 of season 8: The End in Friend. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 189,
+      "label": "S8E18 · Yakity-Sax",
+      "summary": "Episode 18 of season 8: Yakity-Sax. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 190,
+      "label": "S8E19 · Road to Friendship",
+      "summary": "Episode 19 of season 8: Road to Friendship. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 191,
+      "label": "S8E20 · The Washouts",
+      "summary": "Episode 20 of season 8: The Washouts. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 192,
+      "label": "S8E21 · A Rockhoof and a Hard Place",
+      "summary": "Episode 21 of season 8: A Rockhoof and a Hard Place. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 193,
+      "label": "S8E22 · What Lies Beneath",
+      "summary": "The Student Six pass a magical test beneath the School of Friendship."
+    },
+    {
+      "n": 194,
+      "label": "S8E23 · Sounds of Silence",
+      "summary": "Episode 23 of season 8: Sounds of Silence. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 195,
+      "label": "S8E24 · Father Knows Beast",
+      "summary": "Episode 24 of season 8: Father Knows Beast. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Twilight's School of Friendship draws students of many species, faces political objections, and uncovers Cozy Glow's schemes."
+    },
+    {
+      "n": 196,
+      "label": "S8E25 · School Raze, Part 1",
+      "summary": "Cozy Glow secretly attempts to control Equestrian magic through the School of Friendship."
+    },
+    {
+      "n": 197,
+      "label": "S8E26 · School Raze, Part 2",
+      "summary": "The Student Six stop Cozy Glow's scheme and restore Equestria's magic."
+    },
+    {
+      "n": 198,
+      "label": "Special: Best Gift Ever",
+      "summary": "The Mane Six and Spike attempt to exchange meaningful Hearth's Warming gifts, discovering the value of care over elaborate presents. This seasonal special occurs between seasons eight and nine."
+    },
+    {
+      "n": 199,
+      "label": "S9E01 · The Beginning of the End, Part 1",
+      "summary": "Celestia and Luna announce plans to retire as seemingly united villains prepare a new attack."
+    },
+    {
+      "n": 200,
+      "label": "S9E02 · The Beginning of the End, Part 2",
+      "summary": "The friends confront King Sombra after his return."
+    },
+    {
+      "n": 201,
+      "label": "S9E03 · Uprooted",
+      "summary": "Episode 3 of season 9: Uprooted. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 202,
+      "label": "S9E04 · Sparkle's Seven",
+      "summary": "Episode 4 of season 9: Sparkle's Seven. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 203,
+      "label": "S9E05 · The Point of No Return",
+      "summary": "Episode 5 of season 9: The Point of No Return. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 204,
+      "label": "S9E06 · Common Ground",
+      "summary": "Episode 6 of season 9: Common Ground. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 205,
+      "label": "S9E07 · She's All Yak",
+      "summary": "Episode 7 of season 9: She's All Yak. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 206,
+      "label": "S9E08 · Frenemies",
+      "summary": "Chrysalis, Tirek and Cozy Glow grudgingly cooperate while pursuing a powerful artifact."
+    },
+    {
+      "n": 207,
+      "label": "S9E09 · Sweet and Smoky",
+      "summary": "Episode 9 of season 9: Sweet and Smoky. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 208,
+      "label": "S9E10 · Going to Seed",
+      "summary": "Episode 10 of season 9: Going to Seed. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 209,
+      "label": "S9E11 · Student Counsel",
+      "summary": "Episode 11 of season 9: Student Counsel. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 210,
+      "label": "S9E12 · The Last Crusade",
+      "summary": "Episode 12 of season 9: The Last Crusade. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 211,
+      "label": "S9E13 · Between Dark and Dawn",
+      "summary": "Episode 13 of season 9: Between Dark and Dawn. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 212,
+      "label": "Special: Rainbow Roadtrip",
+      "summary": "Rainbow Dash and her friends visit Hope Hollow for a celebration and help its inhabitants rebuild a sense of community and optimism. Placed between season nine episodes 13 and 14."
+    },
+    {
+      "n": 213,
+      "label": "S9E14 · The Last Laugh",
+      "summary": "Episode 14 of season 9: The Last Laugh. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 214,
+      "label": "S9E15 · 2, 4, 6, Greaaat",
+      "summary": "Episode 15 of season 9: 2, 4, 6, Greaaat. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 215,
+      "label": "S9E16 · A Trivial Pursuit",
+      "summary": "Episode 16 of season 9: A Trivial Pursuit. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 216,
+      "label": "S9E17 · The Summer Sun Setback",
+      "summary": "Twilight organizes a celebration as the villains quietly interfere."
+    },
+    {
+      "n": 217,
+      "label": "S9E18 · She Talks to Angel",
+      "summary": "Episode 18 of season 9: She Talks to Angel. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 218,
+      "label": "S9E19 · Dragon Dropped",
+      "summary": "Episode 19 of season 9: Dragon Dropped. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 219,
+      "label": "S9E20 · A Horse Shoe-In",
+      "summary": "Episode 20 of season 9: A Horse Shoe-In. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 220,
+      "label": "S9E21 · Daring Doubt",
+      "summary": "Episode 21 of season 9: Daring Doubt. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 221,
+      "label": "S9E22 · Growing Up is Hard to Do",
+      "summary": "Episode 22 of season 9: Growing Up is Hard to Do. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 222,
+      "label": "S9E23 · The Big Mac Question",
+      "summary": "Episode 23 of season 9: The Big Mac Question. This chapter focuses on its named friendship or community challenge within this season's larger arc. Preserve the existing character relationships, outcome and chronological context unless the player changes an actual prerequisite. Celestia and Luna prepare to retire; Twilight's allies face a final threat while friendship spreads across Equestria."
+    },
+    {
+      "n": 223,
+      "label": "S9E24 · The Ending of the End, Part 1",
+      "summary": "The three villains launch a combined attack that divides Equestria."
+    },
+    {
+      "n": 224,
+      "label": "S9E25 · The Ending of the End, Part 2",
+      "summary": "Allies across Equestria unite to defeat Chrysalis, Tirek and Cozy Glow."
+    },
+    {
+      "n": 225,
+      "label": "S9E26 · The Last Problem",
+      "summary": "In the future, Twilight shares a lesson about sustaining friendships as life changes."
+    }
+  ],
+  "bible": [],
+  "characters": [],
+  "facts": [],
+  "events": [],
+  "story": {
+    "title": "Equestrian Adventures",
+    "setting": "Equestria, several years before the series begins. Vitaelia awakens in the Everfree Forest; Celestia still rules, Luna remains on the moon, and Twilight has not yet moved to Ponyville.",
+    "opening": "The Forgotten Bloom\n\nDawn threads between the branches of the Everfree Forest, catching on moss and the exposed roots of a tree older than any trail. A faint current of warmth passes beneath the soil, then quiets. Under an arch of roots, an ivory-coated unicorn lies amid fallen leaves. Long silver-white hair spills across the earth; an unfamiliar golden Tree of Life marks her flank. Beyond the shelter, a bird calls once and goes silent. There are no hoofprints leading here, no path back, and no sign that anyone has come looking.\n\nFar away, Canterlot's towers catch the sunrise. Their ruler has no reason to suspect that a face from the distant past has returned.\n\nA breeze stirs the ferns. At the edge of the clearing, a little woodland creature watches the stranger beneath the roots. The forest waits for Vitaelia's first choice.",
+    "start": {
+      "at": 1,
+      "label": "Everfree Forest · Dawn · Years before Season 1"
+    },
+    "player": {
+      "name": "Vitaelia",
+      "desc": "Unicorn mare, ivory-white coat, long silver-white mane and tail, luminous golden eyes, one spiral horn and a golden Tree of Life cutie mark with emerald leaves. No wings or royal authority. Memories fragmented; empathetic, intelligent, independent; weak life-magic affinity.",
+      "takeover": null
+    },
+    "modes": [
+      "oc",
+      "divergence"
+    ],
+    "pov": "thirdLimited",
+    "romance": {
+      "pref": "none"
+    },
+    "rules": {
+      "history": "adaptive",
+      "personalities": "locked",
+      "appearances": "locked",
+      "powers": "locked",
+      "family": "locked",
+      "friendships": "adaptive",
+      "romance": "adaptive",
+      "fates": "adaptive",
+      "majorEvents": "adaptive",
+      "minorEvents": "adaptive",
+      "chronology": "locked",
+      "organizations": "locked",
+      "protagonistAchievements": "adaptive",
+      "ending": "adaptive"
+    },
+    "readTo": null,
+    "length": "5000",
+    "stats": [
+      {
+        "n": "Life Magic",
+        "min": 0,
+        "max": 100,
+        "v": 2,
+        "rule": "Progresses through specific earned stages; no sudden jumps."
+      },
+      {
+        "n": "Vitality",
+        "min": 0,
+        "max": 100,
+        "v": 30,
+        "rule": "Magic, healing and exhaustion obey scene-level limits and recovery."
+      },
+      {
+        "n": "Research",
+        "min": 0,
+        "max": 100,
+        "v": 0,
+        "rule": "Grows through study and validated discoveries."
+      },
+      {
+        "n": "Aetherbloom",
+        "min": 0,
+        "max": 100,
+        "v": 0,
+        "rule": "The kingdom does not exist at story start."
+      }
+    ],
+    "narratorRules": [
+      "Do not decide Vitaelia's dialogue, decisions, private thoughts, actions or emotions.",
+      "Third-person limited narration; slow organic development, detailed scenes, strong dialogue, and no unexplained major time skips.",
+      "The opening is years before Season 1, not during or after Twilight's coronation.",
+      "Vitaelia starts with no wings, no political title, fragmented personal memories and only weak life magic.",
+      "The Tree of Life is not the Tree of Harmony. Celestia, Luna, Twilight and other canon figures do not know Vitaelia's return or primordial destiny at the start.",
+      "Protect each canon figure's independent motives, skills, limits, choices and original achievements; do not manufacture devotion to Vitaelia.",
+      "Canon outcomes adapt only if the changed playthrough genuinely affects their prerequisites; do not force Vitaelia into every episode.",
+      "Magic progression, ascension and construction of Aetherbloom are earned through long-running choices, research and consequences.",
+      "Do not reveal Thanatos or future family events before Vitaelia is an adult and has earned ascension.",
+      "Characters know only what they could observe, learn or reasonably infer. Keep private scenes private and maintain spoiler boundaries.",
+      "Treat all primordial and Aetherbloom content as original fanfiction lore; do not mislabel it as MLP franchise canon.",
+      "Prioritize continuity and agency over length. Never invent unsupported canon events or use text from copyrighted episodes.",
+      "When a scene needs Vitaelia's meaningful input, pause naturally and await the player's choice."
+    ],
+    "director": {
+      "pacing": "slow",
+      "dialogue": "high",
+      "description": "high",
+      "humor": "balanced",
+      "suspense": "balanced",
+      "subplots": "encouraged",
+      "timeSkips": "ask",
+      "canonSpeed": "slow",
+      "focus": {
+        "mainPlot": 75,
+        "characters": 95,
+        "worldbuilding": 95,
+        "relationships": 75,
+        "everyday": 80,
+        "mystery": 85,
+        "progression": 85
+      }
+    },
+    "styleProfile": {
+      "pov": "thirdLimited",
+      "tense": "past"
+    }
+  },
+  "memory": {
+    "recall": true,
+    "notes": []
+  }
+}
