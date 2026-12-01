@@ -2607,7 +2607,808 @@
       "relationships": []
     }
   ],
-  "facts": [],
+  "facts": [
+    {
+      "id": "story-prequel",
+      "kind": "rule",
+      "title": "Original pre-series period",
+      "text": "[ORIGINAL STORY LORE] Vitaelia awakens in the Everfree years before the first Summer Sun Celebration shown in the series. This is a fanfiction insertion, not a canon episode.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-tree-life",
+      "kind": "law",
+      "title": "Tree of Life: separate ancient system",
+      "text": "[ORIGINAL STORY LORE] The Tree of Life predates Equestria, supports ecosystems through a subtle worldwide root network, and remains distinct from the Tree of Harmony. It is an original addition to this fanfiction.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-original-deterioration",
+      "kind": "law",
+      "title": "Decline predates Vitaelia",
+      "text": "[ORIGINAL STORY LORE] The Tree of Life functioned for millennia without a guardian, then slowly suffered ecosystem-level decline. Vitaelia did not cause the crisis; no alicorn already knows its full cause.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-exclusive-life",
+      "kind": "law",
+      "title": "Exclusive life authority",
+      "text": "[ORIGINAL STORY LORE] Vitaelia alone may eventually become the first permanent primordial guardian of Life after she independently restores the Tree. No other alicorn, artifact, family member or child can steal, copy, inherit or replace that categorical authority.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-reserve-vs-authority",
+      "kind": "law",
+      "title": "Magical reserves differ from fundamental authority",
+      "text": "[ORIGINAL STORY LORE] Large magical reserves, spellcraft, title or transformations do not convey primordial jurisdiction. Others may understand, study or temporarily assist but cannot assume Vitaelia's Life authority.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-twilight-protection",
+      "kind": "law",
+      "title": "Twilight never inherits Life authority",
+      "text": "[ORIGINAL STORY LORE] Twilight's own alicorn ascension, feats, research and eventual coronation remain intact. She cannot master, duplicate, steal or replace primordial Life jurisdiction, regardless of magical skill.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-tirek-limits",
+      "kind": "law",
+      "title": "Magic absorption does not transfer Life authority",
+      "text": "[ORIGINAL STORY LORE] Tirek can drain conventional magical reserves under the world's ordinary rules; this cannot convey governance of the Tree of Life or primordial Life authority.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-natural-cycle",
+      "kind": "law",
+      "title": "Life preserves mortality and autonomy",
+      "text": "[ORIGINAL STORY LORE] Healing and restoration cannot erase natural death, abolish free will, guarantee eternal youth to all, or forcibly perfect ecosystems.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-distance",
+      "kind": "law",
+      "title": "Life guardian can travel freely",
+      "text": "[ORIGINAL STORY LORE] After an earned bond, Vitaelia sustains the root network without standing beside the Tree. Only exceptional prolonged magical severance risks renewed decline; regular travel, sleep and diplomacy do not.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-no-sudden-ascension",
+      "kind": "law",
+      "title": "Earned ascension only",
+      "text": "[ORIGINAL STORY LORE] Ascension requires extensive player-led learning, field research, losses, breakthroughs and a genuine permanent Tree restoration. It does not come from royal blood, Elements, Twilight's spell, a coronation or an unearned prophecy.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-hidden-past",
+      "kind": "rule",
+      "title": "Lost sister recognition is gradual",
+      "text": "[ORIGINAL STORY LORE] Celestia and Luna were genuinely separated from young Vitaelia and believed her lost. At the opening they have no evidence of her return; recognition happens after credible clues, and both value her before ascension.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-two-sisters",
+      "kind": "rule",
+      "title": "No royal authority by kinship",
+      "text": "[ORIGINAL STORY LORE] Vitaelia's biological relationships with Celestia and Luna do not automatically confer a crown, governmental office, instant competence or the right to command Equestria.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-thanatos-introduction",
+      "kind": "rule",
+      "title": "Thanatos must remain future-only",
+      "text": "[ORIGINAL STORY LORE] Thanatos may first appear only after Vitaelia has become an adult and independently ascended. He is not an early companion, predetermined romance or villain; his Death domain is equal and complementary.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-death-equal",
+      "kind": "law",
+      "title": "Primordial Death sovereignty",
+      "text": "[ORIGINAL STORY LORE] Thanatos alone holds primordial Death authority. He guides spiritual transitions, preserves boundaries, and does not arbitrarily choose who dies. Life and Death cannot absorb each other's categorical authority.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-future-choice",
+      "kind": "rule",
+      "title": "Future family is not predetermined",
+      "text": "[ORIGINAL STORY LORE] Aetherbloom, a potential adult relationship with Thanatos and a possible future child require earned story developments and player choice. None exists as an unavoidable opening fact.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-character-knowledge",
+      "kind": "rule",
+      "title": "Individual knowledge and private scenes",
+      "text": "[ORIGINAL STORY LORE] NPCs learn only what they personally observe, hear, study or infer. Future canon and the narrator's full database are not automatically in-character knowledge.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-narrator-agency",
+      "kind": "rule",
+      "title": "Player character sovereignty",
+      "text": "[ORIGINAL STORY LORE] Never write Vitaelia's chosen action, private feeling, dialogue, consent, thoughts or major decisions. Stop at meaningful input moments.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-canon-prerequisites",
+      "kind": "rule",
+      "title": "Adaptive canon changes need causes",
+      "text": "[ORIGINAL STORY LORE] Keep franchise milestones and the cast's achievements unless player decisions actually alter their prerequisites; do not force impossible events or teleport Vitaelia into every episode.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-secondary",
+      "kind": "rule",
+      "title": "Secondary continuity must be marked",
+      "text": "[ORIGINAL STORY LORE] The Journal of the Two Sisters and IDW comics are secondary optional reference material. Do not blend contradictions, fan theories, Equestria Girls or merchandise lore into animated G4 continuity without review.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-no-powers-by-copy",
+      "kind": "law",
+      "title": "Primordial jurisdiction is nontransferable",
+      "text": "[ORIGINAL STORY LORE] Absorption, imitation, cloning, a child, a ritual or a powerful artifact can never permanently transfer Life or Death authority.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-progression-persistent",
+      "kind": "rule",
+      "title": "Power stages retain earned progress",
+      "text": "[ORIGINAL STORY LORE] Do not skip stages, add sudden powers or artificially suppress mature mastery. Temporary fatigue can constrain performance, not reverse learned skills.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "law-aetherbloom-sovereignty",
+      "kind": "law",
+      "title": "Aetherbloom is sovereign",
+      "text": "[ORIGINAL STORY LORE] When established through player choices after ascension, Aetherbloom is an independent kingdom allied with Equestria; Twilight's eventual coronation does not make her its ruler.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "term-vitaelia",
+      "kind": "term",
+      "title": "Vitaelia, Little Bloom",
+      "text": "[ORIGINAL STORY LORE] Player OC, youngest lost unicorn sister of Celestia and Luna. Ivory-white coat, silver-white mane, luminous gold eyes, one horn, golden Tree of Life cutie mark and no wings initially.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "term-primordial",
+      "kind": "term",
+      "title": "Primordial authority",
+      "text": "[ORIGINAL STORY LORE] Exclusive life- or death-domain stewardship over fundamental forces, unlike ordinary magical reserves, political rank or conventional spell technique.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "location-tree-life",
+      "kind": "location",
+      "title": "Tree of Life sanctuary",
+      "text": "[ORIGINAL STORY LORE] Ancient roots near the Everfree opening conceal a world-spanning network; the guardian and future Eternal Canopy relate to this site. This is not the Tree of Harmony.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "location-aetherbloom",
+      "kind": "location",
+      "title": "Aetherbloom",
+      "text": "[ORIGINAL STORY LORE] Future original sovereign kingdom of living architecture, waters, gardens and institutions, emerging through sustained civic development only after Vitaelia's ascension.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-eternal-canopy",
+      "kind": "location",
+      "title": "Eternal Canopy",
+      "text": "[ORIGINAL STORY LORE] Future heart of Aetherbloom and sanctuary for the Tree of Life's restored root network.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-palace-renewal",
+      "kind": "location",
+      "title": "Palace of Renewal",
+      "text": "[ORIGINAL STORY LORE] Future administrative center and potential residence; not an inevitable building at story start.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-verdant-archives",
+      "kind": "location",
+      "title": "Verdant Archives",
+      "text": "[ORIGINAL STORY LORE] Future learning center for life magic, history, botanical science and ecological records.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-sanctuary-gardens",
+      "kind": "location",
+      "title": "Sanctuary Gardens",
+      "text": "[ORIGINAL STORY LORE] Future conservation habitats protecting endangered flora and fauna.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-wellsprings",
+      "kind": "location",
+      "title": "Wellsprings",
+      "text": "[ORIGINAL STORY LORE] Future healing facilities blending conventional medicine with restorative expertise.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-concord-district",
+      "kind": "location",
+      "title": "Concord District",
+      "text": "[ORIGINAL STORY LORE] Future zone for embassies, merchants, artists, visitors and civic dialogue.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "place-living-academy",
+      "kind": "location",
+      "title": "Living Academy",
+      "text": "[ORIGINAL STORY LORE] Future academy of healers, ecologists and researchers; does not teach students to replace Vitaelia's authority.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "location-death-realm",
+      "kind": "location",
+      "title": "Thanatos's spiritual realm",
+      "text": "[ORIGINAL STORY LORE] Future peaceful domain of silver rivers, quiet forests, violet sky, star-lit temples, remembrance and transitions; not a place of arbitrary punishment.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "culture-aetherbloom",
+      "kind": "culture",
+      "title": "Aetherbloom civic institutions",
+      "text": "[ORIGINAL STORY LORE] Independent councils, researchers, healers, diplomacy, education, budgets and laws develop through player choices; citizens preserve independent agency.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "culture-life-death",
+      "kind": "culture",
+      "title": "Life and Death as partners, not enemies",
+      "text": "[ORIGINAL STORY LORE] Primordial domains support natural cycles and may cooperate on spiritual-ecological imbalance while remaining equal and distinct.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-i",
+      "kind": "stage",
+      "title": "I — Instinctive Unicorn",
+      "text": "[ORIGINAL STORY LORE] Faint vitality sensing, tiny botanical responses and animal calming, unreliable and exhausting; no wings or major healing.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-ii",
+      "kind": "stage",
+      "title": "II — Trained Unicorn",
+      "text": "[ORIGINAL STORY LORE] Controlled minor plant growth, elementary healing and ordinary spellcraft after training; local, limited effects.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-iii",
+      "kind": "stage",
+      "title": "III — Life Magic Adept",
+      "text": "[ORIGINAL STORY LORE] Advanced localized healing, purification and habitat repair through study and practice; no global mastery.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-iv",
+      "kind": "stage",
+      "title": "IV — Primordial Discovery",
+      "text": "[ORIGINAL STORY LORE] Ancient records and fieldwork reveal life currents and roots; discovery is not command.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-v",
+      "kind": "stage",
+      "title": "V — Primordial Awakening",
+      "text": "[ORIGINAL STORY LORE] Limited genuine channeling of primordial currents while still a unicorn; difficult and costly.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-vi",
+      "kind": "stage",
+      "title": "VI — Independent Ascension",
+      "text": "[ORIGINAL STORY LORE] Vitaelia restores the Tree of Life herself, becoming its first Primordial Alicorn guardian independently of Twilight or any crown.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-vii",
+      "kind": "stage",
+      "title": "VII — Newly Ascended",
+      "text": "[ORIGINAL STORY LORE] Colossal gold-traced feather wings, luminous gold eyes, longer spiral horn, flowing silver-white mane; training in new responsibilities remains necessary.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-viii",
+      "kind": "stage",
+      "title": "VIII — Mature Primordial Alicorn",
+      "text": "[ORIGINAL STORY LORE] Large-scale ecological healing, purification, sanctuaries, complex vitality manipulation and spiritual perception after years of mastery.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "stage-ix",
+      "kind": "stage",
+      "title": "IX — Primordial Mastery",
+      "text": "[ORIGINAL STORY LORE] Formidable, credible sovereign power without artificial weakening; challenge shifts to relationships, governance and ecological ethics.",
+      "origin": "original",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-equestria",
+      "kind": "location",
+      "title": "Equestria",
+      "text": "[G4 ANIMATED CANON] Country governed by Celestia before the series, later jointly with Luna and eventually Twilight. Its settlements and species have independent politics and history.",
+      "origin": "canon",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-everfree",
+      "kind": "location",
+      "title": "Everfree Forest",
+      "text": "[G4 ANIMATED CANON] Unusual forest beyond Ponyville, home to Zecora and other creatures; weather and plants behave differently from tended Equestrian land. Vitaelia awakens here.",
+      "origin": "canon",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-canterlot",
+      "kind": "location",
+      "title": "Canterlot",
+      "text": "[G4 ANIMATED CANON] Capital city and royal seat of Celestia, later also Luna. Houses institutions, royal archives and established social circles.",
+      "origin": "canon",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-ponyville",
+      "kind": "location",
+      "title": "Ponyville",
+      "text": "[G4 ANIMATED CANON] Town near Everfree and home to the central six friends after Twilight moves there for the first season.",
+      "origin": "canon",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-tree-harmony",
+      "kind": "item",
+      "title": "Tree of Harmony",
+      "text": "[G4 ANIMATED CANON] Canonical magical tree of the Elements of Harmony; separate from the fanfiction Tree of Life. Its fate follows G4 animated events unless affected through causality.",
+      "origin": "canon",
+      "firstAppears": 67,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-elements",
+      "kind": "item",
+      "title": "Elements of Harmony",
+      "text": "[G4 ANIMATED CANON] Six friendship artifacts linked to the virtues of the Mane Six, instrumental in freeing Luna and defeating Discord.",
+      "origin": "canon",
+      "firstAppears": 3,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-princesses",
+      "kind": "faction",
+      "title": "The royal princesses",
+      "text": "[G4 ANIMATED CANON] Celestia, Luna, Cadance, Twilight at relevant stages and Flurry Heart later possess their own roles and conventional alicorn magic; none holds Vitaelia's unique Life authority.",
+      "origin": "canon",
+      "firstAppears": 66,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-royal-guard",
+      "kind": "faction",
+      "title": "Royal Guard",
+      "text": "[G4 ANIMATED CANON] Equestrian security force historically led by Shining Armor; ordinary pony institutions, not primordial servants.",
+      "origin": "canon",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-crystal-empire",
+      "kind": "location",
+      "title": "Crystal Empire",
+      "text": "[G4 ANIMATED CANON] Northern magical polity restored after a long absence and protected by the Crystal Heart.",
+      "origin": "canon",
+      "firstAppears": 54,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-crystal-heart",
+      "kind": "item",
+      "title": "Crystal Heart",
+      "text": "[G4 ANIMATED CANON] Key protective artifact of the Crystal Empire. Its loss causes a serious local crisis.",
+      "origin": "canon",
+      "firstAppears": 55,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-discord",
+      "kind": "power",
+      "title": "Chaos magic",
+      "text": "[G4 ANIMATED CANON] Discord can produce extensive reality alterations, but his chaos powers are distinct from primordial Life authority.",
+      "origin": "canon",
+      "firstAppears": 28,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-cutie-marks",
+      "kind": "term",
+      "title": "Cutie marks",
+      "text": "[G4 ANIMATED CANON] Marks representing a pony's discovered talents and identity. Their meanings develop through personal experience.",
+      "origin": "canon",
+      "firstAppears": 13,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-changelings",
+      "kind": "faction",
+      "title": "Changelings",
+      "text": "[G4 ANIMATED CANON] Shapeshifting species initially led by Chrysalis; Thorax helps transform their society and relationship to friendship.",
+      "origin": "canon",
+      "firstAppears": 52,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-dragonlands",
+      "kind": "location",
+      "title": "Dragon Lands",
+      "text": "[G4 ANIMATED CANON] Dragon territories with independent social norms and leadership; Ember later becomes Dragon Lord.",
+      "origin": "canon",
+      "firstAppears": 123,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-griffonstone",
+      "kind": "location",
+      "title": "Griffonstone",
+      "text": "[G4 ANIMATED CANON] Griffon community visited by Pinkie and Rainbow, where historical pride and current hardship affect social ties.",
+      "origin": "canon",
+      "firstAppears": 100,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-yakyakistan",
+      "kind": "location",
+      "title": "Yakyakistan",
+      "text": "[G4 ANIMATED CANON] Yak homeland with its own customs, diplomacy and leaders.",
+      "origin": "canon",
+      "firstAppears": 103,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-seaquestria",
+      "kind": "location",
+      "title": "Seaquestria",
+      "text": "[G4 ANIMATED CANON] Undersea refuge of the hippogriffs shown in the 2017 film; connected to Mount Aris.",
+      "origin": "canon",
+      "firstAppears": 171,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-klugetown",
+      "kind": "location",
+      "title": "Klugetown",
+      "text": "[G4 ANIMATED CANON] Diverse marketplace settlement visited during the 2017 film.",
+      "origin": "canon",
+      "firstAppears": 171,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-storm-king",
+      "kind": "faction",
+      "title": "Storm King's invading forces",
+      "text": "[G4 ANIMATED CANON] Military invaders who attack Canterlot during the feature film; Tempest Shadow initially serves them.",
+      "origin": "canon",
+      "firstAppears": 171,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-starlight-village",
+      "kind": "location",
+      "title": "Our Town",
+      "text": "[G4 ANIMATED CANON] Village where Starlight imposes artificial cutie mark equality until her deception is revealed.",
+      "origin": "canon",
+      "firstAppears": 93,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-map",
+      "kind": "item",
+      "title": "Cutie Map",
+      "text": "[G4 ANIMATED CANON] Magical map in Twilight's castle that points to friendship problems across Equestria.",
+      "origin": "canon",
+      "firstAppears": 93,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-pillars",
+      "kind": "faction",
+      "title": "Pillars of Equestria",
+      "text": "[G4 ANIMATED CANON] Ancient group including Starswirl, Rockhoof, Meadowbrook, Mistmane, Flash Magnus and Somnambula.",
+      "origin": "canon",
+      "firstAppears": 169,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-school",
+      "kind": "location",
+      "title": "School of Friendship",
+      "text": "[G4 ANIMATED CANON] Twilight's school welcoming students from different species and helping broaden friendship education.",
+      "origin": "canon",
+      "firstAppears": 172,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-student-six",
+      "kind": "faction",
+      "title": "Student Six",
+      "text": "[G4 ANIMATED CANON] Sandbar, Ocellus, Smolder, Gallus, Silverstream and Yona become close friends at the School of Friendship.",
+      "origin": "canon",
+      "firstAppears": 172,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-nightmare-moon",
+      "kind": "term",
+      "title": "Nightmare Moon",
+      "text": "[G4 ANIMATED CANON] Luna's antagonistic corrupted identity before she is restored through the Elements of Harmony.",
+      "origin": "canon",
+      "firstAppears": 2,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-celestia-banished",
+      "kind": "term",
+      "title": "Luna's long exile",
+      "text": "[G4 ANIMATED CANON] Luna is imprisoned on the moon prior to Season 1 and returns through the episode's established arc.",
+      "origin": "canon",
+      "firstAppears": 2,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-discord-reformed",
+      "kind": "term",
+      "title": "Discord's reform is gradual",
+      "text": "[G4 ANIMATED CANON] Fluttershy begins helping Discord reform in Season 3; he retains his chaotic nature and can relapse or make mistakes.",
+      "origin": "canon",
+      "firstAppears": 63,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-twilight-ascension",
+      "kind": "term",
+      "title": "Twilight's earned ascension",
+      "text": "[G4 ANIMATED CANON] Twilight becomes an alicorn in the Season 3 finale after resolving a friend-altering spell. This is separate from Vitaelia's eventual Tree restoration.",
+      "origin": "canon",
+      "firstAppears": 66,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-tirek-magic",
+      "kind": "power",
+      "title": "Tirek's absorption",
+      "text": "[G4 ANIMATED CANON] Tirek becomes stronger by draining ordinary magic; absorbing a reserve is not equivalent to receiving primordial jurisdiction.",
+      "origin": "canon",
+      "firstAppears": 91,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-flurry",
+      "kind": "term",
+      "title": "Flurry Heart's birth",
+      "text": "[G4 ANIMATED CANON] Flurry Heart is born an alicorn and endangers the Crystal Heart through uncontrolled magic.",
+      "origin": "canon",
+      "firstAppears": 119,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-thorax-reform",
+      "kind": "term",
+      "title": "Changeling hive reform",
+      "text": "[G4 ANIMATED CANON] Thorax and his followers transform their society after Chrysalis's defeat; their story is not dependent on Vitaelia.",
+      "origin": "canon",
+      "firstAppears": 144,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-twilight-school",
+      "kind": "term",
+      "title": "Cross-species education",
+      "text": "[G4 ANIMATED CANON] Twilight's school teaches friendship across species; local cultural traditions remain real and distinct.",
+      "origin": "canon",
+      "firstAppears": 172,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-retirement",
+      "kind": "term",
+      "title": "Royal retirement and succession",
+      "text": "[G4 ANIMATED CANON] Celestia and Luna prepare Twilight to succeed them in the last season; their transition does not transfer Vitaelia's Life authority.",
+      "origin": "canon",
+      "firstAppears": 199,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-journal-two-sisters",
+      "kind": "term",
+      "title": "The Journal of the Two Sisters, secondary",
+      "text": "[SECONDARY REFERENCE] Optional book lore may inform pre-Equestrian royal history only when compatible with animation. Do not treat as incontrovertible primary continuity.",
+      "origin": "secondary",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    },
+    {
+      "id": "canon-idw-comics",
+      "kind": "term",
+      "title": "IDW comics, secondary",
+      "text": "[SECONDARY REFERENCE] Comic storylines are optional references; they may differ from the animated narrative and must remain labeled until reviewed.",
+      "origin": "secondary",
+      "firstAppears": 1,
+      "who": [],
+      "aliases": []
+    }
+  ],
   "events": [],
   "story": {
     "title": "Equestrian Adventures",
