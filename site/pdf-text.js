@@ -49,7 +49,7 @@ async function aesEcbFirst(key,block){/* AES-CBC with zero IV on one block = ECB
 /* R6 hash (ISO 32000-2 algorithm 2.B) with an empty password. */
 async function hash2B(pwd,salt,u){let K=await sha('SHA-256',cat(pwd,salt,u));for(let r=0;;r++){const k1=cat(pwd,K,u),k64=new Uint8Array(k1.length*64);for(let i=0;i<64;i++)k64.set(k1,i*k1.length);
     const key=await crypto.subtle.importKey('raw',K.slice(0,16),'AES-CBC',false,['encrypt']),E=new Uint8Array(await crypto.subtle.encrypt({name:'AES-CBC',iv:K.slice(16,32)},key,k64)).slice(0,k64.length);
-    let m=0;for(let i=0;i<16;i++)m+=E[i];m%=3;K=await sha(m===0?'SHA-256':m===1?'SHA-384':'SHA-512',E);if(r>=63&&E[E.length-1]<=r-32)break}return K.slice(0,32)}
+    let m=0;for(let i=0;i<16;i++)m+=E[i];m%=3;K=await sha(m===0?'SHA-256':m===1?'SHA-384':'SHA-512',E);if(r>=63&&E[E.length-1]<=r-31)break}return K.slice(0,32)}
 async function makeDecryptor(enc,id0,get){const V=enc.V||0,R=enc.R||2,str=x=>x&&x.str?x.str:new Uint8Array(0);
   if(!enc.Filter||enc.Filter.v!=='Standard')throw Error('This PDF uses a protection method Story Forge can’t open.');
   let method='rc4',keyLen=(enc.Length||40)/8;

@@ -18,4 +18,5 @@ ok(r.universe.records.every(x=>x.src==='deep'&&x.spoilerAt)&&r.universe.events.e
 ok(r.universe.events.find(e=>e.id.endsWith(':broken-wick')).leadsTo.length===1,'event dependencies linked');
 ok(r.story.fanfic.canon.relationships.some(x=>x.trust===70),'relationships carried into canon');
 const r2=B.build(Object.assign({},good,{revision:1}),{newCanon:F.newCanon,previous:r.universe});ok(r2.universe.rev===2,'reinstalling over an older copy raises the revision');
+{const b=JSON.parse(JSON.stringify(good));b.facts[0].origin='original';b.facts[1].origin='secondary';const r3=B.build(b,{newCanon:F.newCanon});ok(r3.universe.records[0].canon==='original'&&r3.universe.records[1].canon==='secondary'&&r3.universe.records[2].canon==='source','fact origin kept: original and secondary lore are not franchise canon')}
 console.log('bundle engine: '+n+' checks passed');
