@@ -89,7 +89,7 @@ try:
     sheet = pg.inner_text("#sheetbg")
     ok("The Glass Orchard" in sheet and "New story" in sheet and "Characters" in sheet and "4 (4 original)" in sheet, "phone: the preview shows title, state and counts")
     ok("Storage needed" in sheet and "costs nothing" in sheet and "sections ready to search on this device" in sheet and "Original lore" in sheet, "phone: the preview shows storage, cost and source status")
-    ok("Locked until a milestone" in sheet and "Pictures" in sheet and "reference links" in sheet, "phone: gates, pictures and reference links are listed")
+    ok("Locked until a milestone" in sheet and "Pictures" in sheet and "reference link" in sheet, "phone: gates, pictures and reference links are listed")
     pg.click("#sheetbg button:has-text('Import & Play')"); pg.wait_for_function("DB.sessions.length===2&&!busy", timeout=30000); pg.wait_for_timeout(400)
     se = J("DB.sessions.find(s=>s.id!=='s0')"); st = J("getStory(DB.sessions.find(s=>s.id!=='s0').storyId)")
     ok(st["title"] == "The Glass Orchard" and st["pkg"]["id"] == "glass-orchard" and J("DB.bundles['glass-orchard'].source") == "file", "Import & Play installed the package")
