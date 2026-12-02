@@ -333,3 +333,12 @@ Anna: "expand the existing v127 bundle installer into a universal Story Package 
 - v127 catalog installs now go through `pkInstall` (same behaviour; tests unchanged).
 - Tests: `tests/package_engine_unit.mjs` (50), `tests/package_import_browser.py` (48: phone + desktop UI, PDF/EPUB/20 MB sources, gates, duplicate, upgrade, older, malformed, failed save, cancel, reload mid-import, export/re-import with history, preservation).
 - Verification (2026-11-30): full suite 123 passed + package_import_browser 48/48 on rerun (only a wording assertion failed in the suite run); deep_index_story_creation_browser fails 3/3 on both v127 (d9ddfe1) and this branch in this environment (timing; not caused by v128). Upgrade check 127→128: 31/31. No paid calls; nothing on main.
+
+## Candidate 129: OpenCode Go model per mode (Claude, 2026-12-02, branch `go-models`; not released)
+Anna wants Kimi on her Go subscription. Before this, every OpenCode Go mode was hard-wired to DeepSeek V4.1 Flash (`OC_MODEL`).
+- `OC_MODELS` (index.html): DeepSeek V4.1 Flash (default), Kimi K3.1 Pro, Kimi K3, GLM-5.3, Qwen3.8 Max, with Zen list prices for the usage estimate. Each OpenCode mode stores `mode.oc`; `ocModelOf(mode)`; `modelOf` and `askProvider` use it. Background jobs that pass `cheapId()` stay on DeepSeek V4.1 Flash.
+- Usage estimate: `ocLog` entries record the model (`[t, cost, model]`; old two-field entries count as DeepSeek); `ocCost(u, model)` uses that model's price; `ocPct` sums each entry as a share of its model's own monthly limit (`DB.ocMon` for DeepSeek, `DB.ocLims[model]` for others, entered from the console's Go page).
+- UI: Settings → Modes has an "OpenCode Go model" dropdown and a Test button per OpenCode mode; per-model limit fields in the usage section; mode pickers show the model name.
+- Model IDs are the OpenCode Zen IDs; the Go endpoint accepting `kimi-k3.1-pro` through the OpenAI-compatible connector is not yet confirmed with a live request (Anna's approval needed: it uses a little allowance).
+- Tests: `tests/go_models_browser.py` (17, fake connector). Full suite 126/126. Upgrade 128→129: 31/31.
+
