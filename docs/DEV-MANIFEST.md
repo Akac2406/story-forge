@@ -342,3 +342,7 @@ Anna wants Kimi on her Go subscription. Before this, every OpenCode Go mode was 
 - Model IDs are the OpenCode Zen IDs; the Go endpoint accepting `kimi-k3.1-pro` through the OpenAI-compatible connector is not yet confirmed with a live request (Anna's approval needed: it uses a little allowance).
 - Tests: `tests/go_models_browser.py` (17, fake connector). Full suite 126/126. Upgrade 128→129: 31/31.
 
+## Candidate 130: reader-insert names in the Library (Claude, 2026-12-05, branch `reader-names`; not released)
+Anna: books with (Y/n) should show a name of her choice. `INS` placeholders Y/N, L/N, F/N, N/N, E/C, H/C, H/L, S/C, F/C (any of ( ) [ ] { }, any case, optional spaces, bare forms not inside links). `bookRead(b)` applies `b.ins` to every chapter (cached per name set in `BOOKN`) and is used by the reader, chapter list, Listen (in-app and Open in Safari), Start my own story and the Source Library; the stored book is never changed. `b.insKeys` records which placeholders a book uses (on import; older books when first opened). Import opens the Reader-insert names sheet when placeholders are found, or applies `DB.insDefault` ("Use these for books I import later"). Book menu row "Reader-insert names"; a "Choose a name" prompt shows on the page while unset.
+Tests: `tests/reader_insert_browser.py` (18). Full suite 125 + 2 that passed on rerun (bundle_catalog timeout under load; go_models version check now >=). Upgrade 129→130: 31/31.
+

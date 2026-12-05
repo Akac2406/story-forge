@@ -25,7 +25,7 @@ async function ffReadSource(file, options = {}) {
   if (file?.bookId) {
     const book = (DB.books||[]).find(item=>item.id===file.bookId);
     if (!book) throw Error("Choose a book on this device.");
-    const parts = await bookLoad(book.id);
+    const parts = typeof bookRead==="function" ? await bookRead(book) : await bookLoad(book.id);
     check();
     return {title:book.title,input:parts.map((part,i)=>({n:i+1,title:part.t,text:part.p.join("\n\n")}))};
   }

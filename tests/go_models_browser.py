@@ -37,7 +37,7 @@ try:
     pg.goto(BASE + "/index.html"); pg.wait_for_selector(".cta")
     pg.evaluate("s=>{localStorage.clear();localStorage.setItem('story-forge-v2',s)}", json.dumps(SEED)); pg.reload(); pg.wait_for_selector(".cta")
     J = lambda e, *a: pg.evaluate(e, *a)
-    ok(J("VER") == 129, "version 129")
+    ok(J("VER") >= 129, "version 129 or later")
     old_pct = J("ocPct().m")
     ok(abs(old_pct - 0.5) < 1e-6, "an older usage entry (no model recorded) still counts as DeepSeek: %.3f%%" % old_pct)
     J("go({n:'settings'})"); pg.wait_for_selector("text=OpenCode Go model")

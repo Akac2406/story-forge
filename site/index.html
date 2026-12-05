@@ -327,7 +327,7 @@ const KEY="story-forge-v2",app=document.getElementById("app"),$=s=>document.quer
 function ap(p,...k){for(const c of k.flat(4)){if(c==null||c===false)continue;p.appendChild(c.nodeType?c:document.createTextNode(String(c)))}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d};
-const VER=129,words=t=>{const m=String(t||"").trim().match(/\S+/g);return m?m.length:0},chName=(c,k)=>"Chapter "+(k+1)+(c.t?" · "+c.t:"");
+const VER=130,words=t=>{const m=String(t||"").trim().match(/\S+/g);return m?m.length:0},chName=(c,k)=>"Chapter "+(k+1)+(c.t?" · "+c.t:"");
 function fixCh(se){const c=(se.chaps||[]).filter(x=>x&&x.i>=0&&x.i<Math.max(1,se.turns.length)).sort((a,b)=>a.i-b.i),out=[];c.forEach(x=>{if(!out.length||x.i>out[out.length-1].i)out.push(x)});if(!out.length||out[0].i!==0)out.unshift({i:0,t:""});se.chaps=out;return out}
 function autoCh(se){const N=se.chapN==null?1500:se.chapN,out=[{i:0,t:""}];if(N>0){let acc=0;se.turns.forEach((t,i)=>{if(t.role==="user"&&i>0&&(N===1?acc>0:acc>=N)){out.push({i,t:""});acc=0}if(t.role==="ai")acc+=words(t.text)})}return out}
 function chapsOf(se){if(!se.chaps)se.chaps=autoCh(se);return fixCh(se)}
@@ -2096,11 +2096,29 @@ async function bookImport(f,say){if(!idb)throw new Error("This browser can’t s
   if(/\.epub$/.test(n)){const r=await epubText(await f.arrayBuffer(),(a,b)=>say("Reading "+f.name+": part "+a+" of "+b+"…"),true);if(r.title)title=r.title;author=r.author||"";chs=bookChapters(r.parts,r.heads)}
   else if(/\.(txt|md|html?)$/.test(n)){const t=/\.html?$/.test(n)?htmlText(await f.text()):await f.text();chs=textChapters(t)}else throw new Error("Use an EPUB or a text file.");
   if(!chs.length)throw new Error("No chapters found in that book.");const id=uid();await idbSet("book:"+id,JSON.stringify(chs));
-  const b={id,title:title.slice(0,120),author:author.slice(0,80),n:chs.length,w:chs.reduce((a,c)=>a+c.p.reduce((x,p)=>x+words(p),0),0),pos:{c:0,y:0},at:Date.now(),chT:chs.map(c=>c.t.slice(0,80))};DB.books=DB.books||[];DB.books.unshift(b);save();return b}
+  const b={id,title:title.slice(0,120),author:author.slice(0,80),n:chs.length,w:chs.reduce((a,c)=>a+c.p.reduce((x,p)=>x+words(p),0),0),pos:{c:0,y:0},at:Date.now(),chT:chs.map(c=>c.t.slice(0,80)),insKeys:insFind(chs)};
+  if(b.insKeys.length&&insOn(DB.insDefault))b.ins=Object.assign({},DB.insDefault);DB.books=DB.books||[];DB.books.unshift(b);save();return b}
+/* v130 (Anna 2026-12-05): reader-insert names. Books written with (Y/n), [y/n], Y/N … show and read aloud the name the reader picks.
+   The stored book is never changed; names are applied when the text is shown, listened to or used for a story, so they can be changed any time. */
+const INS=[["yn","Your name","Y/N"],["ln","Last name","L/N"],["fn","First name","F/N"],["nn","Nickname","N/N"],["ec","Eye color","E/C"],["hc","Hair color","H/C"],["hl","Hair length","H/L"],["sc","Skin color","S/C"],["fc","Favorite color","F/C"]];
+const INSR={};function insRe(code){if(INSR[code])return INSR[code];const [a,c]=code.split("/");return INSR[code]=new RegExp("[(\\[{]\\s*"+a+"\\s*[/\\\\]\\s*"+c+"\\s*[)\\]}]|(?<![\\p{L}\\p{N}/])"+a+"/"+c+"(?![\\p{L}\\p{N}/])","giu")}
+function insFind(chs){const t=chs.map(c=>c.t+"\n"+c.p.join("\n")).join("\n");return INS.filter(x=>{const r=insRe(x[2]);r.lastIndex=0;return r.test(t)}).map(x=>x[0])}
+const insOn=N=>!!N&&INS.some(x=>String(N[x[0]]||"").trim());
+function insApply(text,N){let o=String(text);if(!insOn(N))return o;for(const [k,,code] of INS){const v=String(N[k]||"").trim();if(v){const r=insRe(code);r.lastIndex=0;o=o.replace(r,()=>v)}}return o}
+const BOOKN={};async function bookRead(b){const chs=await bookLoad(b.id);if(!Array.isArray(b.insKeys)){b.insKeys=insFind(chs);save()}
+  if(!insOn(b.ins))return chs;const key=JSON.stringify(b.ins);if(BOOKN[b.id]&&BOOKN[b.id].k===key)return BOOKN[b.id].c;
+  const c=chs.map(x=>({t:insApply(x.t,b.ins),p:x.p.map(p=>insApply(p,b.ins))}));BOOKN[b.id]={k:key,c};return c}
+const bookTitles=b=>(b.chT||[]).map(t=>insApply(t,b.ins));
+function insSheet(b,after){const keys=["yn",...(b.insKeys||[]).filter(k=>k!=="yn")],N=Object.assign({},b.ins||{});let all=false;
+  const box=h("div",null,h("p",{class:"sub",text:"This book uses reader-insert placeholders such as (Y/n). Story Forge shows and reads your choices in their place. The book itself isn’t changed, so you can change these any time; leave a box empty to keep the placeholder."}),
+    ...keys.map(k=>{const x=INS.find(i=>i[0]===k);return fld(x[1]+" ("+x[2]+")",inp(N[k]||"",v=>{N[k]=v.slice(0,60)},k==="yn"?"e.g. Anna":""))}),
+    chk("Use these for books I import later",false,v=>{all=v}),
+    h("div",{class:"row"},h("button",{class:"primary",text:"Save",onclick:()=>{Object.keys(N).forEach(k=>{N[k]=String(N[k]||"").trim();if(!N[k])delete N[k]});b.ins=Object.keys(N).length?N:undefined;delete BOOKN[b.id];if(all)DB.insDefault=b.ins?Object.assign({},b.ins):undefined;save();closeSheet(true);toast(b.ins&&b.ins.yn?"The book now says “"+b.ins.yn+"”.":"Placeholders kept.");if(after)after();else render()}}),h("button",{class:"ghost",text:"Cancel",onclick:()=>closeSheet()})));
+  sheet("Reader-insert names",box)}
 const BOOKC={};async function bookLoad(id){if(BOOKC[id])return BOOKC[id];const v=await idbGet("book:"+id);if(!v)throw new Error("This book’s text is missing on this device. Import it again.");return BOOKC[id]=JSON.parse(v)}
 function libTab(m){const books=DB.books||[],note=h("p",{class:"sub"});
   const file=h("input",{type:"file",accept:".epub,.txt,.md,.html,.htm,application/epub+zip,text/plain",style:"display:none",onchange:async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;note.textContent="Reading "+f.name+"…";
-    try{const b=await bookImport(f,t=>{note.textContent=t});toast("Added “"+b.title+"” with "+b.n+" chapters.");render()}catch(x){note.textContent=String((x&&x.message)||x)}}});
+    try{const b=await bookImport(f,t=>{note.textContent=t});toast("Added “"+b.title+"” with "+b.n+" chapters."+(b.insKeys.length&&b.ins?" Using “"+b.ins.yn+"” for (Y/n).":""));render();if(b.insKeys.length&&!b.ins)insSheet(b)}catch(x){note.textContent=String((x&&x.message)||x)}}});
   const importButton=h("button",{class:"primary",text:"Import an EPUB or text file",onclick:()=>file.click()});
   const reader=illustratedReader();
   if(reader)ap(m,h("section",{class:"reader-workspace-head"},h("h2",{text:"Library"}),importButton),file,note);
@@ -2117,22 +2135,22 @@ function vBook(){const b=(DB.books||[]).find(x=>x.id===view.id);if(!b){view={n:"
   const log=h("main",{id:"log",class:"bookpage"});ap(app,log);ap(log,h("p",{class:"hint",text:"Opening…"}));
   const f=h("footer");if(TTS.on)ap(f,playerEl());ap(f,h("div",{class:"row",style:"justify-content:space-between;margin:0"},h("button",{text:"‹ Previous",disabled:k===0,onclick:()=>{view.c=k-1;b.pos={c:k-1,y:0};save();render()}}),
     h("button",{"aria-label":"Listen",onclick:()=>bookListen(b,k)},ic("speak")),h("button",{text:"Next ›",disabled:k>=b.n-1,onclick:()=>{view.c=k+1;b.pos={c:k+1,y:0};save();render()}})));ap(app,f);
-  bookLoad(b.id).then(chs=>{if(view.n!=="book"||view.id!==b.id)return;log.textContent="";const c=chs[k];ap(log,h("div",{class:"turn ai"},h("div",{class:"chead"},h("b",{text:c.t})),h("div",{class:"body"},c.p.map(p=>h("p",{text:p})))));
+  bookRead(b).then(chs=>{if(view.n!=="book"||view.id!==b.id)return;log.textContent="";const c=chs[k];if((b.insKeys||[]).length&&!insOn(b.ins))ap(log,h("div",{class:"hint row tight",style:"align-items:center"},h("span",{text:"This book uses (Y/n) placeholders."}),h("button",{text:"Choose a name",onclick:()=>insSheet(b)})));ap(log,h("div",{class:"turn ai"},h("div",{class:"chead"},h("b",{text:c.t})),h("div",{class:"body"},c.p.map(p=>h("p",{text:p})))));
     if(b.pos.c===k&&b.pos.y)log.scrollTop=b.pos.y;let t0=null;log.addEventListener("scroll",()=>{clearTimeout(t0);t0=setTimeout(()=>{b.pos={c:k,y:Math.round(log.scrollTop)};save()},400)},{passive:true})}).catch(e=>{log.textContent="";ap(log,h("p",{class:"hint",text:e.message}))})}
-function bookToc(b){sheet("Chapters",h("div",null,(b.chT||[]).map((t,k)=>h("button",{class:"drow",onclick:()=>{closeSheet(true);view.c=k;b.pos={c:k,y:0};save();render()}},(k+1)+". "+t,h("span",null,k===b.pos.c?"Reading":"")))))}
+function bookToc(b){sheet("Chapters",h("div",null,bookTitles(b).map((t,k)=>h("button",{class:"drow",onclick:()=>{closeSheet(true);view.c=k;b.pos={c:k,y:0};save();render()}},(k+1)+". "+t,h("span",null,k===b.pos.c?"Reading":"")))))}
 function bookMenu(b){sheet("Book",h("div",null,h("p",{class:"sub",text:[b.author,b.n+" chapters",b.w.toLocaleString()+" words"].filter(Boolean).join(" · ")}),
-  drow("Chapters",()=>bookToc(b)),drow("Listen to chapters",()=>bookListen(b,b.pos.c)),drow("Start my own story in this book",()=>bookStory(b))))}
+  drow("Chapters",()=>bookToc(b)),drow("Listen to chapters",()=>bookListen(b,b.pos.c)),(b.insKeys||[]).length?drow("Reader-insert names",()=>insSheet(b),b.ins&&b.ins.yn||"Not set"):null,drow("Start my own story in this book",()=>bookStory(b))))}
 function bookListen(b,k0){const pick=new Set([k0]),box=h("div");let link="";
   const draw=()=>{box.textContent="";ap(box,h("p",{class:"sub",text:"Pick chapters. Read here plays them in the app one after another. Open in Safari puts them on one page where Listen to Page keeps going with the screen locked."}),
     h("div",{class:"row",style:"margin-top:0"},h("button",{text:"This and the next 4",onclick:()=>{pick.clear();for(let k=k0;k<Math.min(b.n,k0+5);k++)pick.add(k);draw()}}),h("button",{text:"None",onclick:()=>{pick.clear();draw()}})),
-    (b.chT||[]).map((t,k)=>chk((k+1)+". "+t,pick.has(k),v=>{if(v)pick.add(k);else pick.delete(k);draw()})),
-    h("div",{class:"row"},h("button",{class:"primary",text:"Read here",onclick:async()=>{const ks=[...pick].sort((a,c)=>a-c);if(!ks.length){toast("Pick at least one chapter.");return}const chs=await bookLoad(b.id),tx=[];ks.forEach(k=>{tx.push(chs[k].t+".");chs[k].p.forEach(p=>tx.push(p))});closeSheet(true);ttsStart(tx,ks.length===1?chs[ks[0]].t:"chapters "+(ks[0]+1)+"–"+(ks[ks.length-1]+1));const f=$("footer");if(f&&!$("#player"))f.prepend(playerEl())}}),
-      h("button",{text:"Open in Safari",onclick:async()=>{const ks=[...pick].sort((a,c)=>a-c);if(!ks.length)return;const chs=await bookLoad(b.id),w=ks.reduce((a,k)=>a+chs[k].p.reduce((x,p)=>x+words(p),0),0);
+    bookTitles(b).map((t,k)=>chk((k+1)+". "+t,pick.has(k),v=>{if(v)pick.add(k);else pick.delete(k);draw()})),
+    h("div",{class:"row"},h("button",{class:"primary",text:"Read here",onclick:async()=>{const ks=[...pick].sort((a,c)=>a-c);if(!ks.length){toast("Pick at least one chapter.");return}const chs=await bookRead(b),tx=[];ks.forEach(k=>{tx.push(chs[k].t+".");chs[k].p.forEach(p=>tx.push(p))});closeSheet(true);ttsStart(tx,ks.length===1?chs[ks[0]].t:"chapters "+(ks[0]+1)+"–"+(ks[ks.length-1]+1));const f=$("footer");if(f&&!$("#player"))f.prepend(playerEl())}}),
+      h("button",{text:"Open in Safari",onclick:async()=>{const ks=[...pick].sort((a,c)=>a-c);if(!ks.length)return;const chs=await bookRead(b),w=ks.reduce((a,k)=>a+chs[k].p.reduce((x,p)=>x+words(p),0),0);
         const u=location.href.split("#")[0].replace(/[^/]*$/,"")+"listen.html#"+(await packListen({t:b.title,m:w.toLocaleString()+" words · about "+Math.max(1,Math.round(w/155))+" minutes to listen",c:ks.map(k=>({h:chs[k].t,p:chs[k].p.map(p=>"n"+p)}))}));
         if(u.length>1800000){toast("That’s too much text for one page. Pick fewer chapters.");return}const a=h("a",{href:u,target:"_blank",rel:"noopener"});ap(document.body,a);a.click();a.remove()}})))};
   draw();sheet("Listen to chapters",box)}
 async function bookStory(b){closeSheet(true);toast("Preparing the book for the world builder…");
-  try{const chs=await bookLoad(b.id),text=chs.map(c=>c.t+"\n\n"+c.p.join("\n\n")).join("\n\n");let r=b.refId&&(DB.refs||[]).find(x=>x.id===b.refId);if(!r){r=(await addRef(b.title,text,"")).r;b.refId=r.id;save()}
+  try{const chs=await bookRead(b),text=chs.map(c=>c.t+"\n\n"+c.p.join("\n\n")).join("\n\n");let r=b.refId&&(DB.refs||[]).find(x=>x.id===b.refId);if(!r){r=(await addRef(b.title,text,"")).r;b.refId=r.id;save()}
     const dg=bookDigest(text);go({n:"build",b:{src:b.title+(b.author?" by "+b.author:""),idea:"",ref:dg.d,dig:!dg.full,play:"story",depth:"deep",web:false,mode:DB.modes.length-1,refs:[r.id],imp:{msg:"Using “"+b.title+"” from your library. The full text is attached for recall while you play."}}});
     toast("Book attached. Add a twist if you like, then build. You’ll make your OC on the story page.")}catch(e){toast(errMsg(e))}}
 /* ---------- Spending budget ---------- */
