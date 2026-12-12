@@ -117,6 +117,10 @@ function validate(pkg,files){files=files||new Map();const I=[],W=[];if(!isPkg(pk
   const H=pkg.history;if(H!=null){const list=histList(pkg,files);if(!list)I.push('history must be {"playthroughs":[...]} or a file reference');else list.forEach((se,i)=>{if(!se||typeof se.id!=='string'||!Array.isArray(se.turns)||se.turns.some(t=>!t||!['user','ai'].includes(t.role)||typeof t.text!=='string'))I.push('history.playthroughs['+i+'] is not a valid playthrough')});
     if(list&&list.length>100)I.push('history has more than 100 playthroughs')}
   if(H!=null){let t='';try{t=JSON.stringify(histList(pkg,files)||[])}catch(e){}if(B().CRED.test(t))I.push('history contains something that looks like an API key: remove it')}
+  /* authoring check: stages that need only other stages (no position, event, stat or manual) all open at the start, in a chain */
+  {const ST=arr(pkg.progression&&pkg.progression.stages).filter(g=>g&&g.id),r=new Set(ST.filter(g=>!g.unlock).map(g=>g.id)),auto=[];
+    for(let k=0,ch=true;ch&&k<60;k++){ch=false;for(const g of ST){const un=g.unlock;if(r.has(g.id)||!un||un.manual===true||un.at!=null||arr(un.events).length||arr(un.stats).length)continue;if(arr(un.stages).every(x=>r.has(x))){r.add(g.id);auto.push(g.id);ch=true}}}
+    if(auto.length)W.push('progression stages '+auto.join(', ')+' are reached at the start: each needs only earlier stages, which are reached at the start too. Add "manual": true to stages the player earns in the story, or a position, event or stat condition')}
   /* authoring check: a locked character named in content that is NOT locked reaches the narrator before the character does */
   const lockedNames=arr(pkg.characters).filter(c=>c&&c.unlock).flatMap(c=>[c.name,...arr(c.aliases)].filter(x=>x&&String(x).length>2).map(n=>({c:c.name,n:String(n)})));
   if(lockedNames.length){const re=lockedNames.map(x=>({c:x.c,r:new RegExp('(^|[^\\p{L}])'+x.n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}])','iu')}));const seen=new Set();
@@ -155,12 +159,15 @@ function counts(pkg,files){files=files||new Map();const C=arr(pkg.characters),F=
    opens it stays open for that playthrough (rewinding restores the earlier state through the reply snapshots). */
 function gates(u,ctx){ctx=ctx||{};const G=(u&&u.gates)||{},open=new Set(arr(ctx.open).concat(arr(ctx.manual))),happened=ctx.happened instanceof Set?ctx.happened:new Set(arr(ctx.happened)),stats=ctx.stats||{},pos=Number(ctx.pos)||0;
   const manual=new Set(arr(ctx.manual)),reached=new Set(arr(u&&u.stages).filter(g=>open.has(g.gate)||open.has('stage:'+g.id)||manual.has(g.id)).map(g=>g.id));
-  const meets=un=>{if(!un)return true;if(un.at!=null&&pos<un.at)return false;if(arr(un.events).some(e=>!happened.has(e)))return false;if(arr(un.stages).some(s=>!reached.has(s)))return false;
+  /* manual:true = only when the player marks it (Story milestones) or unlocks it by hand; the other conditions still apply to stages */
+  const meets=(un,key,sid)=>{if(!un)return true;if(un.manual&&!(open.has(key)||(sid&&manual.has(sid))))return false;if(un.at!=null&&pos<un.at)return false;if(arr(un.events).some(e=>!happened.has(e)))return false;if(arr(un.stages).some(s=>!reached.has(s)))return false;
     return arr(un.stats).every(t=>{const k=t.n in stats?t.n:Object.keys(stats).find(x=>x.toLowerCase()===String(t.n).toLowerCase()),v=Number(k!=null?stats[k]:NaN);if(!Number.isFinite(v))return false;return(t.min==null||v>=t.min)&&(t.max==null||v<=t.max)})};
   // stages may depend on other stages: repeat until nothing changes
-  for(let k=0,changed=true;changed&&k<50;k++){changed=false;for(const g of arr(u&&u.stages))if(!reached.has(g.id)){const gg=G[g.gate];if(!gg||meets(gg.unlock)){reached.add(g.id);open.add(g.gate);changed=true}}}
-  const locked=new Set();for(const [key,g] of Object.entries(G)){if(open.has(key))continue;if(g.kind==='stage'){const id=key.slice(6);if(reached.has(id))open.add(key);else locked.add(key);continue}if(meets(g.unlock))open.add(key);else locked.add(key)}
+  for(let k=0,changed=true;changed&&k<50;k++){changed=false;for(const g of arr(u&&u.stages))if(!reached.has(g.id)){const gg=G[g.gate];if(!gg||meets(gg.unlock,g.gate,g.id)){reached.add(g.id);open.add(g.gate);changed=true}}}
+  const locked=new Set();for(const [key,g] of Object.entries(G)){if(open.has(key))continue;if(g.kind==='stage'){const id=key.slice(6);if(reached.has(id))open.add(key);else locked.add(key);continue}if(meets(g.unlock,key))open.add(key);else locked.add(key)}
   return{locked,reached,open}}
+/* prereqMet(u, ctx, stageId): are a stage's conditions other than manual met? (Story milestones only offers "Mark reached" then.) */
+function prereqMet(u,ctx,sid){const g=arr(u&&u.stages).find(x=>x.id===sid),gg=g&&u.gates&&u.gates[g.gate];if(!gg)return true;const un=Object.assign({},gg.unlock,{manual:false}),G2=Object.assign({},u.gates,{[g.gate]:Object.assign({},gg,{unlock:un})});return gates(Object.assign({},u,{gates:G2}),ctx).reached.has(sid)}
 
-root.SFPack=Object.freeze({FORMAT,VERSION,ORIGINS,open,validate,counts,gates,readZip,writeZip,dataFile,mimeOf,crc32,histList,cleanPath,MAX_JSON,MAX_IMG});
+root.SFPack=Object.freeze({FORMAT,VERSION,ORIGINS,open,validate,counts,gates,prereqMet,readZip,writeZip,dataFile,mimeOf,crc32,histList,cleanPath,MAX_JSON,MAX_IMG});
 })(typeof window!=='undefined'?window:globalThis);

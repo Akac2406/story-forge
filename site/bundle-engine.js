@@ -26,11 +26,26 @@ const CRED=/\b(sk-[A-Za-z0-9_-]{12,}|sk-or-[A-Za-z0-9_-]{8,}|Bearer\s+[A-Za-z0-9
    unlock:{at, events:[event ids], stages:[stage ids], stats:[{n, min, max}]}. All listed conditions must hold. Until then the item is left out
    of the narrator's prompt entirely (see SFPack.gates). */
 function checkUnlock(x,where,I,ctx){if(x==null)return;if(typeof x!=='object'||Array.isArray(x)){I.push(where+' must be an object');return}
-  Object.keys(x).forEach(k=>{if(!['at','events','stages','stats','note'].includes(k))I.push(where+'.'+k+' is not an unlock condition')});
+  Object.keys(x).forEach(k=>{if(!['at','events','stages','stats','note','manual'].includes(k))I.push(where+'.'+k+' is not an unlock condition')});
+  if(x.manual!=null&&x.manual!==true&&x.manual!==false)I.push(where+'.manual must be true or false');
   if(x.at!=null)ctx.at(x.at,where+'.at');arr(x.events).forEach(e=>{if(!ctx.eid.has(e))I.push(where+'.events "'+e+'" is not an event id')});
   arr(x.stages).forEach(e=>{if(!ctx.sid.has(e))I.push(where+'.stages "'+e+'" is not a progression stage id')});
   arr(x.stats).forEach((t,i)=>{if(!t||!str(t.n,40)||(t.min==null&&t.max==null))I.push(where+'.stats['+i+'] needs n and min or max')});
-  if(!(x.at!=null||arr(x.events).length||arr(x.stages).length||arr(x.stats).length))I.push(where+' has no conditions')}
+  if(!(x.at!=null||arr(x.events).length||arr(x.stages).length||arr(x.stats).length||x.manual===true))I.push(where+' has no conditions')}
+/* v131: story.director uses the director engine's words (director-engine.js OPTS/LEVELS). Common alternatives are translated:
+   focus and style numbers 0-100 -> off/low/secondary/balanced/high; "balanced"/"normal"/"medium" speed -> natural; "quick"/"brisk" -> fast.
+   normDirector(d) -> {settings, changed:[…], dropped:[…]}; settings holds only values the engine accepts. */
+const DIR_OPTS={pacing:['slow','natural','fast'],canonSpeed:['slow','natural','fast'],timeSkips:['ask','allowed','never'],subplots:['none','allowed','encouraged']},DIR_LEVEL=['off','low','secondary','balanced','high'],DIR_STYLE=['dialogue','humor','suspense','description'],DIR_FOCUS=['mainPlot','characters','worldbuilding','relationships','everyday','mystery','progression'];
+function dirLevel(v){if(typeof v==='number'&&isFinite(v))return v<=0?'off':v<=30?'low':v<=55?'secondary':v<=80?'balanced':'high';const s=String(v||'').toLowerCase().trim();if(DIR_LEVEL.includes(s))return s;return{none:'off',minimal:'low',medium:'balanced',normal:'balanced',moderate:'balanced',max:'high',maximum:'high',heavy:'high',light:'low'}[s]||null}
+function dirSpeed(v){const s=String(v||'').toLowerCase().trim();if(['slow','natural','fast'].includes(s))return s;return{balanced:'natural',normal:'natural',medium:'natural',moderate:'natural',steady:'natural',quick:'fast',brisk:'fast',rapid:'fast',gradual:'slow',leisurely:'slow'}[s]||null}
+function normDirector(d){const out={},changed=[],dropped=[];if(!d||typeof d!=='object')return{settings:out,changed,dropped};
+  for(const [k,v] of Object.entries(d)){
+    if(k==='focus'&&v&&typeof v==='object'){out.focus={};for(const [f,x] of Object.entries(v)){if(!DIR_FOCUS.includes(f)){dropped.push('focus.'+f);continue}const l=dirLevel(x);if(!l){dropped.push('focus.'+f+'='+x);continue}out.focus[f]=l;if(l!==x)changed.push('focus.'+f+' '+x+' → '+l)}continue}
+    if(DIR_STYLE.includes(k)){const l=dirLevel(v);if(!l){dropped.push(k+'='+v);continue}out[k]=l;if(l!==v)changed.push(k+' '+v+' → '+l);continue}
+    if(k==='pacing'||k==='canonSpeed'){const l=dirSpeed(v);if(!l){dropped.push(k+'='+v);continue}out[k]=l;if(l!==v)changed.push(k+' '+v+' → '+l);continue}
+    if(DIR_OPTS[k]){const s=String(v).toLowerCase();if(DIR_OPTS[k].includes(s)){out[k]=s;if(s!==v)changed.push(k+' '+v+' → '+s)}else dropped.push(k+'='+v);continue}
+    dropped.push(k)}
+  return{settings:out,changed,dropped}}
 function validate(b,o){o=o||{};const I=[],W=[];const need=(c,m)=>{if(!c)I.push(m)};
   if(!b||typeof b!=='object')return{ok:false,issues:['not a bundle'],warnings:[]};
   need(b.format===FORMAT||(o.package&&b.format==='story-forge-package'),'format must be "'+FORMAT+'"');need(b.version===VERSION,'version must be '+VERSION);
@@ -61,6 +76,8 @@ function validate(b,o){o=o||{};const I=[],W=[];const need=(c,m)=>{if(!c)I.push(m
   arr(b.bible).forEach((v,i)=>{checkUnlock(v&&v.unlock,'bible['+i+'].unlock',I,uctx);arr(v&&v.sections).forEach((s,j)=>checkUnlock(s&&s.unlock,'bible['+i+'].sections['+j+'].unlock',I,uctx))});
   arr(b.memory&&b.memory.notes).forEach((n,i)=>checkUnlock(n&&n.unlock,'memory.notes['+i+'].unlock',I,uctx));
   if(o.extra)o.extra(uctx,I,W);
+  {const S=b.story||{},L=[S.prompt,...arr(S.narratorRules),...arr(b.memory&&b.memory.notes).map(n=>n&&n.text)].filter(x=>str(x,1)).map(x=>String(x).replace(/\s+/g,' ').trim().toLowerCase()),d=L.filter((x,i)=>L.indexOf(x)!==i);if(d.length)W.push(d.length+' narrator instruction'+(d.length>1?'s are':' is')+' repeated word for word across story.prompt, story.narratorRules and memory.notes; each is sent once')}
+  if(b.story&&b.story.director){const nd=normDirector(b.story.director);if(nd.changed.length)W.push('story.director values translated for the director engine: '+nd.changed.join('; '));if(nd.dropped.length)I.push('story.director has values the director engine does not support: '+nd.dropped.join('; ')+' (pacing/canonSpeed: slow, natural, fast; styles and focus: off, low, secondary, balanced, high; timeSkips: ask, allowed, never; subplots: none, allowed, encouraged)')}
   if(!C.length)W.push('no characters');if(!T.length)W.push('no timeline: events and spoiler positions will all be at 0');
   return{ok:!I.length,issues:I,warnings:W}}
 
@@ -70,8 +87,8 @@ function build(b,o){o=o||{};const v=validate(b,o.validate);if(!v.ok)return{ok:fa
   const cId=x=>x==='player'?'player':'char:'+uid+':'+x,eId=x=>'ev:'+uid+':'+x,P=(ch,sid)=>({sourceId:sid||'src:bundle',chapter:ch,via:['bundle']});
   const ORG=['canon','original','secondary'],org=x=>ORG.includes(x&&x.origin)?x.origin:'canon';
   /* v128 gates: u.gates[key]={kind,title,unlock:{at,events:[universe event ids],stages,stats}}; gated rows carry gate:key. */
-  const gates={},both=(a,c)=>{if(!a)return c||null;if(!c)return a;return{at:Math.max(a.at||0,c.at||0)||undefined,events:arr(a.events).concat(arr(c.events)),stages:arr(a.stages).concat(arr(c.stages)),stats:arr(a.stats).concat(arr(c.stats))}};
-  const gate=(key,kind,title,un)=>{if(!un)return undefined;gates[key]={kind,title:str(title,200),unlock:{at:un.at!=null?un.at:undefined,events:arr(un.events).map(x=>eId(x)),stages:arr(un.stages).map(String),stats:arr(un.stats).map(t=>({n:str(t.n,40),min:t.min!=null?+t.min:undefined,max:t.max!=null?+t.max:undefined})),note:str(un.note,300)||undefined}};return key};
+  const uniq=x=>[...new Set(x)],gates={},both=(a,c)=>{if(!a)return c||null;if(!c)return a;return{at:Math.max(a.at||0,c.at||0)||undefined,events:uniq(arr(a.events).concat(arr(c.events))),stages:uniq(arr(a.stages).concat(arr(c.stages))),stats:arr(a.stats).concat(arr(c.stats)),manual:a.manual===true||c.manual===true||undefined}};
+  const gate=(key,kind,title,un)=>{if(!un)return undefined;gates[key]={kind,title:str(title,200),unlock:{at:un.at!=null?un.at:undefined,events:arr(un.events).map(x=>eId(x)),stages:arr(un.stages).map(String),stats:arr(un.stats).map(t=>({n:str(t.n,40),min:t.min!=null?+t.min:undefined,max:t.max!=null?+t.max:undefined})),note:str(un.note,300)||undefined,manual:un.manual===true||undefined}};return key};
   // reference text
   const timeline=arr(b.timeline).slice().sort((a,c)=>a.n-c.n).map(t=>{const text=str(t.label,200)+'\n\n'+String(t.summary||'').trim();return{n:t.n,title:str(t.label,120),text,hash:hash(text)}});
   let k=0;const bible=[];arr(b.bible).forEach((vol,i)=>arr(vol.sections).forEach(s=>{const title=str(vol.title,80)+(s.title?' · '+str(s.title,80):''),text=title+'\n\n'+String(s.text||'').trim(),n=++k;bible.push({n,title:title.slice(0,120),text,hash:hash(text),volume:vol.volume||i+1,gate:gate('bible:'+n,'bible',title,both(vol.unlock,s.unlock))})}));
@@ -103,13 +120,15 @@ function build(b,o){o=o||{};const v=validate(b,o.validate);if(!v.ok)return{ok:fa
   arr(S.narratorRules).forEach((t,i)=>{if(str(t,1))notes.unshift({id:'bundle-'+b.id+'-rule-'+(i+1),text:str(t,4000),pri:'must',on:true,created:now,scope:{type:'always',value:''},from:'bundle'})});
   /* v128: story.prompt (the package author's story prompt) is the first note every playthrough gets. */
   if(str(S.prompt,1))notes.unshift({id:'bundle-'+b.id+'-prompt',text:str(S.prompt,12000),pri:'must',on:true,created:now,scope:{type:'always',value:''},from:'bundle'});
+  /* v131: the same instruction given as prompt, rule and note is sent once (the first, highest-placed copy is kept) */
+  {const seen=new Set();for(let i=0;i<notes.length;i++){const k=notes[i].text.replace(/\s+/g,' ').trim().toLowerCase();if(seen.has(k)&&!notes[i].gate){notes.splice(i,1);i--}else seen.add(k)}}
   const story={kind:'story',title:str(S.title||b.title,120),setting:str(S.setting||b.summary,4000),desc:str(b.summary,1000),tags:arr(b.tags).map(t=>str(t,40)).slice(0,10),
     prologue:String(S.opening||'').trim(),starts:[str(S.start&&S.start.label,300)||'The beginning'],follow:str(S.follow,300)||'strict',stats:arr(S.stats).map(s=>({n:str(s.n,40),min:s.min!=null?+s.min:0,max:s.max!=null?+s.max:100,v:s.v!=null?+s.v:50,rule:str(s.rule,300)})),
     endings:[],entries:[],author:str(b.creator&&b.creator.name,80),
     fanfic:{universe:uid,canon,readTo:S.readTo!=null?S.readTo:99999,setup:{memoryRecall:b.memory?b.memory.recall!==false:true,memoryRecallSet:true,memoryMode:'on'},styleProfile:S.styleProfile||undefined},
     bundle:{id:b.id,revision:b.revision,player:{name:str(player.name,80),desc:str(player.desc,1000)},length:String(S.length||'500')},bundleNotes:notes};
-  if(S.director)story.blueprint={game:null,director:{enabled:true,settings:S.director}};
+  if(S.director){const nd=normDirector(S.director);story.blueprint={game:null,director:{enabled:true,settings:nd.settings}}}
   return{ok:true,universe:u,story,sources:{timeline,bible},warnings:v.warnings}}
 
-root.SFBundle=Object.freeze({FORMAT,VERSION,validate,build,hash,FACT_KINDS,REL_KINDS,ID,CRED});
+root.SFBundle=Object.freeze({FORMAT,VERSION,validate,build,hash,FACT_KINDS,REL_KINDS,ID,CRED,normDirector});
 })(typeof window!=='undefined'?window:globalThis);

@@ -50,7 +50,9 @@ try:
         ok(se["char"]["name"] == S["player"]["name"] and se["len"] == str(S.get("length", "500")), f"{e['id']}: player and reply length ({se['len']}) set")
         ok(se["canon"]["pov"]["mode"] == S.get("pov", "second") and sorted(se["canon"]["mode"]["types"]) == sorted(S.get("modes", ["oc"])), f"{e['id']}: point of view and modes set")
         if S.get("start"): ok(se["canon"]["position"]["ch"] == S["start"]["at"], f"{e['id']}: starts at timeline position {S['start']['at']}")
-        ok(len(se.get("notes", [])) == len(b.get("memory", {}).get("notes", [])) + len(S.get("narratorRules", [])), f"{e['id']}: {len(se.get('notes', []))} narrator rules and memory notes set")
+        texts = ([S["prompt"]] if S.get("prompt") else []) + list(S.get("narratorRules", [])) + [n["text"] for n in b.get("memory", {}).get("notes", [])]
+        norm = lambda t: " ".join(t.split()).lower(); uniq = len({norm(t) for t in texts if t.strip()}) + sum(1 for n in b.get("memory", {}).get("notes", []) if n.get("unlock") and [norm(x) for x in texts].count(norm(n["text"])) > 1)
+        ok(len(se.get("notes", [])) == uniq, f"{e['id']}: {len(se.get('notes', []))} narrator rules and memory notes set (prompt, rules and notes, each instruction once)")
         ok(POSTS["n"] == 0, f"{e['id']}: no model request to install or start")
         u = J("ffUniverse('bundle-'+arguments[0])".replace("arguments[0]", json.dumps(e["id"])))
         ok(len(u["chars"]) == len(b["characters"]) and len([r for r in u["records"] if not r.get("untilRev")]) == len(b["facts"]) and len(u["events"]) == len(b["events"]), f"{e['id']}: {len(u['chars'])} characters, {len(b['facts'])} facts, {len(b['events'])} events installed")

@@ -79,7 +79,8 @@ async function pkInstall(prep,o){o=o||{};const say=o.say||(()=>{}),{pkg,files}=p
       if(whole)return{ok:true,applied:false,reason:"installed",storyId:cur.storyId}}
     say("Preparing canon, characters and lore…");const prevU=ffUniverse(uidU);
     const r=SFBundle.build(pkBundleView(pkg),{previous:prevU,newCanon:SFFan.newCanon,validate:{package:true,maxBytes:SFPack.MAX_JSON}});if(!r.ok)throw Error("The package has a problem: "+r.reason);
-    if(r.story.blueprint&&r.story.blueprint.director&&window.SFDirector){const d=SFDirector.set(SFDirector.defaults(),r.story.blueprint.director.settings||{});r.story.blueprint.director.settings=d.settings||SFDirector.defaults()}
+    /* v131: apply each director value on its own, so one value the engine rejects can't discard the rest */
+    if(r.story.blueprint&&r.story.blueprint.director&&window.SFDirector){let cur=SFDirector.defaults();const want=r.story.blueprint.director.settings||{};for(const [k,v] of Object.entries(want)){if(k==='focus'&&v&&typeof v==='object'){for(const [f,x] of Object.entries(v)){const t=SFDirector.set(cur,{focus:{[f]:x}});if(t.applied)cur=t.settings}}else{const t=SFDirector.set(cur,{[k]:v});if(t.applied)cur=t.settings}}r.story.blueprint.director.settings=cur}
     const u=r.universe,puts=[[ffSourceKey(uidU,"src:bible"),r.sources.bible]],keep=new Set([ffSourceKey(uidU,"src:timeline"),ffSourceKey(uidU,"src:bible")]);
     // embedded sources: indexed on this device, kept apart by origin (canon / secondary / original)
     for(const s of pkArr(pkg.sources)){if(o.signal&&o.signal.aborted)throw Error("Import cancelled. Nothing was changed.");say("Storing source “"+pkStr(s.title,80)+"”…");
@@ -105,14 +106,31 @@ async function pkInstall(prep,o){o=o||{};const say=o.say||(()=>{}),{pkg,files}=p
     if(old){st=Object.assign({},old,fresh,{id:old.id,updated:Date.now()});if(userCover){st.cover=old.cover;st.coverT=old.coverT}if(!cast0.length&&old.cast0&&!(old.pkg&&old.pkg.pics||[]).length)st.cast0=old.cast0;
       for(const k of[old.pkg&&old.pkg.cover,...(old.pkg&&old.pkg.pics||[])])if(k&&k!==st.cover)dels.push(k);DB.stories=DB.stories.map(x=>x===old?st:x)}
     else{st=Object.assign({id:uidU+"-"+Date.now().toString(36),created:Date.now()},fresh);DB.stories=DB.stories.concat([st])}
+    const migrated=old?pkMigrate(old,st):0;
     let added=[];if(o.history){const list=SFPack.histList(pkg,files)||[];added=pkPlaythroughs(list,st.id,uidU);DB.sessions=DB.sessions.concat(added)}
     DB.bundles=Object.assign({},DB.bundles,{[id]:{revision:pkg.revision,storyId:st.id,universeId:uidU,at:Date.now(),sha:prep.sha||null,title:pkStr(pkg.title,200),source:o.source||"file"}});
     if(o.signal&&o.signal.aborted)throw Error("Import cancelled. Nothing was changed.");
     say("Saving on this device…");const c=await commitSourceIndex(u,{key:ffSourceKey(uidU,"src:timeline"),chapters:r.sources.timeline,puts,dels,signal:o.signal});
     if(!c.ok){DB.stories=before.stories;DB.bundles=before.bundles;DB.sessions=before.sessions;return{ok:false,applied:false,reason:/cancel/i.test(c.reason||"")?"Import cancelled. Nothing was changed.":c.reason||"Saving failed. Nothing was changed. Try again."}}
-    return{ok:true,applied:true,storyId:st.id,upgraded:!!old,sessions:added.length,warnings:r.warnings}}
+    return{ok:true,applied:true,storyId:st.id,upgraded:!!old,sessions:added.length,migrated,warnings:r.warnings}}
   catch(e){DB.stories=before.stories;DB.bundles=before.bundles;DB.sessions=before.sessions;return{ok:false,applied:false,reason:String(e&&e.message||e)}}
   finally{PK_BUSY.delete(id)}}
+/* v131: a new revision updates existing playthroughs' package-written notes and director settings. Kept: the player's own notes, package
+   notes the player edited (they become the player's), notes switched off (stay off if unchanged), notes deleted (stay deleted if unchanged),
+   director settings the player changed, and all progress (turns, canon position, unlocks, memories). Returns how many playthroughs changed. */
+function pkMigrate(old,st){const oldN=new Map(pkArr(old.bundleNotes).map(n=>[n.id,n])),newN=pkArr(st.bundleNotes),oldDir=old.blueprint&&old.blueprint.director&&old.blueprint.director.settings,newDir=st.blueprint&&st.blueprint.director&&st.blueprint.director.settings;let changed=0;
+  DB.sessions=DB.sessions.map(se=>{if(se.storyId!==old.id)return se;const x=Object.assign({},se),mine=[],off=new Set(),have=new Set();
+    const cur=new Map();
+    for(const n of pkArr(se.notes)){have.add(n.id);if(n.from!=="bundle"){mine.push(n);continue}const o=oldN.get(n.id);
+      if(o&&o.text===n.text){cur.set(n.id,n);if(n.on===false)off.add(n.id);continue}
+      mine.push(Object.assign({},n,{from:"player",edited:true}))}
+    const gone=new Set([...oldN.keys()].filter(id=>!have.has(id)&&pkArr(se.notes).length)),same=n=>oldN.has(n.id)&&oldN.get(n.id).text===n.text;
+    /* unchanged package notes stay exactly as they are in the playthrough; changed or new ones come from the new revision */
+    const fresh=newN.filter(n=>!(gone.has(n.id)&&same(n))).map(n=>same(n)&&cur.has(n.id)?cur.get(n.id):Object.assign(JSON.parse(JSON.stringify(n)),off.has(n.id)&&same(n)?{on:false}:{}));
+    const nx=fresh.concat(mine);if(JSON.stringify(nx)!==JSON.stringify(se.notes||[]))x.notes=nx;
+    if(newDir){const cur=se.director&&se.director.settings;if(!cur||!oldDir||JSON.stringify(cur)===JSON.stringify(oldDir))x.director=Object.assign({},se.director||{},{enabled:se.director?se.director.enabled!==false:true,settings:JSON.parse(JSON.stringify(newDir))})}
+    if(x.notes===se.notes&&x.director===se.director)return se;changed++;return x});
+  return changed}
 /* Start a playthrough of an installed package story (the same one-tap start as the v127 catalog). */
 function pkPlayStory(st){if(!hasKey()){go({n:"story",id:st.id});toast("Installed. Add a model provider in Settings to play.");return{ok:true,installed:true,played:false}}
   const B=st.bundle||{};play(st,{name:B.player&&B.player.name||"",desc:B.player&&B.player.desc||"",start:(st.starts||[])[0]||"",storyDescription:"",play:"story",len:B.length||"500"});return{ok:true,installed:true,played:true}}
@@ -149,7 +167,8 @@ function pkGateSheet(se){const draw=()=>{const u=ffRawU(se),g=pkGates(se),box=h(
     const st=getStory(se.storyId),evName=id=>(u.events.find(e=>e.id===id)||{}).title||id,stName=id=>(pkArr(u.stages).find(s=>s.id===id)||{}).title||id;
     const why=un=>[un.at!=null?"story position "+un.at:null,...pkArr(un.events).map(e=>"after “"+evName(e)+"”"),...pkArr(un.stages).map(s=>"stage “"+stName(s)+"”"),...pkArr(un.stats).map(t=>t.n+(t.min!=null?" ≥ "+t.min:"")+(t.max!=null?" ≤ "+t.max:""))].filter(Boolean).join(", ");
     if(pkArr(u.stages).length)ap(box,h("h3",{text:"Progression"}),...u.stages.slice().sort((a,b)=>a.order-b.order).map(s=>h("div",{class:"item"},h("b",{text:(g.reached.has(s.id)?"✓ ":"○ ")+s.title}),s.text?h("p",{class:"sub",text:s.text}):null,
-      g.reached.has(s.id)?null:confirmBtn("Mark reached",()=>{se.pkStages=[...new Set([...pkArr(se.pkStages),s.id])];pkSync(se);save();redraw()},"Mark “"+s.title+"” reached? Things that need this stage unlock."))));
+      g.reached.has(s.id)?null:(()=>{const gc=pkGateCtx(se),un=(u.gates[s.gate]||{}).unlock||{};if(gc&&!SFPack.prereqMet(u,gc.ctx,s.id))return h("p",{class:"sub",text:"Needs: "+why(Object.assign({},un,{manual:false}))});
+        return confirmBtn("Mark reached",()=>{se.pkStages=[...new Set([...pkArr(se.pkStages),s.id])];pkSync(se);save();redraw()},"Mark “"+s.title+"” reached? Things that need this stage unlock.")})())));
     const L=[...g.locked].filter(k=>!k.startsWith("stage:"));
     ap(box,h("h3",{text:"Locked until a milestone"}),L.length?null:h("p",{class:"sub",text:"Nothing is locked right now."}),
       ...L.map(k=>{const x=u.gates[k],c=x.kind==="character"&&Object.values(u.chars).find(c=>c.gate===k),secret=c&&c.origin==="original";
@@ -231,7 +250,7 @@ function pkImportSheet(input){const box=h("div"),status=h("p",{class:"sub",role:
     const go2=async playNow=>{btns.querySelectorAll("button").forEach(x=>x.disabled=true);
       const r=await p.commit({history:opt.history,say:t=>{msg.textContent=t},signal:ctl2.signal,reinstall:st.state==="same"});
       if(!r.ok){msg.textContent=r.reason;btns.querySelectorAll("button").forEach(x=>x.disabled=false);return}
-      closeSheet(true);const s=getStory(r.storyId);toast(r.applied?(r.upgraded?"Updated “"+s.title+"”.":"Installed “"+s.title+"”."):"Already installed.");
+      closeSheet(true);const s=getStory(r.storyId);toast(r.applied?(r.upgraded?"Updated “"+s.title+"”."+(r.migrated?" "+r.migrated+" playthrough"+(r.migrated>1?"s":"")+" now use"+(r.migrated>1?"":"s")+" the new narrator rules; your progress and your own notes are kept.":""):"Installed “"+s.title+"”."):"Already installed.");
       if(playNow)pkPlayStory(s);else go({n:"story",id:s.id})};
     ap(btns,h("button",{class:"primary",text:st.state==="same"?"Play":"Import & Play",onclick:()=>st.state==="same"?(closeSheet(true),pkPlayStory(getStory(st.storyId))):go2(true)}),
       h("button",{text:st.state==="same"?"Reinstall":st.state==="new"?"Import":"Update",onclick:()=>go2(false)}),h("button",{class:"ghost",text:"Cancel",onclick:()=>{ctl2.abort();closeSheet()}}));

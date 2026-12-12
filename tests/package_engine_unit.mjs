@@ -96,4 +96,28 @@ ok(!g.locked.has('char:moth-king') && !g.locked.has('bible:3') && !g.locked.has(
 g = P.gates(u, {pos: 1, happened: new Set(), open: ['char:moth-king'], manual: ['warden']});
 ok(!g.locked.has('char:moth-king') && g.reached.has('warden'), 'sticky and manual unlocks are honored');
 ok(ids(P.gates({}, {}).locked) === '', 'a universe without gates locks nothing');
+// v131: manual stages, the chain warning, director translation, repeated instructions
+{ const x = J(story); x.progression.stages = [{id: 's1', title: 'One'}, {id: 's2', title: 'Two', unlock: {stages: ['s1']}}, {id: 's3', title: 'Three', unlock: {stages: ['s2']}}];
+  x.characters[3].unlock = {stages: ['s3']}; delete x.facts[4].unlock; x.facts[4].text = 'Warmth drains from touched trees.'; x.memory.notes[1].unlock = {stages: ['s3']}; x.bible[1].unlock = {stages: ['s3']}; x.events[4].unlock = {stages: ['s3']};
+  let v = P.validate(x, o.files); ok(v.ok && v.warnings.some(w => /s2, s3 are reached at the start/.test(w)), 'a stage chain without manual or other conditions is warned about');
+  let bv = Object.assign({}, x, {format: 'story-forge-bundle'}); delete bv.sources; delete bv.art; delete bv.references;
+  let u2 = B.build(bv, {newCanon: globalThis.SFFan.newCanon, validate: {package: true}}).universe;
+  ok(P.gates(u2, {pos: 1}).reached.has('s3') && !P.gates(u2, {pos: 1}).locked.has('char:moth-king'), 'without manual the whole chain opens at the start');
+  x.progression.stages[1].unlock.manual = true; x.progression.stages[2].unlock.manual = true;
+  v = P.validate(x, o.files); ok(v.ok && !v.warnings.some(w => /reached at the start/.test(w)), 'manual stages validate without the warning');
+  bv = Object.assign({}, x, {format: 'story-forge-bundle'}); delete bv.sources; delete bv.art; delete bv.references;
+  u2 = B.build(bv, {newCanon: globalThis.SFFan.newCanon, validate: {package: true}}).universe;
+  ok([...P.gates(u2, {pos: 1}).reached].join() === 's1' && P.gates(u2, {pos: 1}).locked.has('char:moth-king'), 'manual stages wait to be marked; their gated items stay locked');
+  ok(!P.prereqMet(u2, {pos: 1}, 's3') && P.prereqMet(u2, {pos: 1}, 's2'), 'Story milestones offers only the next stage');
+  ok(P.gates(u2, {pos: 1, manual: ['s2']}).reached.has('s2') && !P.gates(u2, {pos: 1, manual: ['s2']}).reached.has('s3'), 'marking Stage Two reaches it and not Stage Three');
+  ok(!P.gates(u2, {pos: 1, manual: ['s2', 's3']}).locked.has('char:moth-king'), 'marking the chain unlocks what it gates');
+  x.progression.stages[1].unlock = {manual: 'yes'}; ok(P.validate(x, o.files).issues.some(i => /manual must be true or false/.test(i)), 'manual must be true or false'); }
+{ const n = B.normDirector({pacing: 'fast', canonSpeed: 'balanced', dialogue: 'high', focus: {mainPlot: 100, everyday: 30, worldbuilding: 80}, timeSkips: 'ask'});
+  ok(n.settings.canonSpeed === 'natural' && n.settings.focus.mainPlot === 'high' && n.settings.focus.everyday === 'low' && n.settings.focus.worldbuilding === 'balanced' && !n.dropped.length, 'director numbers and "balanced" speed are translated');
+  const x = J(story); x.story.director = {pacing: 'warp'}; ok(P.validate(x, o.files).issues.some(i => /director has values/.test(i)), 'an unsupported director value is a problem');
+  const y = J(story); y.story.narratorRules.push(y.story.prompt); y.memory.notes.push({text: y.story.prompt});
+  const v = P.validate(y, o.files); ok(v.warnings.some(w => /repeated word for word/.test(w)), 'repeated instructions are noted');
+  const bv = Object.assign({}, y, {format: 'story-forge-bundle'}); delete bv.sources; delete bv.art; delete bv.references;
+  const notes = B.build(bv, {newCanon: globalThis.SFFan.newCanon, validate: {package: true}}).story.bundleNotes;
+  ok(notes.filter(m => m.text === y.story.prompt).length === 1 && notes[0].text === y.story.prompt, 'a repeated instruction is sent once, at the top'); }
 console.log(bad ? bad + ' of ' + n + ' package engine checks FAILED' : 'package engine: ' + n + ' checks passed'); process.exit(bad ? 1 : 0);

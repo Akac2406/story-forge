@@ -66,6 +66,13 @@ Everything from the bundle schema, plus the fields marked **new**.
 `readTo`, `length`, `stats[]`, `narratorRules[]` and `director`. New in v128:
 - **`prompt`**: the story prompt. It becomes the first "must" note in every playthrough.
 - **`follow`**: `"strict"`, `"loose"` or your own sentence describing how closely to follow canon.
+- **`director`** (v131 check): use the director engine's words.
+  - `pacing` and `canonSpeed`: `slow`, `natural` or `fast`.
+  - `dialogue`, `humor`, `suspense`, `description` and every `focus` key (`mainPlot`, `characters`, `worldbuilding`,
+    `relationships`, `everyday`, `mystery`, `progression`): `off`, `low`, `secondary`, `balanced` or `high`.
+  - `timeSkips`: `ask`, `allowed` or `never`. `subplots`: `none`, `allowed` or `encouraged`.
+  - Numbers 0–100 and words like "balanced" speed are translated (the validator notes it). Anything else is a problem.
+- The same instruction should appear once: an exact repeat across `prompt`, `narratorRules` and `memory.notes` is sent once.
 
 ### Keeping canon, secondary sources and original lore apart
 Use `origin` on facts, events, characters, sources and references:
@@ -98,6 +105,12 @@ All listed conditions must hold:
 - `events`: those events have happened in this playthrough. They are behind the position and not prevented.
 - `stages`: those progression stages are reached.
 - `stats`: the player's stat values meet `min` and/or `max`.
+- `manual: true` (v131): only when the player marks it in **Story milestones** (stages) or unlocks it by hand. Any other
+  conditions still apply, so `{"stages": ["stage-v"], "manual": true}` can be marked only after Stage V.
+
+**Progression stages that the player earns in the story need `"manual": true`** (or a position, event or stat condition).
+A stage whose only condition is earlier stages is reached as soon as they are, so a chain like II → III → … opens all at
+once at the start. The validator warns about this.
 
 Until a gate opens, the item is **left out of the narrator's instructions entirely**: canon facts, character lines, relationships,
 upcoming events, Story Bible passages, source passages and memory notes. Locked franchise characters are also listed as "not in this
@@ -117,6 +130,10 @@ Lock that content too, or reword it.
   and whether the story is new, already installed, an update or older. Nothing is saved before you confirm.
 - **Atomic:** the universe, every source's text, the artwork, the package record and the app data are written in **one IndexedDB
   transaction**. A failure, a cancel, a closed tab or a full device leaves nothing half-installed, and existing data is never touched.
+- **Updating playthroughs (v131):** a new revision replaces each existing playthrough's package-written notes with the new
+  revision's and updates its director settings. These are kept: the player's own notes, package notes the player edited
+  (they become the player's), notes switched off or deleted (if unchanged), director settings the player changed, and all
+  progress.
 - **Duplicates and revisions:**
   - The same id, revision and file reports "Already installed" and offers Play.
   - A higher revision updates the story in place. Every playthrough keeps its turns, notes, memories and unlocks, and the player's
