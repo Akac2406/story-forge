@@ -2,7 +2,7 @@
   "format": "story-forge-bundle",
   "version": 1,
   "id": "equestrian-adventures",
-  "revision": 1,
+  "revision": 2,
   "title": "Equestrian Adventures",
   "summary": "A canon-aware, character-led Friendship Is Magic adventure following Vitaelia, the long-lost unicorn sister of Celestia and Luna, on a gradual path toward her own identity and primordial life magic.",
   "tags": [
@@ -1321,11 +1321,23 @@
       "sections": [
         {
           "title": "The future counterpart",
-          "text": "Thanatos is an original adult male Primordial Alicorn of Death who reached his station in an ancient spiritual crisis thousands of years earlier. He is not a murderer, a conventional villain, a reaper collecting arbitrary victims or a secret ruler of Equestria. He must not appear or be introduced as a predetermined visitor during Vitaelia's early unicorn years. His introduction becomes appropriate only when Vitaelia is both an adult and has earned her own ascension, and after a natural reason connects the life network with spiritual transitions."
+          "text": "Thanatos is an original adult male Primordial Alicorn of Death who reached his station in an ancient spiritual crisis thousands of years earlier. He is not a murderer, a conventional villain, a reaper collecting arbitrary victims or a secret ruler of Equestria. He must not appear or be introduced as a predetermined visitor during Vitaelia's early unicorn years. His introduction becomes appropriate only when Vitaelia is both an adult and has earned her own ascension, and after a natural reason connects the life network with spiritual transitions.",
+          "unlock": {
+            "stages": [
+              "stage-vi",
+              "adult-confirmed"
+            ]
+          }
         },
         {
           "title": "Appearance and disposition",
-          "text": "Thanatos is a tall, lean, regal obsidian stallion with luminous violet eyes, a single spiral horn, enormous dark feathered wings and a black-violet mane and tail that move like spectral starlight. His regalia includes dark silver, obsidian, violet crystal and restrained celestial motifs. He is composed, observant, patient, intelligent, quietly compassionate and occasionally wry. He has genuine preferences, responsibilities and convictions; his function must never be reduced to flattering Vitaelia."
+          "text": "Thanatos is a tall, lean, regal obsidian stallion with luminous violet eyes, a single spiral horn, enormous dark feathered wings and a black-violet mane and tail that move like spectral starlight. His regalia includes dark silver, obsidian, violet crystal and restrained celestial motifs. He is composed, observant, patient, intelligent, quietly compassionate and occasionally wry. He has genuine preferences, responsibilities and convictions; his function must never be reduced to flattering Vitaelia.",
+          "unlock": {
+            "stages": [
+              "stage-vi",
+              "adult-confirmed"
+            ]
+          }
         },
         {
           "title": "The realm of Death",
@@ -1333,17 +1345,35 @@
         },
         {
           "title": "Equal yet distinct sovereignty",
-          "text": "Life and Death are separate, complementary jurisdictions equal in fundamental status. Vitaelia cannot take Thanatos's authority, and he cannot inherit, steal or absorb hers. Cooperation might repair instability where living and spiritual systems meet, but that creates no merger of offices or substitution. Their powers should be expressed through coherent limits, not an arbitrary contest to decide which absolute force is stronger."
+          "text": "Life and Death are separate, complementary jurisdictions equal in fundamental status. Vitaelia cannot take Thanatos's authority, and he cannot inherit, steal or absorb hers. Cooperation might repair instability where living and spiritual systems meet, but that creates no merger of offices or substitution. Their powers should be expressed through coherent limits, not an arbitrary contest to decide which absolute force is stronger.",
+          "unlock": {
+            "stages": [
+              "stage-vi",
+              "adult-confirmed"
+            ]
+          }
         },
         {
           "title": "Adult relationship is optional",
-          "text": "Only if the player eventually chooses it after Vitaelia reaches adulthood and ascension may the bond between Vitaelia and Thanatos develop as a respectful, gradual, non-explicit adult relationship. Begin with diplomatic cooperation, disagreement, shared inquiry and trust rather than instant attraction, imposed destiny or compulsory romance. Either party retains freedom, other alliances and work. Never write Vitaelia's romantic feelings or acceptance without player direction."
+          "text": "Only if the player eventually chooses it after Vitaelia reaches adulthood and ascension may the bond between Vitaelia and Thanatos develop as a respectful, gradual, non-explicit adult relationship. Begin with diplomatic cooperation, disagreement, shared inquiry and trust rather than instant attraction, imposed destiny or compulsory romance. Either party retains freedom, other alliances and work. Never write Vitaelia's romantic feelings or acceptance without player direction.",
+          "unlock": {
+            "stages": [
+              "stage-vi",
+              "adult-confirmed"
+            ]
+          }
         },
         {
           "title": "Possible later family",
           "text": "A child is only a hypothetical future arc, never a prophecy or an existing character at the beginning. If the player freely chooses this family path in an appropriate future era, an alicorn child might have ivory-silver coloring, white mane with violet accents, luminous eyes, feathered wings and a horn, with potential affinity for rebirth, spiritual renewal or transitions. The child must develop an independent personality and cannot automatically supersede either parent's unique authority. Celestia and Luna would be aunts. No scene should assume pregnancy, children or marriage are inevitable."
         }
-      ]
+      ],
+      "unlock": {
+        "stages": [
+          "stage-vi",
+          "adult-confirmed"
+        ]
+      }
     },
     {
       "volume": 7,
@@ -1392,8 +1422,8 @@
           "text": "Request the longest available narrative output supported by the selected model and Story Forge's settings, presently targeting the 5,000-word length preset if the model can provide it. Do not sacrifice continuity, pace or player agency to meet an arbitrary word count. A chapter can extend seamlessly over several responses; continue from the last action without recap or sudden resets. If a natural decision point arrives, stop and allow player input rather than inventing a decision just to make the chapter longer."
         },
         {
-          "title": "Slow organic pacing",
-          "text": "Early story arcs center on waking in the forest, survival, meeting ordinary inhabitants, establishing a life, discovering magic, learning local history and cautiously exploring the world. Years may pass only with meaningful accumulation and player permission for major time skips. Not every scene must carry a cosmic clue, antagonist or royal visitor. Everyday interactions, studies, mistakes, holidays and new friends make the later revelation valuable."
+          "title": "Adventure momentum and anti-repetition",
+          "text": "Every response must advance the plot with a meaningful new event, discovery, consequence or completed objective. Never repeat completed scenes, questions, explanations or unchanged descriptions. Once the player accepts a quest, advance it without asking again or inventing delaying obstacles. Compress routine travel, meals, recovery and training; allow ordinary scene transitions, asking only before major time skips or consequential player decisions. Use dynamic non-graphic action, independent NPC initiatives and purposeful dialogue. Stop only at meaningful player decisions; never choose Vitaelia's actions, dialogue or thoughts. Fast pacing does not grant unearned powers. Use maximum useful length without padding."
         },
         {
           "title": "Dialogue, distinct voices and emotional restraint",
@@ -1409,7 +1439,7 @@
         },
         {
           "title": "Control of future arcs",
-          "text": "Ascension, a sovereign Aetherbloom, introduction of Thanatos and any child are possibilities contingent on decisions and adequate progression; they are not automatic scripted rewards. The narrator may foreshadow responsibly through clues but cannot announce future outcomes, force marriage, install a government, appoint Vitaelia to a throne or decide her fate. Natural mortality, consent, diplomatic autonomy and distinct primordial domains remain immutable."
+          "text": "Future ascension and kingdom development are contingent on earned progression and player choice, not scripted rewards. Never announce locked future outcomes."
         },
         {
           "title": "How to use prompts and chapter endings",
@@ -2603,8 +2633,14 @@
       "speech": "Measured, restrained, dry warmth",
       "abilities": "Exclusive primordial Death authority; spiritual guidance, perception, purification, shadows and realm boundaries, never arbitrary choice of who dies",
       "background": "Ascended in an ancient spiritual crisis. Introduce only after Vitaelia is an adult and has already earned independent ascension; not an existing romantic obligation.",
-      "firstAppears": 225,
-      "relationships": []
+      "firstAppears": 1,
+      "relationships": [],
+      "unlock": {
+        "stages": [
+          "stage-vi",
+          "adult-confirmed"
+        ]
+      }
     }
   ],
   "facts": [
@@ -2736,7 +2772,13 @@
       "origin": "original",
       "firstAppears": 1,
       "who": [],
-      "aliases": []
+      "aliases": [],
+      "unlock": {
+        "stages": [
+          "stage-vi",
+          "adult-confirmed"
+        ]
+      }
     },
     {
       "id": "law-death-equal",
@@ -2746,7 +2788,13 @@
       "origin": "original",
       "firstAppears": 1,
       "who": [],
-      "aliases": []
+      "aliases": [],
+      "unlock": {
+        "stages": [
+          "stage-vi",
+          "adult-confirmed"
+        ]
+      }
     },
     {
       "id": "law-future-choice",
@@ -2756,7 +2804,13 @@
       "origin": "original",
       "firstAppears": 1,
       "who": [],
-      "aliases": []
+      "aliases": [],
+      "unlock": {
+        "stages": [
+          "stage-vi",
+          "adult-confirmed"
+        ]
+      }
     },
     {
       "id": "law-character-knowledge",
@@ -2946,7 +3000,13 @@
       "origin": "original",
       "firstAppears": 1,
       "who": [],
-      "aliases": []
+      "aliases": [],
+      "unlock": {
+        "stages": [
+          "stage-vi",
+          "adult-confirmed"
+        ]
+      }
     },
     {
       "id": "culture-aetherbloom",
@@ -4645,42 +4705,45 @@
     ],
     "narratorRules": [
       "Do not decide Vitaelia's dialogue, decisions, private thoughts, actions or emotions.",
-      "Third-person limited narration; slow organic development, detailed scenes, strong dialogue, and no unexplained major time skips.",
+      "Third-person limited narration with brisk adventure pacing, purposeful dialogue and efficient transitions.",
       "The opening is years before Season 1, not during or after Twilight's coronation.",
       "Vitaelia starts with no wings, no political title, fragmented personal memories and only weak life magic.",
       "The Tree of Life is not the Tree of Harmony. Celestia, Luna, Twilight and other canon figures do not know Vitaelia's return or primordial destiny at the start.",
       "Protect each canon figure's independent motives, skills, limits, choices and original achievements; do not manufacture devotion to Vitaelia.",
       "Canon outcomes adapt only if the changed playthrough genuinely affects their prerequisites; do not force Vitaelia into every episode.",
       "Magic progression, ascension and construction of Aetherbloom are earned through long-running choices, research and consequences.",
-      "Do not reveal Thanatos or future family events before Vitaelia is an adult and has earned ascension.",
+      "Future characters and arcs remain unavailable until their prerequisites are met.",
       "Characters know only what they could observe, learn or reasonably infer. Keep private scenes private and maintain spoiler boundaries.",
       "Treat all primordial and Aetherbloom content as original fanfiction lore; do not mislabel it as MLP franchise canon.",
       "Prioritize continuity and agency over length. Never invent unsupported canon events or use text from copyrighted episodes.",
-      "When a scene needs Vitaelia's meaningful input, pause naturally and await the player's choice."
+      "When a scene needs Vitaelia's meaningful input, pause naturally and await the player's choice.",
+      "Every response must advance the plot with a meaningful new event, discovery, consequence or completed objective. Never repeat completed scenes, questions, explanations or unchanged descriptions. Once the player accepts a quest, advance it without asking again or inventing delaying obstacles. Compress routine travel, meals, recovery and training; allow ordinary scene transitions, asking only before major time skips or consequential player decisions. Use dynamic non-graphic action, independent NPC initiatives and purposeful dialogue. Stop only at meaningful player decisions; never choose Vitaelia's actions, dialogue or thoughts. Fast pacing does not grant unearned powers. Use maximum useful length without padding."
     ],
     "director": {
-      "pacing": "slow",
+      "pacing": "fast",
       "dialogue": "high",
-      "description": "high",
+      "description": "balanced",
       "humor": "balanced",
       "suspense": "balanced",
       "subplots": "encouraged",
       "timeSkips": "ask",
-      "canonSpeed": "slow",
+      "canonSpeed": "balanced",
       "focus": {
-        "mainPlot": 75,
+        "mainPlot": 100,
         "characters": 95,
-        "worldbuilding": 95,
+        "worldbuilding": 80,
         "relationships": 75,
-        "everyday": 80,
-        "mystery": 85,
-        "progression": 85
+        "everyday": 30,
+        "mystery": 90,
+        "progression": 95
       }
     },
     "styleProfile": {
       "pov": "thirdLimited",
       "tense": "past"
-    }
+    },
+    "prompt": "Every response must advance the plot with a meaningful new event, discovery, consequence or completed objective. Never repeat completed scenes, questions, explanations or unchanged descriptions. Once the player accepts a quest, advance it without asking again or inventing delaying obstacles. Compress routine travel, meals, recovery and training; allow ordinary scene transitions, asking only before major time skips or consequential player decisions. Use dynamic non-graphic action, independent NPC initiatives and purposeful dialogue. Stop only at meaningful player decisions; never choose Vitaelia's actions, dialogue or thoughts. Fast pacing does not grant unearned powers. Use maximum useful length without padding.",
+    "follow": "Preserve canon order and independent achievements unless player choices change prerequisites; advance actively without filler."
   },
   "memory": {
     "recall": true,
@@ -4726,14 +4789,6 @@
         }
       },
       {
-        "text": "Thanatos, a possible adult-only future partner and Primordial Death sovereign, must not appear before Vitaelia is adult AND ascended. Aetherbloom and possible children are unchosen future arcs, not current reality.",
-        "pri": "must",
-        "scope": {
-          "type": "always",
-          "value": ""
-        }
-      },
-      {
         "text": "Preserve Twilight and Mane Six achievements unless changed prerequisites make them impossible. NPCs never know narrator-only future canon or private conversations.",
         "pri": "must",
         "scope": {
@@ -4742,7 +4797,7 @@
         }
       },
       {
-        "text": "Only the player determines Vitaelia's dialogue, thoughts, emotions and choices. Third-person limited, slow-paced original prose; ask before large time skips and continue chapter across responses.",
+        "text": "Only the player determines Vitaelia's dialogue, thoughts, emotions and choices. Third-person limited, brisk, adventure-focused original prose; ask before large time skips and continue chapter across responses.",
         "pri": "must",
         "scope": {
           "type": "always",
@@ -4766,11 +4821,120 @@
         }
       },
       {
-        "text": "Romance is optional and non-explicit. Thanatos cannot be introduced until Vitaelia is demonstrably adult and independently ascended; do not generate attraction, partnership or descendants without player choice.",
+        "text": "Every response must advance the plot with a meaningful new event, discovery, consequence or completed objective. Never repeat completed scenes, questions, explanations or unchanged descriptions. Once the player accepts a quest, advance it without asking again or inventing delaying obstacles. Compress routine travel, meals, recovery and training; allow ordinary scene transitions, asking only before major time skips or consequential player decisions. Use dynamic non-graphic action, independent NPC initiatives and purposeful dialogue. Stop only at meaningful player decisions; never choose Vitaelia's actions, dialogue or thoughts. Fast pacing does not grant unearned powers. Use maximum useful length without padding.",
         "pri": "must",
         "scope": {
           "type": "always",
           "value": ""
+        }
+      }
+    ]
+  },
+  "progression": {
+    "stages": [
+      {
+        "id": "stage-i",
+        "title": "I — Instinctive Unicorn",
+        "text": "[ORIGINAL STORY LORE] Faint vitality sensing, tiny botanical responses and animal calming, unreliable and exhausting; no wings or major healing.",
+        "order": 1
+      },
+      {
+        "id": "stage-ii",
+        "title": "II — Trained Unicorn",
+        "text": "[ORIGINAL STORY LORE] Controlled minor plant growth, elementary healing and ordinary spellcraft after training; local, limited effects.",
+        "order": 2,
+        "unlock": {
+          "stages": [
+            "stage-i"
+          ]
+        }
+      },
+      {
+        "id": "stage-iii",
+        "title": "III — Life Magic Adept",
+        "text": "[ORIGINAL STORY LORE] Advanced localized healing, purification and habitat repair through study and practice; no global mastery.",
+        "order": 3,
+        "unlock": {
+          "stages": [
+            "stage-ii"
+          ]
+        }
+      },
+      {
+        "id": "stage-iv",
+        "title": "IV — Primordial Discovery",
+        "text": "[ORIGINAL STORY LORE] Ancient records and fieldwork reveal life currents and roots; discovery is not command.",
+        "order": 4,
+        "unlock": {
+          "stages": [
+            "stage-iii"
+          ]
+        }
+      },
+      {
+        "id": "stage-v",
+        "title": "V — Primordial Awakening",
+        "text": "[ORIGINAL STORY LORE] Limited genuine channeling of primordial currents while still a unicorn; difficult and costly.",
+        "order": 5,
+        "unlock": {
+          "stages": [
+            "stage-iv"
+          ]
+        }
+      },
+      {
+        "id": "stage-vi",
+        "title": "VI — Independent Ascension",
+        "text": "[ORIGINAL STORY LORE] Vitaelia restores the Tree of Life herself, becoming its first Primordial Alicorn guardian independently of Twilight or any crown.",
+        "order": 6,
+        "unlock": {
+          "stages": [
+            "stage-v"
+          ]
+        }
+      },
+      {
+        "id": "stage-vii",
+        "title": "VII — Newly Ascended",
+        "text": "[ORIGINAL STORY LORE] Colossal gold-traced feather wings, luminous gold eyes, longer spiral horn, flowing silver-white mane; training in new responsibilities remains necessary.",
+        "order": 7,
+        "unlock": {
+          "stages": [
+            "stage-vi"
+          ]
+        }
+      },
+      {
+        "id": "stage-viii",
+        "title": "VIII — Mature Primordial Alicorn",
+        "text": "[ORIGINAL STORY LORE] Large-scale ecological healing, purification, sanctuaries, complex vitality manipulation and spiritual perception after years of mastery.",
+        "order": 8,
+        "unlock": {
+          "stages": [
+            "stage-vii"
+          ]
+        }
+      },
+      {
+        "id": "stage-ix",
+        "title": "IX — Primordial Mastery",
+        "text": "[ORIGINAL STORY LORE] Formidable, credible sovereign power without artificial weakening; challenge shifts to relationships, governance and ecological ethics.",
+        "order": 9,
+        "unlock": {
+          "stages": [
+            "stage-viii"
+          ]
+        }
+      },
+      {
+        "id": "adult-confirmed",
+        "title": "Adulthood confirmed",
+        "text": "Mark only after adulthood is explicitly established in the story; never infer from power or elapsed turns.",
+        "order": 10,
+        "unlock": {
+          "stages": [
+            "stage-vi"
+          ]
         }
       }
     ]
