@@ -307,7 +307,7 @@ body[data-ui-layout="academy"] .tabs button.on,body[data-ui-layout="anime"] .tab
 .sf-canon-copy{overflow-wrap:anywhere;white-space:pre-wrap}
 .sheet details>summary{cursor:pointer;padding:10px 0}
 </style><link rel="stylesheet" href="cinematic-ui-v49.css"><link rel="stylesheet" href="character-ui-v50.css"><link rel="stylesheet" href="character-studio-v51.css"><link rel="stylesheet" href="relationship-map-v52.css"><link rel="stylesheet" href="cinematic-profiles-v53.css"><link rel="stylesheet" href="cinematic-scenes-v54.css">
-</style><style id="sf-packages-v128">.pk-counts{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:10px 0}.pk-counts dt{opacity:.8}.pk-counts dd{margin:0;text-align:right;font-weight:600}.pk-studio{margin-top:18px}.pk-panel summary{cursor:pointer;font-weight:600}.pk-panel h3{margin:12px 0 6px}</style><style id="sf-social-v32">.sf-social{display:flex;flex-direction:column;gap:12px}.sf-relcard{width:100%;text-align:left;display:block;padding:15px;border:1px solid var(--accent,#9b7bff);border-radius:16px;background:var(--card,#211b30);color:inherit}.sf-relhead{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.sf-relhead span{opacity:.75;font-size:.85em}.sf-relbars{display:grid;gap:6px}.sf-relbar{display:grid;grid-template-columns:80px 1fr 28px;align-items:center;gap:8px;font-size:.76em}.sf-reltrack{height:7px;border-radius:20px;background:#80808040;overflow:hidden}.sf-reltrack i{display:block;height:100%;border-radius:20px}.sf-reledit{display:grid;grid-template-columns:90px 1fr 30px;align-items:center;gap:8px;font-size:.9em}.sf-reledit input{width:100%}.sf-relevent{padding:9px;border-left:2px solid var(--accent,#9b7bff);background:#80808016;border-radius:5px;white-space:pre-wrap}</style>
+</style><style id="sf-gen-v132">.cutbar{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,190,90,.6);background:rgba(255,190,90,.08);font-size:.92em}.cutbar .row{margin-top:8px}</style><style id="sf-packages-v128">.pk-counts{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:10px 0}.pk-counts dt{opacity:.8}.pk-counts dd{margin:0;text-align:right;font-weight:600}.pk-studio{margin-top:18px}.pk-panel summary{cursor:pointer;font-weight:600}.pk-panel h3{margin:12px 0 6px}</style><style id="sf-social-v32">.sf-social{display:flex;flex-direction:column;gap:12px}.sf-relcard{width:100%;text-align:left;display:block;padding:15px;border:1px solid var(--accent,#9b7bff);border-radius:16px;background:var(--card,#211b30);color:inherit}.sf-relhead{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.sf-relhead span{opacity:.75;font-size:.85em}.sf-relbars{display:grid;gap:6px}.sf-relbar{display:grid;grid-template-columns:80px 1fr 28px;align-items:center;gap:8px;font-size:.76em}.sf-reltrack{height:7px;border-radius:20px;background:#80808040;overflow:hidden}.sf-reltrack i{display:block;height:100%;border-radius:20px}.sf-reledit{display:grid;grid-template-columns:90px 1fr 30px;align-items:center;gap:8px;font-size:.9em}.sf-reledit input{width:100%}.sf-relevent{padding:9px;border-left:2px solid var(--accent,#9b7bff);background:#80808016;border-radius:5px;white-space:pre-wrap}</style>
 <style id="sf-v45-visual">
 /* v45 visual workstream: presentation-only, no memory-engine dependencies */
 .sf-studio-hero{margin:14px 0;padding:22px;border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:22px;background:radial-gradient(circle at 90% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 60%),linear-gradient(135deg,var(--card2),var(--card));box-shadow:0 14px 40px #0003}
@@ -327,7 +327,7 @@ const KEY="story-forge-v2",app=document.getElementById("app"),$=s=>document.quer
 function ap(p,...k){for(const c of k.flat(4)){if(c==null||c===false)continue;p.appendChild(c.nodeType?c:document.createTextNode(String(c)))}}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d};
-const VER=131,words=t=>{const m=String(t||"").trim().match(/\S+/g);return m?m.length:0},chName=(c,k)=>"Chapter "+(k+1)+(c.t?" · "+c.t:"");
+const VER=132,words=t=>{const m=String(t||"").trim().match(/\S+/g);return m?m.length:0},chName=(c,k)=>"Chapter "+(k+1)+(c.t?" · "+c.t:"");
 function fixCh(se){const c=(se.chaps||[]).filter(x=>x&&x.i>=0&&x.i<Math.max(1,se.turns.length)).sort((a,b)=>a.i-b.i),out=[];c.forEach(x=>{if(!out.length||x.i>out[out.length-1].i)out.push(x)});if(!out.length||out[0].i!==0)out.unshift({i:0,t:""});se.chaps=out;return out}
 function autoCh(se){const N=se.chapN==null?1500:se.chapN,out=[{i:0,t:""}];if(N>0){let acc=0;se.turns.forEach((t,i)=>{if(t.role==="user"&&i>0&&(N===1?acc>0:acc>=N)){out.push({i,t:""});acc=0}if(t.role==="ai")acc+=words(t.text)})}return out}
 function chapsOf(se){if(!se.chaps)se.chaps=autoCh(se);return fixCh(se)}
@@ -1601,7 +1601,9 @@ function vChat(){const se=DB.sessions.find(s=>s.id===view.id),st=se&&getStory(se
     const stage=cinematic&&!busy&&i===lastAi&&String(t.show||t.text||"").trim();
     if(t.img&&!stage)ap(log,genImg(t.img));if(t.imgBusy)ap(log,h("p",{class:"sub",text:"Painting this scene…"}));
     const last=i===lastAi&&!busy;
-    ap(log,h("div",{class:"turn ai","data-i":i},isC?h("div",{class:"who"},h("span",{text:st.charName})):null,stage?cinematicScene(se,st,t,scenePreset):body));
+    ap(log,h("div",{class:"turn ai","data-i":i},isC?h("div",{class:"who"},h("span",{text:st.charName})):null,stage?cinematicScene(se,st,t,scenePreset):body,
+      t.cut&&i===se.turns.length-1&&!busy?h("div",{class:"cutbar",role:"status"},h("span",{text:"This reply stopped early: "+cutLabel(t.cut.r)+". Your text so far is kept."}),
+        h("div",{class:"row tight"},h("button",{class:"primary",text:"Continue",onclick:()=>continueReply()}),h("button",{class:"ghost",text:"It’s fine",onclick:()=>{delete t.cut;save();rerender()}}))):null));
     if(last&&!isC&&!se.ending&&!illustratedReader())ap(log,h("div",{class:"askline",text:"What do you do?"}));
     ap(log,h("div",{class:"acts"+(last?"":" old")},last?[h("button",{"aria-label":"Regenerate",onclick:regen},ic("regen")),h("button",{"aria-label":"Continue the scene",onclick:()=>send(CONT,true)},ic("next")),h("button",{"aria-label":"Move the story on without my input",onclick:()=>advance(se)},ic("ff")),t.vs&&t.vs.length>1?verSw(se,t):null]:null,
       h("button",{"aria-label":"Read this reply aloud",onclick:()=>ttsStart([t.text],"this reply")},ic("speak")),h("button",{"aria-label":"Message options",onclick:()=>turnMenu(se,i)},ic("dots")),DB.cost!==false&&t.u?h("span",{class:"spend",text:spendText(t)}):null));
@@ -1897,18 +1899,56 @@ async function send(text,hide,show,days=0,replay=null){const se=DB.sessions.find
   /* Stall watchdog: a reply stream that sends nothing for DB.stallWait seconds (default 300) is stopped the same way as the Stop button. */
   const myCtrl=ctrl;let lastTick=Date.now(),stalled=false;const stallT=setInterval(()=>{if(Date.now()-lastTick>num(DB.stallWait,300)*1000){clearInterval(stallT);stalled=true;myCtrl.abort()}},Math.min(5000,num(DB.stallWait,300)*250));
   const tReply=Date.now();
-  try{const r=await ask(msgs,{signal:ctrl.signal,se,think:se.think||0,max:Math.min(16000,Math.round((+se.len||300)*2.2)+900),onTick:()=>{lastTick=Date.now()},onText:t=>{lastTick=Date.now();raw=t;ai.text=vis(t);paintLast(se,ai.text)}});
+  const CONT=CONTV&&CONTV.sid===se.id?CONTV:null;CONTV=null;const prevAI=(()=>{for(let k=hist.length-1;k>=0;k--)if(hist[k].role==="ai")return hist[k].text||"";return""})();
+  try{const r=await genReply(msgs,{signal:ctrl.signal,se,think:se.think||0,thinkSet:!!se.thinkSet,target:Math.round((+se.len||300)*1.4)+250,max:Math.min(16000,Math.round((+se.len||300)*2.2)+900),expectMeta:st.kind!=="character",previous:prevAI,prefix:CONT?CONT.raw:"",rollbackOnAbort:!!REG&&!CONT,isStalled:()=>stalled,onNote:t=>toast(t),onTick:()=>{lastTick=Date.now()},onText:t=>{lastTick=Date.now();raw=t;ai.text=vis(t);paintLast(se,ai.text)}});
     raw=r.text;LAST_REPLY_MS=Date.now()-tReply;
     if(replay&&!vis(raw))throw Error("No chapter reply was returned.");
+    if(r.cut)ai.cut={r:r.cut,t:Date.now()};else delete ai.cut;if(r.parts>1)ai.parts=r.parts;
     if(days&&(vis(raw)||raw.trim()))u.worldDays=days;ai.text=vis(raw)||raw.trim();{const mi=metaAt(raw);if(mi>=0)ai.mt=raw.slice(mi,mi+1500).trim();else delete ai.mt}delete se.newc;if(r.usage)ai.u={i:r.usage.prompt_tokens||0,o:r.usage.completion_tokens||0,c:typeof r.usage.cost==="number"?r.usage.cost:null};if(isOC())ai.gp=ocPct();applyMeta(se,st,raw);memRecord(se,st,ai,raw);canonRecord(se,st,ai,raw);if(se.canon&&window.SFFan)try{const fi=ffCheck(se,ai.text);if(fi.length)ai.ffc=fi;else delete ai.ffc}catch(e){}if(window.SFChar)try{chEvolve(se);chAdvance(se,ai);const vi=chCheckVoice(se,ai.text);if(vi.length)ai.voice=vi;else delete ai.voice}catch(e){}if(memOn(se)&&st.kind!=="character"&&(se.memExtract?true:((DB.metaRepair||se.metaRepair)&&metaAt(raw)<0&&!RPQ.has(se.id)))){const prev=RPQ.get(se.id)||Promise.resolve();const pr=prev.catch(()=>{}).then(()=>metaRepair(se,st,ai,{extract:!!se.memExtract,hybrid:se.memExtract==="hybrid"})).finally(()=>{if(RPQ.get(se.id)===pr)RPQ.delete(se.id)});RPQ.set(se.id,pr)}if(se.newc){ai.newc=se.newc;delete se.newc}ai.st2=Object.assign({},se.stats);if(window.pkSync)try{pkSync(se)}catch(e){}svRecord(se,ai);if(se.info){ai.info=se.info;delete se.info}if(REG){ai.vs=REG.concat([{t:ai.text,s:ai.st2,sg:(se.sugg||[]).slice(),mx:ai.mx,mt:ai.mt,tid:ai.tid}]).slice(-6);ai.vi=ai.vs.length-1}committed=true;if(RBK?.sid===se.id)RBK=null}
   catch(e){const ab=e&&e.name==="AbortError";if(ab&&stalled)toast("The reply stopped arriving, so it was cancelled. Nothing was lost; try sending again.");
     if(REG&&RBK?.sid===se.id){se.turns.splice(ui,2);regenRollback(se);if(!ab)toast(errMsg(e)+" Your earlier version is kept.")}
     else if(ab&&vis(raw)&&!replay)ai.text=vis(raw);else if(REG){const o=REG[REG.length-1];ai.text=o.t;if(o.mt)ai.mt=o.mt;else delete ai.mt;if(o.mx){ai.mx=o.mx;if(se.mem&&window.SFMemory)try{SFMemory.apply(se.mem,o.mx)}catch(x){}}if(o.s)se.stats=Object.assign({},o.s);ai.st2=o.s;if(REG.length>1){ai.vs=REG;ai.vi=REG.length-1}if(!ab)toast(errMsg(e)+" Your earlier version is kept.")}else{const k=se.turns.indexOf(ai);if(k>0)se.turns.splice(k-1,2);if(!hide&&!show&&view.id===se.id)view.draft=text;if(!ab)toast(errMsg(e))}}
-  finally{clearInterval(stallT);busy=false;ctrl=null;se.updated=Date.now();try{if(se.canon&&!PRE.cancel){ffPositionNudge(se);if(se.turns.length&&se.turns[se.turns.length-1].role==="ai")canonReviewAuto(se)}}catch(e){console.warn("position hint failed",e)}save();if(view.n==="chat"&&view.id===se.id)rerender()}
+  finally{clearInterval(stallT);busy=false;ctrl=null;se.updated=Date.now();try{if(se.canon&&!PRE.cancel){ffPositionNudge(se);if(se.turns.length&&se.turns[se.turns.length-1].role==="ai")canonReviewAuto(se)}}catch(e){console.warn("position hint failed",e)}save();/* v132: a finished (or partial) reply is written at once, not after the save delay, so closing the app right away keeps it */if(idb&&!dbCommit&&!sourceStoreReadOnly)flushDB(true);if(view.n==="chat"&&view.id===se.id)rerender()}
   if(!replay&&(!REG||committed)){summarize(se);recAfter(se,st)}
   return committed;
 }
 let RBK=null;const PRE={cancel:false};
+/* v132 narrative generation reliability: genReply wraps ask() for story replies on every provider. A reply that ends early (budget used
+   up, stream broken, provider stopped mid-sentence) is continued in the same chapter, at most SFGen.LIMITS.autoContinues times; a reply
+   that only thought is asked again once with thinking off; continuations that only repeat are dropped and stop recovery. What is left
+   unfinished is kept and marked (ai.cut) with a Continue button. Repeated paragraphs and a recap of the previous reply are removed. */
+let CONTV=null;
+const CUTL={length:"it reached the length limit",interrupted:"the connection dropped",stalled:"it stopped arriving",stopped:"you stopped it",unfinished:"it ended mid-sentence",empty:"nothing arrived"};
+const cutLabel=r=>CUTL[r]||"it ended early";
+async function genReply(msgs,o){const G=window.SFGen;if(!G)return ask(msgs,o);
+  const cm=DB.modes[DB.mode]||DB.modes[0],prov=isOC()&&!orMode(cm)?"opencode":"openrouter",model=modelOf(cm),target=Math.max(200,o.target||800);
+  const think=o.thinkSet||prov==="openrouter"?(o.think||0):null,note=o.onNote||(()=>{});
+  let total=o.prefix||"",usage=null,fin="",autos=0,retried=0,cut=null,parts=0,offThink=false;
+  const add=u=>{if(!u)return;usage=usage?{prompt_tokens:(usage.prompt_tokens||0)+(u.prompt_tokens||0),completion_tokens:(usage.completion_tokens||0)+(u.completion_tokens||0),cost:typeof u.cost==="number"||typeof usage.cost==="number"?(usage.cost||0)+(u.cost||0):undefined}:Object.assign({},u)};
+  for(;;){const base=total,m=total?G.continuation(msgs,total):msgs,left=Math.max(200,target-Math.round(G.visible(total).length/3.6)),bud=G.budget({target:left,model,stats:DB.genStats,think:offThink?0:think,provider:prov});
+    let r;
+    try{r=await ask(m,Object.assign({},o,{max:Math.round(left*1.15)+250,budget:bud,keepPartial:true,thinkOff:offThink,onText:t=>{if(o.onText)o.onText(base?G.join(base,t).text:t)}}))}
+    catch(e){if(base&&!(e&&e.name==="AbortError")&&!["bad_key","no_credit","or_key","no_key"].includes(e&&e.code)){cut="interrupted";break}throw e}
+    parts++;add(r.usage);try{DB.genStats=G.learn(DB.genStats,model,r.usage,G.visible(r.text).length)}catch(x){}
+    if(!r.text.trim()){
+      if(r.fin==="length"&&retried<G.LIMITS.thinkRetries&&!(o.signal&&o.signal.aborted)){retried++;offThink=true;note("The model used its whole reply budget thinking, so Story Forge asked again with thinking off.");continue}
+      if(base){cut=cut||(r.fin==="length"?"length":"unfinished");break}
+      if(r.fin==="stopped"||r.fin==="stalled"){const e=new Error("Aborted");e.name="AbortError";throw e}
+      throw new Error(r.fin==="length"?"The model used its whole reply budget on thinking before it wrote anything. Lower the thinking depth or switch mode.":r.fin==="interrupted"?"The connection dropped before any of the reply arrived. Try again.":"The model sent back an empty reply. Try again or switch mode.")}
+    if(r.fin==="stopped"&&o.rollbackOnAbort&&!base){const e=new Error("Aborted");e.name="AbortError";throw e}
+    const j=base?G.join(base,r.text):{text:r.text,added:r.text.trim().length};
+    if(base&&j.added<G.LIMITS.minAdded){cut=cut||"unfinished";fin=r.fin;break}
+    total=j.text;fin=r.fin;const c=G.classify({fin:r.fin,text:total,expectMeta:o.expectMeta});
+    if(c.complete){cut=null;break}
+    cut=c.reason;if(c.reason==="stopped"||c.reason==="stalled")break;
+    if(autos>=G.LIMITS.autoContinues||(typeof navigator!=="undefined"&&navigator.onLine===false)||(o.signal&&o.signal.aborted))break;
+    autos++;note("The reply stopped early ("+cutLabel(c.reason)+"). Continuing it…")}
+  const d=G.dedupe(total,o.previous||"");return{text:d.text,usage,fin,cut,parts,autos,removed:d.removed}}
+/* Continue the last reply in the same chapter (manual). Uses regenerate's undo so the partial reply's effects (stats, memory) are not
+   recorded twice; the partial version stays available in the reply's versions. */
+async function continueReply(){const se=DB.sessions.find(s=>s.id===view.id);if(!se||busy)return;const a=se.turns[se.turns.length-1];
+  if(!a||a.role!=="ai"||!vis(a.text||"").trim()){toast("There’s no reply to continue.");return}
+  CONTV={sid:se.id,raw:a.text};await regen();CONTV=null}
 /* Puts back everything regen() changed if the new request never started. */
 function regenRollback(se){const r=RBK;RBK=null;REGV=null;if(!r||r.sid!==se.id)return;
   if(!se.turns.includes(r.a)){const at=Math.min(r.i-1,se.turns.length);se.turns.splice(at,0,r.u,r.a)}
@@ -3317,6 +3357,7 @@ function menuSheet(se,st){closeSheet(true);const ends=ed(se,st),fo=foundOf(st),n
       se.canon&&window.SFFanUI?.canon?drow("Canon Manager",()=>window.SFFanUI.canon(se)):null,
       se.canon&&ffRawU(se)?.research&&window.drSheet?drow("Canon research",()=>drSheet({id:se.canon.universe,canon:ffRawU(se).name})):null,
       se.canon&&ffRawU(se)?.gates&&Object.keys(ffRawU(se).gates).length&&window.pkGateSheet?drow("Story milestones",()=>pkGateSheet(se),String([...pkLocked(se)].filter(k=>!k.startsWith("stage:")).length||"")):null,
+      (()=>{const L=se.turns[se.turns.length-1];return L&&L.role==="ai"&&!se.sim?drow("Continue the last reply",()=>{closeSheet(true);continueReply()},L.cut?"stopped early":""):null})(),
       se.canon?drow("Canon review",()=>canonReviewSheet(se),String((se.canonReviews||[]).filter(x=>x.ok&&x.issues.length).length||"")):null,
       se.canon&&window.SFFanUI?.timeline?drow("Timeline & Fates",()=>window.SFFanUI.timeline(se)):null,
       drow("Reference texts",()=>refSheet(st.id),String(refsFor(st.id).length+refsFor(se.id).length)),
@@ -4187,10 +4228,12 @@ function depthSheet(se){const box=h("div");const draw=()=>{box.textContent="";co
       h("h3",{text:"Reply length: "+lenLabel(se.len)}),
       h("input",{type:"range",min:"0",max:String(LENS.length-1),step:"1",value:String(li),"aria-label":"Reply length",onchange:e=>{se.len=LENS[+e.target.value][0];save();draw()}}),
       h("div",{class:"ticks"},LENS.map(x=>h("span",{text:x[1].split(" ")[0]}))),
-      h("h3",{text:"Thinking depth: "+THINK[t][0]}),
-      h("input",{type:"range",min:"0",max:"3",step:"1",value:String(t),"aria-label":"Thinking depth",onchange:e=>{se.think=+e.target.value;save();draw()}}),
+      h("h3",{text:"Thinking depth: "+(isOC()&&!orMode(DB.modes[DB.mode]||DB.modes[0])&&!se.thinkSet?"Model default":THINK[t][0])}),
+      h("input",{type:"range",min:"0",max:"3",step:"1",value:String(t),"aria-label":"Thinking depth",onchange:e=>{se.think=+e.target.value;se.thinkSet=true;save();draw()}}),
       h("div",{class:"ticks"},THINK.map(x=>h("span",{text:x[0]}))),
       h("p",{class:"sub",text:"Thinking lets the model plan before it writes. Replies come slower, the thinking is billed as output, and not every model supports it."}),
+      isOC()&&!orMode(DB.modes[DB.mode]||DB.modes[0])?h("p",{class:"sub",text:se.thinkSet?"On OpenCode this depth is sent to the model; Off starts the story right away and uses the least allowance. If a model doesn’t support it, Story Forge uses the model’s default.":"OpenCode models use their own default thinking until you move the slider. Kimi and GLM think by default; if a reply runs long, Story Forge gives thinking more room and continues the story automatically."}):null,
+      isOC()&&se.thinkSet?h("button",{class:"ghost",text:"Use the model’s default",onclick:()=>{delete se.thinkSet;se.think=0;save();draw()}}):null,
       DB.price?null:h("p",{class:"sub",text:"To see cost estimates here, open Settings and browse the model list once."}))};
   draw();sheet("Length & depth",box)}
 /* v117: milestones can be removed and the current age corrected (Anna: old-run milestones stayed after a rewind made before v116). */
@@ -5145,27 +5188,47 @@ async function askProvider(messages,o){o=o||{};if(!hasKey()){const e=new Error("
   if(!oc&&!DB.key){const e=new Error("Add your OpenRouter key in Settings to use the "+((tm&&tm.n)||"OpenRouter")+" mode.");e.code="or_key";throw e}if(!model)throw new Error("This mode has no model yet. Pick one in Settings.");
   const q=quirk(model),max=o.max||1500,tk=o.think>0?o.think:0,th=THINK[tk],body={model,stream:!!o.onText,max_tokens:max,messages};
   if(!q.t)body.temperature=o.temp==null?num(cm&&cm.t,0.9):o.temp;
-  if(oc){body.max_tokens=max+2000;if(body.stream)body.stream_options={include_usage:true};const lm=o.lite?(DB.ocLite===undefined?"effort":DB.ocLite):null;if(lm==="effort")body.reasoning_effort="none";else if(lm==="thinking")body.thinking={type:"disabled"}}
-  else if(tk&&!q.e){body.reasoning={effort:th[1]};body.max_tokens=Math.min(48000,Math.max(Math.ceil(max/(1-th[2])),max+1200))}
-  else if(!tk&&!q.r)body.reasoning={effort:"none"};
-  else body.max_tokens=max+3000;
+  /* v132: o.budget = adaptive output budget (SFGen.budget); o.thinkOff turns thinking off where the model supports it; OpenCode modes use the
+     playthrough's thinking depth once the player has set it (o.thinkSet), otherwise the model's own default. Unsupported settings are
+     dropped on a 400 and remembered per model (quirk). */
+  const tko=o.thinkOff?0:tk;
+  if(oc){body.max_tokens=o.budget||max+2000;if(body.stream)body.stream_options={include_usage:true};const lm=o.lite?(DB.ocLite===undefined?"effort":DB.ocLite):null;if(lm==="effort")body.reasoning_effort="none";else if(lm==="thinking")body.thinking={type:"disabled"};
+    else if((o.thinkOff||o.thinkSet)&&!q.oe)body.reasoning_effort=["none","low","medium","high"][tko]||"none"}
+  else if(tko&&!q.e){body.reasoning={effort:th[1]};body.max_tokens=o.budget||Math.min(48000,Math.max(Math.ceil(max/(1-th[2])),max+1200))}
+  else if(!tko&&!q.r){body.reasoning={effort:"none"};if(o.budget)body.max_tokens=o.budget}
+  else body.max_tokens=o.budget||max+3000;
   if(o.web&&!oc)body.plugins=[{id:"web",max_results:5}];
   const url=oc?ocBase()+"/v1/chat/completions":"https://openrouter.ai/api/v1/chat/completions",hd={"Authorization":"Bearer "+(oc?DB.ocKey:DB.key),"Content-Type":"application/json"};
   if(oc){if(!o.ocSession&&!DB.ocSid){DB.ocSid=uid()+uid();save()}hd["x-opencode-session"]=o.ocSession||(o.se&&o.se.id)||DB.ocSid}
   const post=async()=>{try{return await fetch(url,{method:"POST",signal:o.signal,headers:hd,body:JSON.stringify(body)})}catch(x){if(x&&x.name==="AbortError")throw x;const e=new Error(oc?"Couldn’t reach your OpenCode connector. Check its address in Settings.":"Couldn’t reach OpenRouter. Are you online?");e.code="net";throw e}};
   let res=await post();
-  if(res.status===400&&body.temperature!==undefined){delete body.temperature;res=await post();if(res.ok){q.t=1;save()}}
-  if(res.status===400&&body.stream_options){delete body.stream_options;res=await post()}
-  if(res.status===400&&body.reasoning){const k=body.reasoning.effort==="none"?"r":"e";delete body.reasoning;body.max_tokens=max+3000;res=await post();if(res.ok){q[k]=1;save()}}
+  /* v132: a rejected request (400) drops the optional setting the error names (thinking, temperature, usage reporting, a large budget) and
+     remembers it for the model; an error that names none falls back to the earlier order. At most five retries. */
+  const why=async r=>{try{return(await r.clone().text()).toLowerCase()}catch(e){return""}},THK=/reasoning|effort|thinking/;
+  const dropReasoning=async()=>{const k=body.reasoning.effort==="none"?"r":"e";delete body.reasoning;body.max_tokens=o.budget||max+3000;res=await post();if(res.ok){q[k]=1;save()}};
+  const dropEffort=async()=>{delete body.reasoning_effort;res=await post();if(res.ok){q.oe=1;save()}};
+  for(let k=0;k<5&&res.status===400;k++){const w=await why(res);
+    if(body.reasoning_effort&&!o.lite&&THK.test(w)){await dropEffort();continue}
+    if(body.reasoning&&THK.test(w)){await dropReasoning();continue}
+    if(body.stream_options&&/stream_options|include_usage/.test(w)){delete body.stream_options;res=await post();continue}
+    if(body.max_tokens>16000&&/max_tokens|max tokens|maximum|too large|exceed/.test(w)){body.max_tokens=16000;res=await post();continue}
+    if(body.temperature!==undefined&&(/temperature/.test(w)||!THK.test(w))){delete body.temperature;res=await post();if(res.ok){q.t=1;save()}continue}
+    if(body.stream_options){delete body.stream_options;res=await post();continue}
+    if(body.reasoning){await dropReasoning();continue}
+    if(body.reasoning_effort&&!o.lite){await dropEffort();continue}
+    break}
   if(!res.ok){let msg=await res.text();try{msg=JSON.parse(msg).error.message||msg}catch(x){}if(/^\s*<(!doctype|html)/i.test(msg)){const e=new Error(oc?"Your connector address isn’t answering like the connector. Check that it’s the Worker’s address and that the connector code was deployed.":"The service sent back a web page instead of a reply. Try again in a moment.");e.code="net";throw e}const e=new Error(String(msg).slice(0,300));e.code=res.status===429?(oc?"oc_limit":"rate_limited"):res.status===401?"bad_key":res.status===402?"no_credit":"http";throw e}
   let text="",usage=null,fin="";
   if(!o.onText){const j=await res.json();if(j.error)throw new Error(j.error.message||"Model error");usage=j.usage;const c=j.choices&&j.choices[0];fin=(c&&c.finish_reason)||"";text=(c&&c.message&&c.message.content)||""}
   else{const rd=res.body.getReader(),dec=new TextDecoder();let buf="";
-    for(;;){const x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
+    /* v132: with o.keepPartial a stream that breaks (network drop, watchdog, Stop) returns the text so far with fin interrupted/stalled/stopped */
+    try{for(;;){const x=await rd.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
       for(const l of lines){if(l.indexOf("data:")!==0)continue;const d=l.slice(5).trim();if(!d||d==="[DONE]")continue;let j;try{j=JSON.parse(d)}catch(e){continue}
         if(j.error)throw new Error(j.error.message||"Model error");if(j.usage)usage=j.usage;const ch=j.choices&&j.choices[0];if(ch&&ch.finish_reason)fin=ch.finish_reason;if(o.onTick)o.onTick();const c=ch&&ch.delta&&ch.delta.content;if(c){text+=c;o.onText(text)}}}}
+    catch(x){if(!o.keepPartial||!text.trim()||(x&&x.message&&!/abort|network|fetch|load failed|terminated|reset|stream/i.test(String(x.message))&&!(x&&x.name==="AbortError")))throw x;fin=x&&x.name==="AbortError"?(o.isStalled&&o.isStalled()?"stalled":"stopped"):"interrupted"}}
   tally(usage,o.se,oc,model);
-  if(!text.trim()&&fin==="length"&&!o._r&&!o.ocSession)return askProvider(messages,Object.assign({},o,{_r:1,think:0,max:Math.min(32000,max*3+6000)}));
+  if(!text.trim()&&fin==="length"&&!o._r&&!o.ocSession&&!o.keepPartial)return askProvider(messages,Object.assign({},o,{_r:1,think:0,thinkOff:true,max:Math.min(32000,max*3+6000)}));
+  if(o.keepPartial)return{text,usage,fin};
   if(!text.trim())throw new Error(fin==="length"?"The model used its whole reply budget on thinking before it wrote anything. Lower the thinking depth or switch mode.":"The model sent back an empty reply. Try again or switch mode.");return{text,usage}}
 
 async function checkUpdate(manual){if(!/^https?:$/.test(location.protocol)){if(manual)toast("Updates only work on the hosted version of the app.");return}
@@ -5204,5 +5267,5 @@ addEventListener("pagehide",()=>{if(idb&&!dbCommit&&!sourceStoreReadOnly)flushDB
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!sourceStoreReadOnly&&DB.syncAuto&&DB.syncPass&&!busy)syncNow(false)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script><script src="visual-customization-v48.js"></script><script src="cinematic-ui-v49.js"></script><script src="character-ui-v50.js"></script><script src="character-studio-v51.js"></script><script src="relationship-map-v52.js"></script><script src="cinematic-profiles-v53.js"></script><script src="cinematic-scenes-v54.js"></script><link rel="stylesheet" href="fanfic-ui.css">
-<script src="source-index.js"></script><script src="pdf-text.js"></script><script src="source-index-app.js"></script><script src="bundle-engine.js"></script><script src="package-engine.js"></script><script src="bundle-app.js"></script><script src="package-app.js"></script><script src="research-engine.js"></script><script src="research-app.js"></script><script src="fanfic-ui.js"></script>
+<script src="source-index.js"></script><script src="pdf-text.js"></script><script src="source-index-app.js"></script><script src="gen-engine.js"></script><script src="bundle-engine.js"></script><script src="package-engine.js"></script><script src="bundle-app.js"></script><script src="package-app.js"></script><script src="research-engine.js"></script><script src="research-app.js"></script><script src="fanfic-ui.js"></script>
 </body></html>
